@@ -382,6 +382,19 @@ def main():
         out_dir.mkdir(parents=True, exist_ok=True)
         model.save_pretrained(str(out_dir))
         tok.save_pretrained(str(out_dir))
+        # Ensure dropped MTP heads in Qwen3.5 don't leave stale mtp_num_hidden_layers=1 for llama.cpp/LM Studio
+        cfg_p = out_dir / "config.json"
+        if cfg_p.exists():
+            cfg = json.loads(cfg_p.read_text(encoding="utf-8"))
+            changed = False
+            if isinstance(cfg.get("text_config"), dict) and cfg["text_config"].get("mtp_num_hidden_layers", 0) != 0:
+                cfg["text_config"]["mtp_num_hidden_layers"] = 0
+                changed = True
+            if cfg.get("mtp_num_hidden_layers", 0) != 0:
+                cfg["mtp_num_hidden_layers"] = 0
+                changed = True
+            if changed:
+                cfg_p.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
         print(f"Saved edited HuggingFace model to {out_dir} in {time.perf_counter()-t_all:.1f}s (ready for llama.cpp GGUF / Ollama / LM Studio / MLX!)")
 
 
