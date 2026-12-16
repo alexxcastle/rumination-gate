@@ -1,0 +1,184 @@
+{
+  "model_id": "Qwen/Qwen3-8B",
+  "max_new_tokens": 6144,
+  "base": null,
+  "upgraded": {
+    "correct": 11,
+    "total": 16,
+    "acc_pct": 68.8,
+    "closed": 15,
+    "mean_think_tokens": 1785.1,
+    "elapsed_s": 731.5,
+    "items": [
+      {
+        "id": "test/intermediate_algebra/964.json",
+        "subject": "Intermediate Algebra",
+        "gold": "1",
+        "pred": "1",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 1511,
+        "total_tokens": 2918
+      },
+      {
+        "id": "test/precalculus/986.json",
+        "subject": "Precalculus",
+        "gold": "144",
+        "pred": "144",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 584,
+        "total_tokens": 1222
+      },
+      {
+        "id": "test/geometry/172.json",
+        "subject": "Geometry",
+        "gold": "8",
+        "pred": "8",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 2437,
+        "total_tokens": 3295
+      },
+      {
+        "id": "test/geometry/880.json",
+        "subject": "Geometry",
+        "gold": "2\\sqrt{113}",
+        "pred": "2\\sqrt{10}",
+        "correct": false,
+        "think_closed": true,
+        "think_tokens": 2012,
+        "total_tokens": 2616
+      },
+      {
+        "id": "test/prealgebra/1655.json",
+        "subject": "Prealgebra",
+        "gold": "\\dfrac{17}{50}",
+        "pred": "\\dfrac{17}{50}",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 631,
+        "total_tokens": 1160
+      },
+      {
+        "id": "test/algebra/2517.json",
+        "subject": "Algebra",
+        "gold": "-\\frac{35}{9}",
+        "pred": "-\\dfrac{35}{9}",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 720,
+        "total_tokens": 1260
+      },
+      {
+        "id": "test/prealgebra/1003.json",
+        "subject": "Prealgebra",
+        "gold": "\\frac{270}7\\text{ degrees}",
+        "pred": "\\dfrac{180}{7}",
+        "correct": false,
+        "think_closed": true,
+        "think_tokens": 3186,
+        "total_tokens": 3783
+      },
+      {
+        "id": "test/counting_and_probability/181.json",
+        "subject": "Counting & Probability",
+        "gold": "19",
+        "pred": "14",
+        "correct": false,
+        "think_closed": true,
+        "think_tokens": 1668,
+        "total_tokens": 2489
+      },
+      {
+        "id": "test/algebra/297.json",
+        "subject": "Algebra",
+        "gold": "1736",
+        "pred": "-20",
+        "correct": false,
+        "think_closed": true,
+        "think_tokens": 1392,
+        "total_tokens": 2511
+      },
+      {
+        "id": "test/algebra/686.json",
+        "subject": "Algebra",
+        "gold": "4",
+        "pred": "4",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 1629,
+        "total_tokens": 2537
+      },
+      {
+        "id": "test/intermediate_algebra/183.json",
+        "subject": "Intermediate Algebra",
+        "gold": "(2,\\infty)",
+        "pred": "",
+        "correct": false,
+        "think_closed": false,
+        "think_tokens": 6144,
+        "total_tokens": 6144
+      },
+      {
+        "id": "test/algebra/733.json",
+        "subject": "Algebra",
+        "gold": "6",
+        "pred": "6",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 930,
+        "total_tokens": 1803
+      },
+      {
+        "id": "test/geometry/702.json",
+        "subject": "Geometry",
+        "gold": "160",
+        "pred": "160",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 2244,
+        "total_tokens": 3526
+      },
+      {
+        "id": "test/counting_and_probability/51.json",
+        "subject": "Counting & Probability",
+        "gold": "\\frac{13}{18}",
+        "pred": "\\dfrac{13}{18}",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 583,
+        "total_tokens": 997
+      },
+      {
+        "id": "test/intermediate_algebra/2196.json",
+        "subject": "Intermediate Algebra",
+        "gold": "\\frac{1}{4}",
+        "pred": "\\dfrac{1}{4}",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 1677,
+        "total_tokens": 2601
+      },
+      {
+        "id": "test/number_theory/838.json",
+        "subject": "Number Theory",
+        "gold": "6",
+        "pred": "6",
+        "correct": true,
+        "think_closed": true,
+        "think_tokens": 1214,
+        "total_tokens": 1972
+      }
+    ]
+  },
+  "base_summary_from_prior_run": {
+    "correct": 3,
+    "total": 16,
+    "acc_pct": 18.8,
+    "closed": 5,
+    "mean_think_tokens": 5729.8,
+    "elapsed_s": 669.3,
+    "note": "Exact same 16 Level-5 problems (index >= 150, seed=42, max_new_tokens=6144) logged right before container 900s timeout."
+  }
+}

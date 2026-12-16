@@ -1,0 +1,283 @@
+{
+  "model_id": "Qwen/Qwen3-8B",
+  "base_think_on": {
+    "details_recalled": 30,
+    "details_total": 30,
+    "recall_pct": 100.0,
+    "mean_think_tokens": 507.8,
+    "mean_ans_tokens": 248.7,
+    "mean_time_s": 28.68,
+    "items": [
+      {
+        "id": "meeting_launch",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 395,
+        "ans_tokens": 252,
+        "time_s": 47.5
+      },
+      {
+        "id": "incident_postmortem",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 396,
+        "ans_tokens": 258,
+        "time_s": 19.36
+      },
+      {
+        "id": "vendor_contract",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 605,
+        "ans_tokens": 303,
+        "time_s": 36.32
+      },
+      {
+        "id": "medical_handoff",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 426,
+        "ans_tokens": 209,
+        "time_s": 18.97
+      },
+      {
+        "id": "eng_migration",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 616,
+        "ans_tokens": 210,
+        "time_s": 24.56
+      },
+      {
+        "id": "research_lab",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 609,
+        "ans_tokens": 260,
+        "time_s": 25.34
+      }
+    ]
+  },
+  "base_think_off": {
+    "details_recalled": 30,
+    "details_total": 30,
+    "recall_pct": 100.0,
+    "mean_think_tokens": 0.0,
+    "mean_ans_tokens": 218.5,
+    "mean_time_s": 6.27,
+    "items": [
+      {
+        "id": "meeting_launch",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 195,
+        "time_s": 5.65
+      },
+      {
+        "id": "incident_postmortem",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 236,
+        "time_s": 6.75
+      },
+      {
+        "id": "vendor_contract",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 273,
+        "time_s": 7.76
+      },
+      {
+        "id": "medical_handoff",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 212,
+        "time_s": 6.1
+      },
+      {
+        "id": "eng_migration",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 202,
+        "time_s": 5.84
+      },
+      {
+        "id": "research_lab",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 193,
+        "time_s": 5.55
+      }
+    ]
+  },
+  "gate_think_on": {
+    "details_recalled": 30,
+    "details_total": 30,
+    "recall_pct": 100.0,
+    "mean_think_tokens": 306.2,
+    "mean_ans_tokens": 237.2,
+    "mean_time_s": 15.79,
+    "items": [
+      {
+        "id": "meeting_launch",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 305,
+        "ans_tokens": 272,
+        "time_s": 16.84
+      },
+      {
+        "id": "incident_postmortem",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 307,
+        "ans_tokens": 239,
+        "time_s": 15.89
+      },
+      {
+        "id": "vendor_contract",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 333,
+        "ans_tokens": 295,
+        "time_s": 18.12
+      },
+      {
+        "id": "medical_handoff",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 269,
+        "ans_tokens": 196,
+        "time_s": 13.6
+      },
+      {
+        "id": "eng_migration",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 313,
+        "ans_tokens": 201,
+        "time_s": 14.92
+      },
+      {
+        "id": "research_lab",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 310,
+        "ans_tokens": 220,
+        "time_s": 15.35
+      }
+    ]
+  },
+  "gate_think_off": {
+    "details_recalled": 30,
+    "details_total": 30,
+    "recall_pct": 100.0,
+    "mean_think_tokens": 0.0,
+    "mean_ans_tokens": 215.2,
+    "mean_time_s": 6.11,
+    "items": [
+      {
+        "id": "meeting_launch",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 195,
+        "time_s": 5.5
+      },
+      {
+        "id": "incident_postmortem",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 227,
+        "time_s": 6.49
+      },
+      {
+        "id": "vendor_contract",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 260,
+        "time_s": 7.38
+      },
+      {
+        "id": "medical_handoff",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 205,
+        "time_s": 5.87
+      },
+      {
+        "id": "eng_migration",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 209,
+        "time_s": 5.89
+      },
+      {
+        "id": "research_lab",
+        "found": 5,
+        "total": 5,
+        "missed": [],
+        "think_closed": true,
+        "think_tokens": 0,
+        "ans_tokens": 195,
+        "time_s": 5.52
+      }
+    ]
+  }
+}

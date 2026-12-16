@@ -105,16 +105,6 @@ def load_model_and_layers(model_id: str, device: str = "cuda"):
         ("layers",),
     ):
         cur = model
-        if all(hasattr(cur := getattr(cur, attr), "__class__") if hasattr(cur, attr) else False for attr in path):
-            pass
-    # Clean iterative lookup
-    for path in (
-        ("model", "language_model", "layers"),
-        ("language_model", "model", "layers"),
-        ("model", "layers"),
-        ("layers",),
-    ):
-        cur = model
         ok = True
         for attr in path:
             if hasattr(cur, attr):
@@ -285,12 +275,19 @@ def compute_rumination_gates(
     scores: list[tuple[float, int]] = []
 
     for li in range(n_layers):
+        if not fp_h[li] or not rum_h[li] or not conc_h[li] or not fp_x[li] or not rum_x[li]:
+            raise RuntimeError(
+                f"Insufficient calibration tokens on layer {li} "
+                f"(phase1={len(fp_h[li])}, phase2={len(rum_h[li])}, phase3={len(conc_h[li])}). "
+                f"Ensure the model emits `<think>...</think>` traces or increase calibration prompts/max_new_tokens."
+            )
         H_fp = torch.cat(fp_h[li], dim=0)
         H_rum = torch.cat(rum_h[li], dim=0)
         H_con = torch.cat(conc_h[li], dim=0)
         X_fp = torch.cat(fp_x[li], dim=0)
         X_rum = torch.cat(rum_x[li], dim=0)
 
+        # Direction from Phase 3 (closure) -> Phase 2 (rumination); subtracting it steers toward closure!
         diff = H_rum.mean(dim=0) - H_con.mean(dim=0)
         d_raw = diff / (diff.norm() + 1e-8)
 
