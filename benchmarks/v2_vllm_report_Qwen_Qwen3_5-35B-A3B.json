@@ -2,7 +2,7 @@
   "model_id": "Qwen/Qwen3.5-35B-A3B",
   "slug": "Qwen_Qwen3_5-35B-A3B",
   "engine": "vLLM",
-  "version": "v2.3",
+  "version": "v2.5",
   "is_moe": true,
   "target_module": "mlp.shared_expert.down_proj",
   "n_layers": 40,
@@ -88,15 +88,15 @@
     414,
     415
   ],
-  "val_code_indices": [
-    156,
-    157,
-    158,
-    159,
-    160,
-    161,
-    162,
-    163
+  "val_code_ids": [
+    "val_code_0",
+    "val_code_1",
+    "val_code_2",
+    "val_code_3",
+    "val_code_4",
+    "val_code_5",
+    "val_code_6",
+    "val_code_7"
   ],
   "auto_gamma_val_history": [
     {
@@ -107,6 +107,56 @@
       "val_correct": 6,
       "val_code_acc": 1.0,
       "val_code_correct": 8,
+      "val_code_items": [
+        {
+          "id": "val_code_0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 528
+        },
+        {
+          "id": "val_code_1",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 314
+        },
+        {
+          "id": "val_code_2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 598
+        },
+        {
+          "id": "val_code_3",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 340
+        },
+        {
+          "id": "val_code_4",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 318
+        },
+        {
+          "id": "val_code_5",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 414
+        },
+        {
+          "id": "val_code_6",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 565
+        },
+        {
+          "id": "val_code_7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 457
+        }
+      ],
       "val_mean_think": 2041.6,
       "val_close": 0.4375
     },
@@ -118,19 +168,180 @@
       "val_correct": 8,
       "val_code_acc": 1.0,
       "val_code_correct": 8,
+      "val_code_items": [
+        {
+          "id": "val_code_0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 510
+        },
+        {
+          "id": "val_code_1",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 287
+        },
+        {
+          "id": "val_code_2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 301
+        },
+        {
+          "id": "val_code_3",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 304
+        },
+        {
+          "id": "val_code_4",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 351
+        },
+        {
+          "id": "val_code_5",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 386
+        },
+        {
+          "id": "val_code_6",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 687
+        },
+        {
+          "id": "val_code_7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 428
+        }
+      ],
       "val_mean_think": 1822.6,
       "val_close": 0.5625
     },
     {
-      "gamma": 3.0,
-      "val_ppl": 7.3663,
-      "ppl_delta_pct": 2.13,
+      "gamma": 2.5,
+      "val_ppl": 7.3248,
+      "ppl_delta_pct": 1.55,
       "val_acc": 0.5,
       "val_correct": 8,
-      "val_code_acc": 0.875,
-      "val_code_correct": 7,
-      "val_mean_think": 1752.8,
-      "val_close": 0.5625
+      "val_code_acc": 1.0,
+      "val_code_correct": 8,
+      "val_code_items": [
+        {
+          "id": "val_code_0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 397
+        },
+        {
+          "id": "val_code_1",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 287
+        },
+        {
+          "id": "val_code_2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 358
+        },
+        {
+          "id": "val_code_3",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 175
+        },
+        {
+          "id": "val_code_4",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 444
+        },
+        {
+          "id": "val_code_5",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 957
+        },
+        {
+          "id": "val_code_6",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 417
+        },
+        {
+          "id": "val_code_7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 270
+        }
+      ],
+      "val_mean_think": 1828.6,
+      "val_close": 0.5
+    },
+    {
+      "gamma": 3.5,
+      "val_ppl": 7.3999,
+      "ppl_delta_pct": 2.6,
+      "val_acc": 0.5,
+      "val_correct": 8,
+      "val_code_acc": 1.0,
+      "val_code_correct": 8,
+      "val_code_items": [
+        {
+          "id": "val_code_0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 430
+        },
+        {
+          "id": "val_code_1",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 238
+        },
+        {
+          "id": "val_code_2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 237
+        },
+        {
+          "id": "val_code_3",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 228
+        },
+        {
+          "id": "val_code_4",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 414
+        },
+        {
+          "id": "val_code_5",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1228
+        },
+        {
+          "id": "val_code_6",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 417
+        },
+        {
+          "id": "val_code_7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 267
+        }
+      ],
+      "val_mean_think": 1683.7,
+      "val_close": 0.625
     },
     {
       "gamma": 4.5,
@@ -138,8 +349,58 @@
       "ppl_delta_pct": 4.16,
       "val_acc": 0.5625,
       "val_correct": 9,
-      "val_code_acc": 0.875,
-      "val_code_correct": 7,
+      "val_code_acc": 1.0,
+      "val_code_correct": 8,
+      "val_code_items": [
+        {
+          "id": "val_code_0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 452
+        },
+        {
+          "id": "val_code_1",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 278
+        },
+        {
+          "id": "val_code_2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 277
+        },
+        {
+          "id": "val_code_3",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 228
+        },
+        {
+          "id": "val_code_4",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 414
+        },
+        {
+          "id": "val_code_5",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 892
+        },
+        {
+          "id": "val_code_6",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 452
+        },
+        {
+          "id": "val_code_7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 372
+        }
+      ],
       "val_mean_think": 1628.0,
       "val_close": 0.5625
     },
@@ -149,14 +410,64 @@
       "ppl_delta_pct": 6.89,
       "val_acc": 0.625,
       "val_correct": 10,
-      "val_code_acc": 0.5,
-      "val_code_correct": 4,
+      "val_code_acc": 0.625,
+      "val_code_correct": 5,
+      "val_code_items": [
+        {
+          "id": "val_code_0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 356
+        },
+        {
+          "id": "val_code_1",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 395
+        },
+        {
+          "id": "val_code_2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 195
+        },
+        {
+          "id": "val_code_3",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 228
+        },
+        {
+          "id": "val_code_4",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 306
+        },
+        {
+          "id": "val_code_5",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1013
+        },
+        {
+          "id": "val_code_6",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 455
+        },
+        {
+          "id": "val_code_7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 245
+        }
+      ],
       "val_mean_think": 1218.9,
       "val_close": 0.75,
       "stopped_by_code_guard": true
     }
   ],
-  "locked_auto_gamma": 1.5,
+  "locked_auto_gamma": 4.5,
   "heldout_test_4k": {
     "n_math_per_seed": 64,
     "n_code_per_seed": 64,
@@ -323,7 +634,7 @@
       "mean_think_tokens": 1789.0,
       "close_rate": 0.7461,
       "loop_rate": 0.0195,
-      "elapsed_s": 166.9,
+      "elapsed_s": 167.72,
       "per_seed": [
         {
           "seed": 42,
@@ -340,7 +651,7 @@
           "mean_think_tokens": 1831.9,
           "close_rate": 0.7344,
           "loop_rate": 0.0234,
-          "elapsed_s": 81.93
+          "elapsed_s": 82.36
         },
         {
           "seed": 137,
@@ -357,7 +668,7 @@
           "mean_think_tokens": 1746.1,
           "close_rate": 0.7578,
           "loop_rate": 0.0156,
-          "elapsed_s": 84.97
+          "elapsed_s": 85.36
         }
       ],
       "per_problem_math": [
@@ -2670,66 +2981,66 @@
       ]
     },
     "autogamma_gate": {
-      "label": "autogamma_1.50",
-      "gamma": 1.5,
+      "label": "autogamma_4.50",
+      "gamma": 4.5,
       "effort": "high",
-      "wikitext2_ppl": 11.072,
-      "math_correct_total": 78,
-      "math_closed_total": 97,
+      "wikitext2_ppl": 11.4995,
+      "math_correct_total": 93,
+      "math_closed_total": 107,
       "math_n_total": 128,
-      "math_acc": 0.6094,
-      "math_acc_given_closed": 0.8041,
+      "math_acc": 0.7266,
+      "math_acc_given_closed": 0.8692,
       "math_wilson_95ci": [
-        0.5228,
-        0.6895
+        0.6436,
+        0.7963
       ],
-      "code_correct_total": 128,
-      "code_closed_total": 128,
+      "code_correct_total": 123,
+      "code_closed_total": 127,
       "code_n_total": 128,
-      "code_pass1": 1.0,
-      "code_pass1_given_closed": 1.0,
+      "code_pass1": 0.9609,
+      "code_pass1_given_closed": 0.9685,
       "code_wilson_95ci": [
-        0.9709,
-        1.0
+        0.9118,
+        0.9832
       ],
-      "mean_think_tokens": 1461.4,
-      "close_rate": 0.8789,
-      "loop_rate": 0.0117,
-      "elapsed_s": 151.66,
+      "mean_think_tokens": 1134.3,
+      "close_rate": 0.9141,
+      "loop_rate": 0.0195,
+      "elapsed_s": 134.16,
       "per_seed": [
         {
           "seed": 42,
-          "math_correct": 39,
-          "math_closed": 48,
+          "math_correct": 49,
+          "math_closed": 56,
           "math_total": 64,
-          "math_acc": 0.6094,
-          "math_acc_given_closed": 0.8125,
-          "code_correct": 64,
+          "math_acc": 0.7656,
+          "math_acc_given_closed": 0.875,
+          "code_correct": 63,
           "code_closed": 64,
           "code_total": 64,
-          "code_pass1": 1.0,
-          "code_pass1_given_closed": 1.0,
-          "mean_think_tokens": 1452.0,
-          "close_rate": 0.875,
-          "loop_rate": 0.0078,
-          "elapsed_s": 75.72
+          "code_pass1": 0.9844,
+          "code_pass1_given_closed": 0.9844,
+          "mean_think_tokens": 1109.9,
+          "close_rate": 0.9375,
+          "loop_rate": 0.0234,
+          "elapsed_s": 66.54
         },
         {
           "seed": 137,
-          "math_correct": 39,
-          "math_closed": 49,
+          "math_correct": 44,
+          "math_closed": 51,
           "math_total": 64,
-          "math_acc": 0.6094,
-          "math_acc_given_closed": 0.7959,
-          "code_correct": 64,
-          "code_closed": 64,
+          "math_acc": 0.6875,
+          "math_acc_given_closed": 0.8627,
+          "code_correct": 60,
+          "code_closed": 63,
           "code_total": 64,
-          "code_pass1": 1.0,
-          "code_pass1_given_closed": 1.0,
-          "mean_think_tokens": 1470.8,
-          "close_rate": 0.8828,
+          "code_pass1": 0.9375,
+          "code_pass1_given_closed": 0.9524,
+          "mean_think_tokens": 1158.8,
+          "close_rate": 0.8906,
           "loop_rate": 0.0156,
-          "elapsed_s": 75.94
+          "elapsed_s": 67.62
         }
       ],
       "per_problem_math": [
@@ -2739,16 +3050,16 @@
           "id": "test/precalculus/807.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1129,
+          "think_tokens": 934,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 1,
           "id": "test/intermediate_algebra/1994.json",
-          "closed": false,
-          "correct": false,
-          "think_tokens": 4096,
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1265,
           "looping": false
         },
         {
@@ -2757,7 +3068,7 @@
           "id": "test/algebra/2584.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1225,
+          "think_tokens": 907,
           "looping": false
         },
         {
@@ -2766,7 +3077,7 @@
           "id": "test/number_theory/572.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1147,
+          "think_tokens": 876,
           "looping": false
         },
         {
@@ -2775,7 +3086,7 @@
           "id": "test/algebra/1349.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2769,
+          "think_tokens": 1469,
           "looping": false
         },
         {
@@ -2784,7 +3095,7 @@
           "id": "test/prealgebra/1622.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 838,
+          "think_tokens": 755,
           "looping": false
         },
         {
@@ -2793,7 +3104,7 @@
           "id": "test/number_theory/515.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2625,
+          "think_tokens": 1022,
           "looping": false
         },
         {
@@ -2801,8 +3112,8 @@
           "dataset_index": 7,
           "id": "test/precalculus/927.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 3976,
+          "correct": true,
+          "think_tokens": 1549,
           "looping": false
         },
         {
@@ -2811,7 +3122,7 @@
           "id": "test/algebra/2036.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 681,
+          "think_tokens": 673,
           "looping": false
         },
         {
@@ -2829,16 +3140,16 @@
           "id": "test/number_theory/1032.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2853,
+          "think_tokens": 1829,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 11,
           "id": "test/intermediate_algebra/1197.json",
-          "closed": false,
+          "closed": true,
           "correct": false,
-          "think_tokens": 4096,
+          "think_tokens": 1292,
           "looping": false
         },
         {
@@ -2846,8 +3157,8 @@
           "dataset_index": 12,
           "id": "test/number_theory/737.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 3837,
+          "correct": true,
+          "think_tokens": 2278,
           "looping": false
         },
         {
@@ -2856,7 +3167,7 @@
           "id": "test/geometry/248.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 912,
+          "think_tokens": 762,
           "looping": false
         },
         {
@@ -2864,8 +3175,8 @@
           "dataset_index": 14,
           "id": "test/precalculus/1303.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 3626,
+          "correct": true,
+          "think_tokens": 2547,
           "looping": false
         },
         {
@@ -2874,7 +3185,7 @@
           "id": "test/precalculus/990.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2812,
+          "think_tokens": 2804,
           "looping": false
         },
         {
@@ -2883,7 +3194,7 @@
           "id": "test/intermediate_algebra/134.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1184,
+          "think_tokens": 1037,
           "looping": false
         },
         {
@@ -2919,7 +3230,7 @@
           "id": "test/algebra/1098.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 856,
+          "think_tokens": 906,
           "looping": false
         },
         {
@@ -2935,9 +3246,9 @@
           "seed": 42,
           "dataset_index": 22,
           "id": "test/algebra/1837.json",
-          "closed": false,
-          "correct": false,
-          "think_tokens": 4096,
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2572,
           "looping": false
         },
         {
@@ -2946,7 +3257,7 @@
           "id": "test/algebra/2193.json",
           "closed": true,
           "correct": false,
-          "think_tokens": 1368,
+          "think_tokens": 789,
           "looping": false
         },
         {
@@ -2955,25 +3266,25 @@
           "id": "test/algebra/2427.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2389,
+          "think_tokens": 1627,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 25,
           "id": "test/intermediate_algebra/1388.json",
-          "closed": false,
+          "closed": true,
           "correct": false,
-          "think_tokens": 4096,
+          "think_tokens": 1344,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 26,
           "id": "test/counting_and_probability/525.json",
-          "closed": false,
-          "correct": false,
-          "think_tokens": 4096,
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1978,
           "looping": false
         },
         {
@@ -2981,8 +3292,8 @@
           "dataset_index": 27,
           "id": "test/prealgebra/1840.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 3638,
+          "correct": true,
+          "think_tokens": 1083,
           "looping": false
         },
         {
@@ -2991,7 +3302,7 @@
           "id": "test/precalculus/779.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1408,
+          "think_tokens": 1062,
           "looping": false
         },
         {
@@ -3000,7 +3311,7 @@
           "id": "test/counting_and_probability/666.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1358,
+          "think_tokens": 1243,
           "looping": false
         },
         {
@@ -3008,8 +3319,8 @@
           "dataset_index": 30,
           "id": "test/number_theory/864.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 4026,
+          "correct": true,
+          "think_tokens": 980,
           "looping": false
         },
         {
@@ -3018,7 +3329,7 @@
           "id": "test/prealgebra/1302.json",
           "closed": true,
           "correct": false,
-          "think_tokens": 1140,
+          "think_tokens": 590,
           "looping": false
         },
         {
@@ -3027,7 +3338,7 @@
           "id": "test/counting_and_probability/134.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3381,
+          "think_tokens": 1356,
           "looping": false
         },
         {
@@ -3036,7 +3347,7 @@
           "id": "test/algebra/1072.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1912,
+          "think_tokens": 1118,
           "looping": false
         },
         {
@@ -3045,7 +3356,7 @@
           "id": "test/counting_and_probability/119.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2445,
+          "think_tokens": 2708,
           "looping": false
         },
         {
@@ -3054,7 +3365,7 @@
           "id": "test/number_theory/627.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2079,
+          "think_tokens": 1692,
           "looping": false
         },
         {
@@ -3063,7 +3374,7 @@
           "id": "test/intermediate_algebra/428.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3158,
+          "think_tokens": 2730,
           "looping": false
         },
         {
@@ -3072,7 +3383,7 @@
           "id": "test/geometry/967.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 877,
+          "think_tokens": 567,
           "looping": false
         },
         {
@@ -3081,7 +3392,7 @@
           "id": "test/algebra/24.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 785,
+          "think_tokens": 786,
           "looping": false
         },
         {
@@ -3090,7 +3401,7 @@
           "id": "test/number_theory/45.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1952,
+          "think_tokens": 1740,
           "looping": false
         },
         {
@@ -3098,8 +3409,8 @@
           "dataset_index": 40,
           "id": "test/prealgebra/930.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 3151,
+          "correct": true,
+          "think_tokens": 1107,
           "looping": false
         },
         {
@@ -3108,7 +3419,7 @@
           "id": "test/geometry/627.json",
           "closed": true,
           "correct": false,
-          "think_tokens": 3379,
+          "think_tokens": 1782,
           "looping": false
         },
         {
@@ -3117,7 +3428,7 @@
           "id": "test/algebra/2214.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 603,
+          "think_tokens": 842,
           "looping": false
         },
         {
@@ -3127,7 +3438,7 @@
           "closed": false,
           "correct": false,
           "think_tokens": 4096,
-          "looping": false
+          "looping": true
         },
         {
           "seed": 42,
@@ -3135,7 +3446,7 @@
           "id": "test/prealgebra/1558.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1319,
+          "think_tokens": 968,
           "looping": false
         },
         {
@@ -3144,16 +3455,16 @@
           "id": "test/geometry/178.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1119,
+          "think_tokens": 995,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 46,
           "id": "test/precalculus/285.json",
-          "closed": false,
+          "closed": true,
           "correct": false,
-          "think_tokens": 4096,
+          "think_tokens": 4069,
           "looping": false
         },
         {
@@ -3162,7 +3473,7 @@
           "id": "test/algebra/305.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1343,
+          "think_tokens": 1827,
           "looping": false
         },
         {
@@ -3171,7 +3482,7 @@
           "id": "test/algebra/1265.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 243,
+          "think_tokens": 238,
           "looping": false
         },
         {
@@ -3180,7 +3491,7 @@
           "id": "test/prealgebra/1388.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 582,
+          "think_tokens": 651,
           "looping": false
         },
         {
@@ -3189,7 +3500,7 @@
           "id": "test/number_theory/1055.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3045,
+          "think_tokens": 1712,
           "looping": false
         },
         {
@@ -3198,8 +3509,8 @@
           "id": "test/intermediate_algebra/1217.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2710,
-          "looping": false
+          "think_tokens": 2420,
+          "looping": true
         },
         {
           "seed": 42,
@@ -3207,8 +3518,8 @@
           "id": "test/prealgebra/951.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2317,
-          "looping": false
+          "think_tokens": 2480,
+          "looping": true
         },
         {
           "seed": 42,
@@ -3216,7 +3527,7 @@
           "id": "test/precalculus/1105.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 789,
+          "think_tokens": 717,
           "looping": false
         },
         {
@@ -3225,7 +3536,7 @@
           "id": "test/prealgebra/572.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1192,
+          "think_tokens": 924,
           "looping": false
         },
         {
@@ -3234,7 +3545,7 @@
           "id": "test/algebra/187.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1162,
+          "think_tokens": 1588,
           "looping": false
         },
         {
@@ -3243,7 +3554,7 @@
           "id": "test/algebra/769.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 943,
+          "think_tokens": 651,
           "looping": false
         },
         {
@@ -3252,7 +3563,7 @@
           "id": "test/intermediate_algebra/1168.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1624,
+          "think_tokens": 1236,
           "looping": false
         },
         {
@@ -3261,7 +3572,7 @@
           "id": "test/algebra/722.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1083,
+          "think_tokens": 840,
           "looping": false
         },
         {
@@ -3270,7 +3581,7 @@
           "id": "test/prealgebra/1247.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1117,
+          "think_tokens": 1470,
           "looping": false
         },
         {
@@ -3295,18 +3606,18 @@
           "seed": 42,
           "dataset_index": 62,
           "id": "test/precalculus/675.json",
-          "closed": false,
+          "closed": true,
           "correct": false,
-          "think_tokens": 4096,
+          "think_tokens": 3691,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 63,
           "id": "test/intermediate_algebra/279.json",
-          "closed": false,
-          "correct": false,
-          "think_tokens": 4096,
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2602,
           "looping": false
         },
         {
@@ -3315,16 +3626,16 @@
           "id": "test/precalculus/807.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1563,
+          "think_tokens": 997,
           "looping": false
         },
         {
           "seed": 137,
           "dataset_index": 1,
           "id": "test/intermediate_algebra/1994.json",
-          "closed": false,
+          "closed": true,
           "correct": false,
-          "think_tokens": 4096,
+          "think_tokens": 4091,
           "looping": false
         },
         {
@@ -3333,7 +3644,7 @@
           "id": "test/algebra/2584.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1424,
+          "think_tokens": 1102,
           "looping": false
         },
         {
@@ -3342,7 +3653,7 @@
           "id": "test/number_theory/572.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1209,
+          "think_tokens": 1000,
           "looping": false
         },
         {
@@ -3351,7 +3662,7 @@
           "id": "test/algebra/1349.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3263,
+          "think_tokens": 1301,
           "looping": false
         },
         {
@@ -3360,7 +3671,7 @@
           "id": "test/prealgebra/1622.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1069,
+          "think_tokens": 852,
           "looping": false
         },
         {
@@ -3369,7 +3680,7 @@
           "id": "test/number_theory/515.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1177,
+          "think_tokens": 1136,
           "looping": false
         },
         {
@@ -3378,7 +3689,7 @@
           "id": "test/precalculus/927.json",
           "closed": true,
           "correct": false,
-          "think_tokens": 3331,
+          "think_tokens": 2447,
           "looping": false
         },
         {
@@ -3387,16 +3698,16 @@
           "id": "test/algebra/2036.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1394,
+          "think_tokens": 1099,
           "looping": false
         },
         {
           "seed": 137,
           "dataset_index": 9,
           "id": "test/prealgebra/1139.json",
-          "closed": false,
+          "closed": true,
           "correct": false,
-          "think_tokens": 4096,
+          "think_tokens": 3438,
           "looping": false
         },
         {
@@ -3404,8 +3715,8 @@
           "dataset_index": 10,
           "id": "test/number_theory/1032.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 3979,
+          "correct": true,
+          "think_tokens": 3285,
           "looping": false
         },
         {
@@ -3421,9 +3732,9 @@
           "seed": 137,
           "dataset_index": 12,
           "id": "test/number_theory/737.json",
-          "closed": true,
+          "closed": false,
           "correct": false,
-          "think_tokens": 3593,
+          "think_tokens": 4096,
           "looping": false
         },
         {
@@ -3432,7 +3743,7 @@
           "id": "test/geometry/248.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 912,
+          "think_tokens": 713,
           "looping": false
         },
         {
@@ -3441,7 +3752,7 @@
           "id": "test/precalculus/1303.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3440,
+          "think_tokens": 2074,
           "looping": false
         },
         {
@@ -3450,7 +3761,7 @@
           "id": "test/precalculus/990.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3232,
+          "think_tokens": 1465,
           "looping": false
         },
         {
@@ -3459,7 +3770,7 @@
           "id": "test/intermediate_algebra/134.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2473,
+          "think_tokens": 1491,
           "looping": false
         },
         {
@@ -3487,7 +3798,7 @@
           "closed": false,
           "correct": false,
           "think_tokens": 4096,
-          "looping": true
+          "looping": false
         },
         {
           "seed": 137,
@@ -3495,25 +3806,25 @@
           "id": "test/algebra/1098.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 816,
+          "think_tokens": 706,
           "looping": false
         },
         {
           "seed": 137,
           "dataset_index": 21,
           "id": "test/intermediate_algebra/607.json",
-          "closed": false,
-          "correct": false,
-          "think_tokens": 4096,
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1524,
           "looping": false
         },
         {
           "seed": 137,
           "dataset_index": 22,
           "id": "test/algebra/1837.json",
-          "closed": false,
-          "correct": false,
-          "think_tokens": 4096,
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2222,
           "looping": false
         },
         {
@@ -3522,7 +3833,7 @@
           "id": "test/algebra/2193.json",
           "closed": true,
           "correct": false,
-          "think_tokens": 1020,
+          "think_tokens": 1026,
           "looping": false
         },
         {
@@ -3530,8 +3841,8 @@
           "dataset_index": 24,
           "id": "test/algebra/2427.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 3578,
+          "correct": true,
+          "think_tokens": 2709,
           "looping": false
         },
         {
@@ -3548,8 +3859,8 @@
           "dataset_index": 26,
           "id": "test/counting_and_probability/525.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 3804,
+          "correct": true,
+          "think_tokens": 1775,
           "looping": false
         },
         {
@@ -3557,8 +3868,8 @@
           "dataset_index": 27,
           "id": "test/prealgebra/1840.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 2108,
+          "correct": true,
+          "think_tokens": 1595,
           "looping": false
         },
         {
@@ -3567,7 +3878,7 @@
           "id": "test/precalculus/779.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 897,
+          "think_tokens": 1523,
           "looping": false
         },
         {
@@ -3576,7 +3887,7 @@
           "id": "test/counting_and_probability/666.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1374,
+          "think_tokens": 903,
           "looping": false
         },
         {
@@ -3585,7 +3896,7 @@
           "id": "test/number_theory/864.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1875,
+          "think_tokens": 1237,
           "looping": false
         },
         {
@@ -3594,7 +3905,7 @@
           "id": "test/prealgebra/1302.json",
           "closed": true,
           "correct": false,
-          "think_tokens": 931,
+          "think_tokens": 881,
           "looping": false
         },
         {
@@ -3603,7 +3914,7 @@
           "id": "test/counting_and_probability/134.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2683,
+          "think_tokens": 1189,
           "looping": false
         },
         {
@@ -3612,7 +3923,7 @@
           "id": "test/algebra/1072.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1830,
+          "think_tokens": 1439,
           "looping": false
         },
         {
@@ -3621,7 +3932,7 @@
           "id": "test/counting_and_probability/119.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2599,
+          "think_tokens": 2820,
           "looping": false
         },
         {
@@ -3630,7 +3941,7 @@
           "id": "test/number_theory/627.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1524,
+          "think_tokens": 1168,
           "looping": false
         },
         {
@@ -3639,7 +3950,7 @@
           "id": "test/intermediate_algebra/428.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2514,
+          "think_tokens": 1682,
           "looping": false
         },
         {
@@ -3647,8 +3958,8 @@
           "dataset_index": 37,
           "id": "test/geometry/967.json",
           "closed": true,
-          "correct": true,
-          "think_tokens": 3003,
+          "correct": false,
+          "think_tokens": 893,
           "looping": false
         },
         {
@@ -3657,17 +3968,17 @@
           "id": "test/algebra/24.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 802,
+          "think_tokens": 666,
           "looping": false
         },
         {
           "seed": 137,
           "dataset_index": 39,
           "id": "test/number_theory/45.json",
-          "closed": true,
-          "correct": true,
-          "think_tokens": 2199,
-          "looping": false
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": true
         },
         {
           "seed": 137,
@@ -3675,16 +3986,16 @@
           "id": "test/prealgebra/930.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3566,
+          "think_tokens": 1294,
           "looping": false
         },
         {
           "seed": 137,
           "dataset_index": 41,
           "id": "test/geometry/627.json",
-          "closed": false,
+          "closed": true,
           "correct": false,
-          "think_tokens": 4096,
+          "think_tokens": 935,
           "looping": false
         },
         {
@@ -3693,7 +4004,7 @@
           "id": "test/algebra/2214.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1009,
+          "think_tokens": 796,
           "looping": false
         },
         {
@@ -3711,7 +4022,7 @@
           "id": "test/prealgebra/1558.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1728,
+          "think_tokens": 1082,
           "looping": false
         },
         {
@@ -3720,16 +4031,16 @@
           "id": "test/geometry/178.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1411,
+          "think_tokens": 1094,
           "looping": false
         },
         {
           "seed": 137,
           "dataset_index": 46,
           "id": "test/precalculus/285.json",
-          "closed": true,
+          "closed": false,
           "correct": false,
-          "think_tokens": 3833,
+          "think_tokens": 4096,
           "looping": false
         },
         {
@@ -3738,7 +4049,7 @@
           "id": "test/algebra/305.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1534,
+          "think_tokens": 1055,
           "looping": false
         },
         {
@@ -3747,7 +4058,7 @@
           "id": "test/algebra/1265.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 684,
+          "think_tokens": 746,
           "looping": false
         },
         {
@@ -3756,7 +4067,7 @@
           "id": "test/prealgebra/1388.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1325,
+          "think_tokens": 1027,
           "looping": false
         },
         {
@@ -3765,16 +4076,16 @@
           "id": "test/number_theory/1055.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2445,
+          "think_tokens": 1914,
           "looping": false
         },
         {
           "seed": 137,
           "dataset_index": 51,
           "id": "test/intermediate_algebra/1217.json",
-          "closed": true,
+          "closed": false,
           "correct": false,
-          "think_tokens": 3834,
+          "think_tokens": 677,
           "looping": false
         },
         {
@@ -3783,7 +4094,7 @@
           "id": "test/prealgebra/951.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1984,
+          "think_tokens": 1966,
           "looping": false
         },
         {
@@ -3792,7 +4103,7 @@
           "id": "test/precalculus/1105.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 674,
+          "think_tokens": 932,
           "looping": false
         },
         {
@@ -3801,7 +4112,7 @@
           "id": "test/prealgebra/572.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 754,
+          "think_tokens": 569,
           "looping": false
         },
         {
@@ -3810,7 +4121,7 @@
           "id": "test/algebra/187.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1501,
+          "think_tokens": 1729,
           "looping": false
         },
         {
@@ -3819,7 +4130,7 @@
           "id": "test/algebra/769.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 950,
+          "think_tokens": 437,
           "looping": false
         },
         {
@@ -3828,7 +4139,7 @@
           "id": "test/intermediate_algebra/1168.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1256,
+          "think_tokens": 828,
           "looping": false
         },
         {
@@ -3837,7 +4148,7 @@
           "id": "test/algebra/722.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 882,
+          "think_tokens": 1092,
           "looping": false
         },
         {
@@ -3846,7 +4157,7 @@
           "id": "test/prealgebra/1247.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1781,
+          "think_tokens": 1126,
           "looping": false
         },
         {
@@ -3862,9 +4173,9 @@
           "seed": 137,
           "dataset_index": 61,
           "id": "test/intermediate_algebra/1247.json",
-          "closed": false,
-          "correct": false,
-          "think_tokens": 4096,
+          "closed": true,
+          "correct": true,
+          "think_tokens": 3669,
           "looping": false
         },
         {
@@ -3882,7 +4193,7 @@
           "id": "test/intermediate_algebra/279.json",
           "closed": false,
           "correct": false,
-          "think_tokens": 4096,
+          "think_tokens": 1628,
           "looping": false
         }
       ],
@@ -3893,7 +4204,7 @@
           "id": "HumanEval/0",
           "closed": true,
           "correct": true,
-          "think_tokens": 497,
+          "think_tokens": 470,
           "looping": false
         },
         {
@@ -3902,7 +4213,7 @@
           "id": "HumanEval/1",
           "closed": true,
           "correct": true,
-          "think_tokens": 849,
+          "think_tokens": 313,
           "looping": false
         },
         {
@@ -3911,7 +4222,7 @@
           "id": "HumanEval/2",
           "closed": true,
           "correct": true,
-          "think_tokens": 414,
+          "think_tokens": 224,
           "looping": false
         },
         {
@@ -3920,7 +4231,7 @@
           "id": "HumanEval/3",
           "closed": true,
           "correct": true,
-          "think_tokens": 216,
+          "think_tokens": 427,
           "looping": false
         },
         {
@@ -3929,7 +4240,7 @@
           "id": "HumanEval/4",
           "closed": true,
           "correct": true,
-          "think_tokens": 460,
+          "think_tokens": 604,
           "looping": false
         },
         {
@@ -3938,7 +4249,7 @@
           "id": "HumanEval/5",
           "closed": true,
           "correct": true,
-          "think_tokens": 358,
+          "think_tokens": 413,
           "looping": false
         },
         {
@@ -3947,8 +4258,8 @@
           "id": "HumanEval/6",
           "closed": true,
           "correct": true,
-          "think_tokens": 507,
-          "looping": true
+          "think_tokens": 578,
+          "looping": false
         },
         {
           "seed": 42,
@@ -3956,7 +4267,7 @@
           "id": "HumanEval/7",
           "closed": true,
           "correct": true,
-          "think_tokens": 270,
+          "think_tokens": 261,
           "looping": false
         },
         {
@@ -3965,7 +4276,7 @@
           "id": "HumanEval/8",
           "closed": true,
           "correct": true,
-          "think_tokens": 316,
+          "think_tokens": 478,
           "looping": false
         },
         {
@@ -3974,7 +4285,7 @@
           "id": "HumanEval/9",
           "closed": true,
           "correct": true,
-          "think_tokens": 511,
+          "think_tokens": 534,
           "looping": false
         },
         {
@@ -3983,7 +4294,7 @@
           "id": "HumanEval/10",
           "closed": true,
           "correct": true,
-          "think_tokens": 492,
+          "think_tokens": 611,
           "looping": false
         },
         {
@@ -3992,7 +4303,7 @@
           "id": "HumanEval/11",
           "closed": true,
           "correct": true,
-          "think_tokens": 470,
+          "think_tokens": 445,
           "looping": false
         },
         {
@@ -4001,7 +4312,7 @@
           "id": "HumanEval/12",
           "closed": true,
           "correct": true,
-          "think_tokens": 400,
+          "think_tokens": 403,
           "looping": false
         },
         {
@@ -4010,7 +4321,7 @@
           "id": "HumanEval/13",
           "closed": true,
           "correct": true,
-          "think_tokens": 348,
+          "think_tokens": 384,
           "looping": false
         },
         {
@@ -4019,7 +4330,7 @@
           "id": "HumanEval/14",
           "closed": true,
           "correct": true,
-          "think_tokens": 322,
+          "think_tokens": 246,
           "looping": false
         },
         {
@@ -4028,7 +4339,7 @@
           "id": "HumanEval/15",
           "closed": true,
           "correct": true,
-          "think_tokens": 227,
+          "think_tokens": 233,
           "looping": false
         },
         {
@@ -4037,7 +4348,7 @@
           "id": "HumanEval/16",
           "closed": true,
           "correct": true,
-          "think_tokens": 338,
+          "think_tokens": 347,
           "looping": false
         },
         {
@@ -4046,7 +4357,7 @@
           "id": "HumanEval/17",
           "closed": true,
           "correct": true,
-          "think_tokens": 394,
+          "think_tokens": 523,
           "looping": false
         },
         {
@@ -4055,7 +4366,7 @@
           "id": "HumanEval/18",
           "closed": true,
           "correct": true,
-          "think_tokens": 575,
+          "think_tokens": 614,
           "looping": false
         },
         {
@@ -4064,7 +4375,7 @@
           "id": "HumanEval/19",
           "closed": true,
           "correct": true,
-          "think_tokens": 511,
+          "think_tokens": 540,
           "looping": false
         },
         {
@@ -4073,7 +4384,7 @@
           "id": "HumanEval/20",
           "closed": true,
           "correct": true,
-          "think_tokens": 723,
+          "think_tokens": 531,
           "looping": false
         },
         {
@@ -4082,7 +4393,7 @@
           "id": "HumanEval/21",
           "closed": true,
           "correct": true,
-          "think_tokens": 575,
+          "think_tokens": 282,
           "looping": false
         },
         {
@@ -4091,7 +4402,7 @@
           "id": "HumanEval/22",
           "closed": true,
           "correct": true,
-          "think_tokens": 436,
+          "think_tokens": 411,
           "looping": false
         },
         {
@@ -4100,7 +4411,7 @@
           "id": "HumanEval/23",
           "closed": true,
           "correct": true,
-          "think_tokens": 307,
+          "think_tokens": 428,
           "looping": false
         },
         {
@@ -4109,7 +4420,7 @@
           "id": "HumanEval/24",
           "closed": true,
           "correct": true,
-          "think_tokens": 561,
+          "think_tokens": 418,
           "looping": false
         },
         {
@@ -4118,7 +4429,7 @@
           "id": "HumanEval/25",
           "closed": true,
           "correct": true,
-          "think_tokens": 652,
+          "think_tokens": 600,
           "looping": false
         },
         {
@@ -4127,7 +4438,7 @@
           "id": "HumanEval/26",
           "closed": true,
           "correct": true,
-          "think_tokens": 416,
+          "think_tokens": 403,
           "looping": false
         },
         {
@@ -4136,7 +4447,7 @@
           "id": "HumanEval/27",
           "closed": true,
           "correct": true,
-          "think_tokens": 292,
+          "think_tokens": 217,
           "looping": false
         },
         {
@@ -4145,7 +4456,7 @@
           "id": "HumanEval/28",
           "closed": true,
           "correct": true,
-          "think_tokens": 400,
+          "think_tokens": 405,
           "looping": false
         },
         {
@@ -4154,7 +4465,7 @@
           "id": "HumanEval/29",
           "closed": true,
           "correct": true,
-          "think_tokens": 282,
+          "think_tokens": 264,
           "looping": false
         },
         {
@@ -4163,7 +4474,7 @@
           "id": "HumanEval/30",
           "closed": true,
           "correct": true,
-          "think_tokens": 312,
+          "think_tokens": 865,
           "looping": false
         },
         {
@@ -4172,7 +4483,7 @@
           "id": "HumanEval/31",
           "closed": true,
           "correct": true,
-          "think_tokens": 552,
+          "think_tokens": 441,
           "looping": false
         },
         {
@@ -4181,7 +4492,7 @@
           "id": "HumanEval/32",
           "closed": true,
           "correct": true,
-          "think_tokens": 943,
+          "think_tokens": 874,
           "looping": false
         },
         {
@@ -4190,7 +4501,7 @@
           "id": "HumanEval/33",
           "closed": true,
           "correct": true,
-          "think_tokens": 562,
+          "think_tokens": 521,
           "looping": false
         },
         {
@@ -4199,7 +4510,7 @@
           "id": "HumanEval/34",
           "closed": true,
           "correct": true,
-          "think_tokens": 244,
+          "think_tokens": 201,
           "looping": false
         },
         {
@@ -4208,7 +4519,7 @@
           "id": "HumanEval/35",
           "closed": true,
           "correct": true,
-          "think_tokens": 534,
+          "think_tokens": 137,
           "looping": false
         },
         {
@@ -4217,7 +4528,7 @@
           "id": "HumanEval/36",
           "closed": true,
           "correct": true,
-          "think_tokens": 676,
+          "think_tokens": 563,
           "looping": false
         },
         {
@@ -4226,7 +4537,7 @@
           "id": "HumanEval/37",
           "closed": true,
           "correct": true,
-          "think_tokens": 436,
+          "think_tokens": 541,
           "looping": false
         },
         {
@@ -4235,7 +4546,7 @@
           "id": "HumanEval/38",
           "closed": true,
           "correct": true,
-          "think_tokens": 459,
+          "think_tokens": 542,
           "looping": false
         },
         {
@@ -4244,7 +4555,7 @@
           "id": "HumanEval/39",
           "closed": true,
           "correct": true,
-          "think_tokens": 647,
+          "think_tokens": 614,
           "looping": false
         },
         {
@@ -4253,7 +4564,7 @@
           "id": "HumanEval/40",
           "closed": true,
           "correct": true,
-          "think_tokens": 546,
+          "think_tokens": 618,
           "looping": false
         },
         {
@@ -4262,7 +4573,7 @@
           "id": "HumanEval/41",
           "closed": true,
           "correct": true,
-          "think_tokens": 635,
+          "think_tokens": 438,
           "looping": false
         },
         {
@@ -4271,7 +4582,7 @@
           "id": "HumanEval/42",
           "closed": true,
           "correct": true,
-          "think_tokens": 350,
+          "think_tokens": 328,
           "looping": false
         },
         {
@@ -4280,7 +4591,7 @@
           "id": "HumanEval/43",
           "closed": true,
           "correct": true,
-          "think_tokens": 814,
+          "think_tokens": 419,
           "looping": false
         },
         {
@@ -4289,7 +4600,7 @@
           "id": "HumanEval/44",
           "closed": true,
           "correct": true,
-          "think_tokens": 525,
+          "think_tokens": 290,
           "looping": false
         },
         {
@@ -4298,7 +4609,7 @@
           "id": "HumanEval/45",
           "closed": true,
           "correct": true,
-          "think_tokens": 191,
+          "think_tokens": 130,
           "looping": false
         },
         {
@@ -4307,7 +4618,7 @@
           "id": "HumanEval/46",
           "closed": true,
           "correct": true,
-          "think_tokens": 744,
+          "think_tokens": 724,
           "looping": false
         },
         {
@@ -4316,7 +4627,7 @@
           "id": "HumanEval/47",
           "closed": true,
           "correct": true,
-          "think_tokens": 469,
+          "think_tokens": 636,
           "looping": false
         },
         {
@@ -4325,7 +4636,7 @@
           "id": "HumanEval/48",
           "closed": true,
           "correct": true,
-          "think_tokens": 280,
+          "think_tokens": 302,
           "looping": false
         },
         {
@@ -4334,7 +4645,7 @@
           "id": "HumanEval/49",
           "closed": true,
           "correct": true,
-          "think_tokens": 873,
+          "think_tokens": 357,
           "looping": false
         },
         {
@@ -4343,7 +4654,7 @@
           "id": "HumanEval/50",
           "closed": true,
           "correct": true,
-          "think_tokens": 348,
+          "think_tokens": 212,
           "looping": false
         },
         {
@@ -4352,7 +4663,7 @@
           "id": "HumanEval/51",
           "closed": true,
           "correct": true,
-          "think_tokens": 378,
+          "think_tokens": 527,
           "looping": false
         },
         {
@@ -4361,7 +4672,7 @@
           "id": "HumanEval/52",
           "closed": true,
           "correct": true,
-          "think_tokens": 255,
+          "think_tokens": 231,
           "looping": false
         },
         {
@@ -4370,7 +4681,7 @@
           "id": "HumanEval/53",
           "closed": true,
           "correct": true,
-          "think_tokens": 457,
+          "think_tokens": 292,
           "looping": false
         },
         {
@@ -4379,7 +4690,7 @@
           "id": "HumanEval/54",
           "closed": true,
           "correct": true,
-          "think_tokens": 610,
+          "think_tokens": 447,
           "looping": false
         },
         {
@@ -4388,7 +4699,7 @@
           "id": "HumanEval/55",
           "closed": true,
           "correct": true,
-          "think_tokens": 453,
+          "think_tokens": 251,
           "looping": false
         },
         {
@@ -4397,7 +4708,7 @@
           "id": "HumanEval/56",
           "closed": true,
           "correct": true,
-          "think_tokens": 400,
+          "think_tokens": 407,
           "looping": false
         },
         {
@@ -4405,8 +4716,8 @@
           "dataset_index": 57,
           "id": "HumanEval/57",
           "closed": true,
-          "correct": true,
-          "think_tokens": 529,
+          "correct": false,
+          "think_tokens": 532,
           "looping": false
         },
         {
@@ -4415,7 +4726,7 @@
           "id": "HumanEval/58",
           "closed": true,
           "correct": true,
-          "think_tokens": 588,
+          "think_tokens": 601,
           "looping": false
         },
         {
@@ -4424,7 +4735,7 @@
           "id": "HumanEval/59",
           "closed": true,
           "correct": true,
-          "think_tokens": 700,
+          "think_tokens": 336,
           "looping": false
         },
         {
@@ -4433,7 +4744,7 @@
           "id": "HumanEval/60",
           "closed": true,
           "correct": true,
-          "think_tokens": 224,
+          "think_tokens": 400,
           "looping": false
         },
         {
@@ -4442,7 +4753,7 @@
           "id": "HumanEval/61",
           "closed": true,
           "correct": true,
-          "think_tokens": 393,
+          "think_tokens": 355,
           "looping": false
         },
         {
@@ -4451,7 +4762,7 @@
           "id": "HumanEval/62",
           "closed": true,
           "correct": true,
-          "think_tokens": 520,
+          "think_tokens": 475,
           "looping": false
         },
         {
@@ -4460,7 +4771,7 @@
           "id": "HumanEval/63",
           "closed": true,
           "correct": true,
-          "think_tokens": 443,
+          "think_tokens": 406,
           "looping": false
         },
         {
@@ -4469,7 +4780,7 @@
           "id": "HumanEval/0",
           "closed": true,
           "correct": true,
-          "think_tokens": 558,
+          "think_tokens": 652,
           "looping": false
         },
         {
@@ -4478,7 +4789,7 @@
           "id": "HumanEval/1",
           "closed": true,
           "correct": true,
-          "think_tokens": 552,
+          "think_tokens": 467,
           "looping": false
         },
         {
@@ -4487,7 +4798,7 @@
           "id": "HumanEval/2",
           "closed": true,
           "correct": true,
-          "think_tokens": 454,
+          "think_tokens": 251,
           "looping": false
         },
         {
@@ -4496,7 +4807,7 @@
           "id": "HumanEval/3",
           "closed": true,
           "correct": true,
-          "think_tokens": 520,
+          "think_tokens": 439,
           "looping": false
         },
         {
@@ -4505,7 +4816,7 @@
           "id": "HumanEval/4",
           "closed": true,
           "correct": true,
-          "think_tokens": 476,
+          "think_tokens": 437,
           "looping": false
         },
         {
@@ -4514,7 +4825,7 @@
           "id": "HumanEval/5",
           "closed": true,
           "correct": true,
-          "think_tokens": 451,
+          "think_tokens": 288,
           "looping": false
         },
         {
@@ -4523,8 +4834,8 @@
           "id": "HumanEval/6",
           "closed": true,
           "correct": true,
-          "think_tokens": 769,
-          "looping": false
+          "think_tokens": 688,
+          "looping": true
         },
         {
           "seed": 137,
@@ -4532,7 +4843,7 @@
           "id": "HumanEval/7",
           "closed": true,
           "correct": true,
-          "think_tokens": 281,
+          "think_tokens": 289,
           "looping": false
         },
         {
@@ -4541,8 +4852,8 @@
           "id": "HumanEval/8",
           "closed": true,
           "correct": true,
-          "think_tokens": 488,
-          "looping": true
+          "think_tokens": 261,
+          "looping": false
         },
         {
           "seed": 137,
@@ -4550,7 +4861,7 @@
           "id": "HumanEval/9",
           "closed": true,
           "correct": true,
-          "think_tokens": 504,
+          "think_tokens": 494,
           "looping": false
         },
         {
@@ -4559,7 +4870,7 @@
           "id": "HumanEval/10",
           "closed": true,
           "correct": true,
-          "think_tokens": 553,
+          "think_tokens": 651,
           "looping": false
         },
         {
@@ -4568,7 +4879,7 @@
           "id": "HumanEval/11",
           "closed": true,
           "correct": true,
-          "think_tokens": 612,
+          "think_tokens": 400,
           "looping": false
         },
         {
@@ -4577,7 +4888,7 @@
           "id": "HumanEval/12",
           "closed": true,
           "correct": true,
-          "think_tokens": 341,
+          "think_tokens": 317,
           "looping": false
         },
         {
@@ -4586,7 +4897,7 @@
           "id": "HumanEval/13",
           "closed": true,
           "correct": true,
-          "think_tokens": 197,
+          "think_tokens": 370,
           "looping": false
         },
         {
@@ -4595,7 +4906,7 @@
           "id": "HumanEval/14",
           "closed": true,
           "correct": true,
-          "think_tokens": 287,
+          "think_tokens": 208,
           "looping": false
         },
         {
@@ -4604,7 +4915,7 @@
           "id": "HumanEval/15",
           "closed": true,
           "correct": true,
-          "think_tokens": 277,
+          "think_tokens": 242,
           "looping": false
         },
         {
@@ -4613,7 +4924,7 @@
           "id": "HumanEval/16",
           "closed": true,
           "correct": true,
-          "think_tokens": 237,
+          "think_tokens": 208,
           "looping": false
         },
         {
@@ -4622,7 +4933,7 @@
           "id": "HumanEval/17",
           "closed": true,
           "correct": true,
-          "think_tokens": 564,
+          "think_tokens": 363,
           "looping": false
         },
         {
@@ -4631,7 +4942,7 @@
           "id": "HumanEval/18",
           "closed": true,
           "correct": true,
-          "think_tokens": 536,
+          "think_tokens": 468,
           "looping": false
         },
         {
@@ -4640,7 +4951,7 @@
           "id": "HumanEval/19",
           "closed": true,
           "correct": true,
-          "think_tokens": 543,
+          "think_tokens": 511,
           "looping": false
         },
         {
@@ -4649,16 +4960,16 @@
           "id": "HumanEval/20",
           "closed": true,
           "correct": true,
-          "think_tokens": 676,
+          "think_tokens": 699,
           "looping": false
         },
         {
           "seed": 137,
           "dataset_index": 21,
           "id": "HumanEval/21",
-          "closed": true,
-          "correct": true,
-          "think_tokens": 689,
+          "closed": false,
+          "correct": false,
+          "think_tokens": 264,
           "looping": false
         },
         {
@@ -4667,7 +4978,7 @@
           "id": "HumanEval/22",
           "closed": true,
           "correct": true,
-          "think_tokens": 415,
+          "think_tokens": 438,
           "looping": false
         },
         {
@@ -4676,7 +4987,7 @@
           "id": "HumanEval/23",
           "closed": true,
           "correct": true,
-          "think_tokens": 106,
+          "think_tokens": 80,
           "looping": false
         },
         {
@@ -4685,7 +4996,7 @@
           "id": "HumanEval/24",
           "closed": true,
           "correct": true,
-          "think_tokens": 561,
+          "think_tokens": 416,
           "looping": false
         },
         {
@@ -4694,7 +5005,7 @@
           "id": "HumanEval/25",
           "closed": true,
           "correct": true,
-          "think_tokens": 592,
+          "think_tokens": 406,
           "looping": false
         },
         {
@@ -4703,7 +5014,7 @@
           "id": "HumanEval/26",
           "closed": true,
           "correct": true,
-          "think_tokens": 416,
+          "think_tokens": 398,
           "looping": false
         },
         {
@@ -4712,7 +5023,7 @@
           "id": "HumanEval/27",
           "closed": true,
           "correct": true,
-          "think_tokens": 281,
+          "think_tokens": 125,
           "looping": false
         },
         {
@@ -4721,7 +5032,7 @@
           "id": "HumanEval/28",
           "closed": true,
           "correct": true,
-          "think_tokens": 171,
+          "think_tokens": 75,
           "looping": false
         },
         {
@@ -4730,7 +5041,7 @@
           "id": "HumanEval/29",
           "closed": true,
           "correct": true,
-          "think_tokens": 215,
+          "think_tokens": 291,
           "looping": false
         },
         {
@@ -4739,7 +5050,7 @@
           "id": "HumanEval/30",
           "closed": true,
           "correct": true,
-          "think_tokens": 325,
+          "think_tokens": 340,
           "looping": false
         },
         {
@@ -4747,8 +5058,8 @@
           "dataset_index": 31,
           "id": "HumanEval/31",
           "closed": true,
-          "correct": true,
-          "think_tokens": 524,
+          "correct": false,
+          "think_tokens": 475,
           "looping": false
         },
         {
@@ -4757,7 +5068,7 @@
           "id": "HumanEval/32",
           "closed": true,
           "correct": true,
-          "think_tokens": 1021,
+          "think_tokens": 1081,
           "looping": false
         },
         {
@@ -4766,7 +5077,7 @@
           "id": "HumanEval/33",
           "closed": true,
           "correct": true,
-          "think_tokens": 493,
+          "think_tokens": 484,
           "looping": false
         },
         {
@@ -4775,7 +5086,7 @@
           "id": "HumanEval/34",
           "closed": true,
           "correct": true,
-          "think_tokens": 277,
+          "think_tokens": 295,
           "looping": false
         },
         {
@@ -4784,7 +5095,7 @@
           "id": "HumanEval/35",
           "closed": true,
           "correct": true,
-          "think_tokens": 328,
+          "think_tokens": 290,
           "looping": false
         },
         {
@@ -4793,7 +5104,7 @@
           "id": "HumanEval/36",
           "closed": true,
           "correct": true,
-          "think_tokens": 679,
+          "think_tokens": 471,
           "looping": false
         },
         {
@@ -4802,7 +5113,7 @@
           "id": "HumanEval/37",
           "closed": true,
           "correct": true,
-          "think_tokens": 597,
+          "think_tokens": 677,
           "looping": false
         },
         {
@@ -4811,7 +5122,7 @@
           "id": "HumanEval/38",
           "closed": true,
           "correct": true,
-          "think_tokens": 577,
+          "think_tokens": 452,
           "looping": false
         },
         {
@@ -4819,8 +5130,8 @@
           "dataset_index": 39,
           "id": "HumanEval/39",
           "closed": true,
-          "correct": true,
-          "think_tokens": 725,
+          "correct": false,
+          "think_tokens": 646,
           "looping": false
         },
         {
@@ -4829,7 +5140,7 @@
           "id": "HumanEval/40",
           "closed": true,
           "correct": true,
-          "think_tokens": 739,
+          "think_tokens": 607,
           "looping": false
         },
         {
@@ -4838,7 +5149,7 @@
           "id": "HumanEval/41",
           "closed": true,
           "correct": true,
-          "think_tokens": 496,
+          "think_tokens": 485,
           "looping": false
         },
         {
@@ -4847,7 +5158,7 @@
           "id": "HumanEval/42",
           "closed": true,
           "correct": true,
-          "think_tokens": 331,
+          "think_tokens": 218,
           "looping": false
         },
         {
@@ -4856,7 +5167,7 @@
           "id": "HumanEval/43",
           "closed": true,
           "correct": true,
-          "think_tokens": 474,
+          "think_tokens": 497,
           "looping": false
         },
         {
@@ -4865,7 +5176,7 @@
           "id": "HumanEval/44",
           "closed": true,
           "correct": true,
-          "think_tokens": 464,
+          "think_tokens": 349,
           "looping": false
         },
         {
@@ -4874,7 +5185,7 @@
           "id": "HumanEval/45",
           "closed": true,
           "correct": true,
-          "think_tokens": 164,
+          "think_tokens": 115,
           "looping": false
         },
         {
@@ -4883,7 +5194,7 @@
           "id": "HumanEval/46",
           "closed": true,
           "correct": true,
-          "think_tokens": 532,
+          "think_tokens": 759,
           "looping": false
         },
         {
@@ -4892,7 +5203,7 @@
           "id": "HumanEval/47",
           "closed": true,
           "correct": true,
-          "think_tokens": 621,
+          "think_tokens": 533,
           "looping": false
         },
         {
@@ -4901,7 +5212,7 @@
           "id": "HumanEval/48",
           "closed": true,
           "correct": true,
-          "think_tokens": 310,
+          "think_tokens": 227,
           "looping": false
         },
         {
@@ -4910,7 +5221,7 @@
           "id": "HumanEval/49",
           "closed": true,
           "correct": true,
-          "think_tokens": 465,
+          "think_tokens": 422,
           "looping": false
         },
         {
@@ -4919,7 +5230,7 @@
           "id": "HumanEval/50",
           "closed": true,
           "correct": true,
-          "think_tokens": 343,
+          "think_tokens": 279,
           "looping": false
         },
         {
@@ -4928,7 +5239,7 @@
           "id": "HumanEval/51",
           "closed": true,
           "correct": true,
-          "think_tokens": 393,
+          "think_tokens": 330,
           "looping": false
         },
         {
@@ -4937,7 +5248,7 @@
           "id": "HumanEval/52",
           "closed": true,
           "correct": true,
-          "think_tokens": 281,
+          "think_tokens": 406,
           "looping": false
         },
         {
@@ -4946,7 +5257,7 @@
           "id": "HumanEval/53",
           "closed": true,
           "correct": true,
-          "think_tokens": 282,
+          "think_tokens": 380,
           "looping": false
         },
         {
@@ -4955,7 +5266,7 @@
           "id": "HumanEval/54",
           "closed": true,
           "correct": true,
-          "think_tokens": 578,
+          "think_tokens": 430,
           "looping": false
         },
         {
@@ -4964,7 +5275,7 @@
           "id": "HumanEval/55",
           "closed": true,
           "correct": true,
-          "think_tokens": 604,
+          "think_tokens": 318,
           "looping": false
         },
         {
@@ -4973,7 +5284,7 @@
           "id": "HumanEval/56",
           "closed": true,
           "correct": true,
-          "think_tokens": 412,
+          "think_tokens": 420,
           "looping": false
         },
         {
@@ -4981,8 +5292,8 @@
           "dataset_index": 57,
           "id": "HumanEval/57",
           "closed": true,
-          "correct": true,
-          "think_tokens": 667,
+          "correct": false,
+          "think_tokens": 491,
           "looping": false
         },
         {
@@ -4991,7 +5302,7 @@
           "id": "HumanEval/58",
           "closed": true,
           "correct": true,
-          "think_tokens": 362,
+          "think_tokens": 353,
           "looping": false
         },
         {
@@ -5000,7 +5311,7 @@
           "id": "HumanEval/59",
           "closed": true,
           "correct": true,
-          "think_tokens": 815,
+          "think_tokens": 470,
           "looping": false
         },
         {
@@ -5009,7 +5320,7 @@
           "id": "HumanEval/60",
           "closed": true,
           "correct": true,
-          "think_tokens": 265,
+          "think_tokens": 245,
           "looping": false
         },
         {
@@ -5018,7 +5329,7 @@
           "id": "HumanEval/61",
           "closed": true,
           "correct": true,
-          "think_tokens": 382,
+          "think_tokens": 316,
           "looping": false
         },
         {
@@ -5027,7 +5338,7 @@
           "id": "HumanEval/62",
           "closed": true,
           "correct": true,
-          "think_tokens": 477,
+          "think_tokens": 413,
           "looping": false
         },
         {
@@ -5036,7 +5347,7 @@
           "id": "HumanEval/63",
           "closed": true,
           "correct": true,
-          "think_tokens": 728,
+          "think_tokens": 751,
           "looping": false
         }
       ]
@@ -5044,16 +5355,16 @@
     "builtin_low_effort": null,
     "paired_mcnemar": {
       "math_mcnemar": {
-        "gate_wins": 29,
+        "gate_wins": 44,
         "base_wins": 0,
-        "n_discordant": 29,
+        "n_discordant": 44,
         "exact_two_sided_p": 0.0
       },
       "code_mcnemar": {
         "gate_wins": 0,
-        "base_wins": 0,
-        "n_discordant": 0,
-        "exact_two_sided_p": 1.0
+        "base_wins": 5,
+        "n_discordant": 5,
+        "exact_two_sided_p": 0.0625
       }
     }
   },
@@ -5188,7 +5499,26 @@
       "mean_think_tokens": 3471.9,
       "close_rate": 0.9375,
       "loop_rate": 0.0938,
-      "elapsed_s": 201.53,
+      "elapsed_s": 203.2,
+      "per_seed": [
+        {
+          "seed": 42,
+          "math_correct": 37,
+          "math_closed": 42,
+          "math_total": 48,
+          "math_acc": 0.7708,
+          "math_acc_given_closed": 0.881,
+          "code_correct": 47,
+          "code_closed": 48,
+          "code_total": 48,
+          "code_pass1": 0.9792,
+          "code_pass1_given_closed": 0.9792,
+          "mean_think_tokens": 3471.9,
+          "close_rate": 0.9375,
+          "loop_rate": 0.0938,
+          "elapsed_s": 203.2
+        }
+      ],
       "per_problem_math": [
         {
           "seed": 42,
@@ -6059,32 +6389,51 @@
       ]
     },
     "autogamma_gate": {
-      "label": "gate_16k_g1.50",
-      "gamma": 1.5,
+      "label": "gate_16k_g4.50",
+      "gamma": 4.5,
       "effort": "high",
-      "wikitext2_ppl": 11.072,
-      "math_correct_total": 43,
-      "math_closed_total": 47,
+      "wikitext2_ppl": 11.4995,
+      "math_correct_total": 37,
+      "math_closed_total": 43,
       "math_n_total": 48,
-      "math_acc": 0.8958,
-      "math_acc_given_closed": 0.9149,
+      "math_acc": 0.7708,
+      "math_acc_given_closed": 0.8605,
       "math_wilson_95ci": [
-        0.7783,
-        0.9547
+        0.6346,
+        0.8669
       ],
-      "code_correct_total": 47,
-      "code_closed_total": 48,
+      "code_correct_total": 45,
+      "code_closed_total": 47,
       "code_n_total": 48,
-      "code_pass1": 0.9792,
-      "code_pass1_given_closed": 0.9792,
+      "code_pass1": 0.9375,
+      "code_pass1_given_closed": 0.9574,
       "code_wilson_95ci": [
-        0.891,
-        0.9963
+        0.8316,
+        0.9785
       ],
-      "mean_think_tokens": 2042.5,
-      "close_rate": 0.9896,
-      "loop_rate": 0.0208,
-      "elapsed_s": 143.07,
+      "mean_think_tokens": 1614.5,
+      "close_rate": 0.9375,
+      "loop_rate": 0.0312,
+      "elapsed_s": 132.03,
+      "per_seed": [
+        {
+          "seed": 42,
+          "math_correct": 37,
+          "math_closed": 43,
+          "math_total": 48,
+          "math_acc": 0.7708,
+          "math_acc_given_closed": 0.8605,
+          "code_correct": 45,
+          "code_closed": 47,
+          "code_total": 48,
+          "code_pass1": 0.9375,
+          "code_pass1_given_closed": 0.9574,
+          "mean_think_tokens": 1614.5,
+          "close_rate": 0.9375,
+          "loop_rate": 0.0312,
+          "elapsed_s": 132.03
+        }
+      ],
       "per_problem_math": [
         {
           "seed": 42,
@@ -6092,16 +6441,16 @@
           "id": "test/precalculus/807.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 986,
+          "think_tokens": 1303,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 1,
           "id": "test/intermediate_algebra/1994.json",
-          "closed": true,
-          "correct": true,
-          "think_tokens": 3399,
+          "closed": false,
+          "correct": false,
+          "think_tokens": 2816,
           "looping": false
         },
         {
@@ -6110,7 +6459,7 @@
           "id": "test/algebra/2584.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 664,
+          "think_tokens": 1110,
           "looping": false
         },
         {
@@ -6119,7 +6468,7 @@
           "id": "test/number_theory/572.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1680,
+          "think_tokens": 1013,
           "looping": false
         },
         {
@@ -6127,8 +6476,8 @@
           "dataset_index": 4,
           "id": "test/algebra/1349.json",
           "closed": true,
-          "correct": true,
-          "think_tokens": 4201,
+          "correct": false,
+          "think_tokens": 1456,
           "looping": false
         },
         {
@@ -6137,7 +6486,7 @@
           "id": "test/prealgebra/1622.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 944,
+          "think_tokens": 652,
           "looping": false
         },
         {
@@ -6146,7 +6495,7 @@
           "id": "test/number_theory/515.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1057,
+          "think_tokens": 792,
           "looping": false
         },
         {
@@ -6154,8 +6503,8 @@
           "dataset_index": 7,
           "id": "test/precalculus/927.json",
           "closed": true,
-          "correct": false,
-          "think_tokens": 3418,
+          "correct": true,
+          "think_tokens": 2035,
           "looping": false
         },
         {
@@ -6164,7 +6513,7 @@
           "id": "test/algebra/2036.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1160,
+          "think_tokens": 673,
           "looping": false
         },
         {
@@ -6173,7 +6522,7 @@
           "id": "test/prealgebra/1139.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 9406,
+          "think_tokens": 10800,
           "looping": false
         },
         {
@@ -6182,7 +6531,7 @@
           "id": "test/number_theory/1032.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2666,
+          "think_tokens": 1179,
           "looping": false
         },
         {
@@ -6191,7 +6540,7 @@
           "id": "test/intermediate_algebra/1197.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 12278,
+          "think_tokens": 11338,
           "looping": false
         },
         {
@@ -6200,7 +6549,7 @@
           "id": "test/number_theory/737.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 4433,
+          "think_tokens": 870,
           "looping": false
         },
         {
@@ -6209,7 +6558,7 @@
           "id": "test/geometry/248.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 528,
+          "think_tokens": 540,
           "looping": false
         },
         {
@@ -6218,7 +6567,7 @@
           "id": "test/precalculus/1303.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 4581,
+          "think_tokens": 2698,
           "looping": false
         },
         {
@@ -6227,7 +6576,7 @@
           "id": "test/precalculus/990.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3613,
+          "think_tokens": 2269,
           "looping": false
         },
         {
@@ -6236,7 +6585,7 @@
           "id": "test/intermediate_algebra/134.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1255,
+          "think_tokens": 997,
           "looping": false
         },
         {
@@ -6245,16 +6594,16 @@
           "id": "test/precalculus/1199.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 8551,
+          "think_tokens": 4327,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 18,
           "id": "test/geometry/434.json",
-          "closed": true,
-          "correct": true,
-          "think_tokens": 13495,
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4914,
           "looping": false
         },
         {
@@ -6263,7 +6612,7 @@
           "id": "test/intermediate_algebra/1000.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 5354,
+          "think_tokens": 2560,
           "looping": false
         },
         {
@@ -6281,8 +6630,8 @@
           "id": "test/intermediate_algebra/607.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 9695,
-          "looping": true
+          "think_tokens": 1815,
+          "looping": false
         },
         {
           "seed": 42,
@@ -6290,7 +6639,7 @@
           "id": "test/algebra/1837.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3842,
+          "think_tokens": 2277,
           "looping": false
         },
         {
@@ -6299,7 +6648,7 @@
           "id": "test/algebra/2193.json",
           "closed": true,
           "correct": false,
-          "think_tokens": 1045,
+          "think_tokens": 789,
           "looping": false
         },
         {
@@ -6308,7 +6657,7 @@
           "id": "test/algebra/2427.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2746,
+          "think_tokens": 2492,
           "looping": false
         },
         {
@@ -6317,7 +6666,7 @@
           "id": "test/intermediate_algebra/1388.json",
           "closed": true,
           "correct": false,
-          "think_tokens": 6028,
+          "think_tokens": 608,
           "looping": false
         },
         {
@@ -6326,7 +6675,7 @@
           "id": "test/counting_and_probability/525.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 7090,
+          "think_tokens": 5594,
           "looping": false
         },
         {
@@ -6335,7 +6684,7 @@
           "id": "test/prealgebra/1840.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3588,
+          "think_tokens": 1323,
           "looping": false
         },
         {
@@ -6344,7 +6693,7 @@
           "id": "test/precalculus/779.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1125,
+          "think_tokens": 931,
           "looping": false
         },
         {
@@ -6353,7 +6702,7 @@
           "id": "test/counting_and_probability/666.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1358,
+          "think_tokens": 932,
           "looping": false
         },
         {
@@ -6361,8 +6710,8 @@
           "dataset_index": 30,
           "id": "test/number_theory/864.json",
           "closed": true,
-          "correct": true,
-          "think_tokens": 2779,
+          "correct": false,
+          "think_tokens": 620,
           "looping": false
         },
         {
@@ -6371,7 +6720,7 @@
           "id": "test/prealgebra/1302.json",
           "closed": true,
           "correct": false,
-          "think_tokens": 898,
+          "think_tokens": 590,
           "looping": false
         },
         {
@@ -6380,16 +6729,16 @@
           "id": "test/counting_and_probability/134.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1193,
+          "think_tokens": 734,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 33,
           "id": "test/algebra/1072.json",
-          "closed": true,
-          "correct": true,
-          "think_tokens": 1797,
+          "closed": false,
+          "correct": false,
+          "think_tokens": 999,
           "looping": false
         },
         {
@@ -6398,7 +6747,7 @@
           "id": "test/counting_and_probability/119.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2120,
+          "think_tokens": 1971,
           "looping": false
         },
         {
@@ -6407,7 +6756,7 @@
           "id": "test/number_theory/627.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2555,
+          "think_tokens": 1404,
           "looping": false
         },
         {
@@ -6416,7 +6765,7 @@
           "id": "test/intermediate_algebra/428.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 3491,
+          "think_tokens": 2223,
           "looping": false
         },
         {
@@ -6425,7 +6774,7 @@
           "id": "test/geometry/967.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 677,
+          "think_tokens": 684,
           "looping": false
         },
         {
@@ -6434,7 +6783,7 @@
           "id": "test/algebra/24.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 785,
+          "think_tokens": 786,
           "looping": false
         },
         {
@@ -6443,7 +6792,7 @@
           "id": "test/number_theory/45.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2280,
+          "think_tokens": 2264,
           "looping": false
         },
         {
@@ -6452,17 +6801,17 @@
           "id": "test/prealgebra/930.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1127,
+          "think_tokens": 1527,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 41,
           "id": "test/geometry/627.json",
-          "closed": true,
-          "correct": true,
-          "think_tokens": 3126,
-          "looping": false
+          "closed": false,
+          "correct": false,
+          "think_tokens": 16384,
+          "looping": true
         },
         {
           "seed": 42,
@@ -6470,26 +6819,26 @@
           "id": "test/algebra/2214.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 889,
+          "think_tokens": 919,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 43,
           "id": "test/intermediate_algebra/1454.json",
-          "closed": false,
+          "closed": true,
           "correct": false,
-          "think_tokens": 16384,
-          "looping": false
+          "think_tokens": 9152,
+          "looping": true
         },
         {
           "seed": 42,
           "dataset_index": 44,
           "id": "test/prealgebra/1558.json",
-          "closed": true,
-          "correct": true,
-          "think_tokens": 1966,
-          "looping": false
+          "closed": false,
+          "correct": false,
+          "think_tokens": 16384,
+          "looping": true
         },
         {
           "seed": 42,
@@ -6497,7 +6846,7 @@
           "id": "test/geometry/178.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 1080,
+          "think_tokens": 959,
           "looping": false
         },
         {
@@ -6506,7 +6855,7 @@
           "id": "test/precalculus/285.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 6656,
+          "think_tokens": 2453,
           "looping": false
         },
         {
@@ -6515,7 +6864,7 @@
           "id": "test/algebra/305.json",
           "closed": true,
           "correct": true,
-          "think_tokens": 2316,
+          "think_tokens": 1902,
           "looping": false
         }
       ],
@@ -6526,7 +6875,7 @@
           "id": "HumanEval/0",
           "closed": true,
           "correct": true,
-          "think_tokens": 513,
+          "think_tokens": 543,
           "looping": false
         },
         {
@@ -6535,7 +6884,7 @@
           "id": "HumanEval/1",
           "closed": true,
           "correct": true,
-          "think_tokens": 482,
+          "think_tokens": 518,
           "looping": false
         },
         {
@@ -6544,7 +6893,7 @@
           "id": "HumanEval/2",
           "closed": true,
           "correct": true,
-          "think_tokens": 435,
+          "think_tokens": 236,
           "looping": false
         },
         {
@@ -6553,7 +6902,7 @@
           "id": "HumanEval/3",
           "closed": true,
           "correct": true,
-          "think_tokens": 316,
+          "think_tokens": 427,
           "looping": false
         },
         {
@@ -6562,7 +6911,7 @@
           "id": "HumanEval/4",
           "closed": true,
           "correct": true,
-          "think_tokens": 483,
+          "think_tokens": 442,
           "looping": false
         },
         {
@@ -6571,7 +6920,7 @@
           "id": "HumanEval/5",
           "closed": true,
           "correct": true,
-          "think_tokens": 434,
+          "think_tokens": 348,
           "looping": false
         },
         {
@@ -6580,8 +6929,8 @@
           "id": "HumanEval/6",
           "closed": true,
           "correct": true,
-          "think_tokens": 493,
-          "looping": true
+          "think_tokens": 185,
+          "looping": false
         },
         {
           "seed": 42,
@@ -6589,7 +6938,7 @@
           "id": "HumanEval/7",
           "closed": true,
           "correct": true,
-          "think_tokens": 262,
+          "think_tokens": 261,
           "looping": false
         },
         {
@@ -6598,7 +6947,7 @@
           "id": "HumanEval/8",
           "closed": true,
           "correct": true,
-          "think_tokens": 408,
+          "think_tokens": 325,
           "looping": false
         },
         {
@@ -6607,7 +6956,7 @@
           "id": "HumanEval/9",
           "closed": true,
           "correct": true,
-          "think_tokens": 511,
+          "think_tokens": 558,
           "looping": false
         },
         {
@@ -6615,8 +6964,8 @@
           "dataset_index": 10,
           "id": "HumanEval/10",
           "closed": true,
-          "correct": false,
-          "think_tokens": 517,
+          "correct": true,
+          "think_tokens": 590,
           "looping": false
         },
         {
@@ -6625,7 +6974,7 @@
           "id": "HumanEval/11",
           "closed": true,
           "correct": true,
-          "think_tokens": 436,
+          "think_tokens": 463,
           "looping": false
         },
         {
@@ -6634,7 +6983,7 @@
           "id": "HumanEval/12",
           "closed": true,
           "correct": true,
-          "think_tokens": 249,
+          "think_tokens": 354,
           "looping": false
         },
         {
@@ -6643,7 +6992,7 @@
           "id": "HumanEval/13",
           "closed": true,
           "correct": true,
-          "think_tokens": 460,
+          "think_tokens": 384,
           "looping": false
         },
         {
@@ -6652,7 +7001,7 @@
           "id": "HumanEval/14",
           "closed": true,
           "correct": true,
-          "think_tokens": 194,
+          "think_tokens": 246,
           "looping": false
         },
         {
@@ -6661,7 +7010,7 @@
           "id": "HumanEval/15",
           "closed": true,
           "correct": true,
-          "think_tokens": 227,
+          "think_tokens": 233,
           "looping": false
         },
         {
@@ -6670,7 +7019,7 @@
           "id": "HumanEval/16",
           "closed": true,
           "correct": true,
-          "think_tokens": 271,
+          "think_tokens": 347,
           "looping": false
         },
         {
@@ -6679,7 +7028,7 @@
           "id": "HumanEval/17",
           "closed": true,
           "correct": true,
-          "think_tokens": 498,
+          "think_tokens": 523,
           "looping": false
         },
         {
@@ -6688,7 +7037,7 @@
           "id": "HumanEval/18",
           "closed": true,
           "correct": true,
-          "think_tokens": 487,
+          "think_tokens": 580,
           "looping": false
         },
         {
@@ -6697,7 +7046,7 @@
           "id": "HumanEval/19",
           "closed": true,
           "correct": true,
-          "think_tokens": 492,
+          "think_tokens": 528,
           "looping": false
         },
         {
@@ -6706,16 +7055,16 @@
           "id": "HumanEval/20",
           "closed": true,
           "correct": true,
-          "think_tokens": 668,
+          "think_tokens": 556,
           "looping": false
         },
         {
           "seed": 42,
           "dataset_index": 21,
           "id": "HumanEval/21",
-          "closed": true,
-          "correct": true,
-          "think_tokens": 658,
+          "closed": false,
+          "correct": false,
+          "think_tokens": 278,
           "looping": false
         },
         {
@@ -6724,7 +7073,7 @@
           "id": "HumanEval/22",
           "closed": true,
           "correct": true,
-          "think_tokens": 557,
+          "think_tokens": 358,
           "looping": false
         },
         {
@@ -6733,7 +7082,7 @@
           "id": "HumanEval/23",
           "closed": true,
           "correct": true,
-          "think_tokens": 300,
+          "think_tokens": 407,
           "looping": false
         },
         {
@@ -6742,7 +7091,7 @@
           "id": "HumanEval/24",
           "closed": true,
           "correct": true,
-          "think_tokens": 514,
+          "think_tokens": 418,
           "looping": false
         },
         {
@@ -6751,7 +7100,7 @@
           "id": "HumanEval/25",
           "closed": true,
           "correct": true,
-          "think_tokens": 593,
+          "think_tokens": 600,
           "looping": false
         },
         {
@@ -6760,7 +7109,7 @@
           "id": "HumanEval/26",
           "closed": true,
           "correct": true,
-          "think_tokens": 404,
+          "think_tokens": 403,
           "looping": false
         },
         {
@@ -6769,7 +7118,7 @@
           "id": "HumanEval/27",
           "closed": true,
           "correct": true,
-          "think_tokens": 592,
+          "think_tokens": 217,
           "looping": false
         },
         {
@@ -6778,7 +7127,7 @@
           "id": "HumanEval/28",
           "closed": true,
           "correct": true,
-          "think_tokens": 326,
+          "think_tokens": 494,
           "looping": false
         },
         {
@@ -6787,7 +7136,7 @@
           "id": "HumanEval/29",
           "closed": true,
           "correct": true,
-          "think_tokens": 279,
+          "think_tokens": 264,
           "looping": false
         },
         {
@@ -6796,7 +7145,7 @@
           "id": "HumanEval/30",
           "closed": true,
           "correct": true,
-          "think_tokens": 312,
+          "think_tokens": 929,
           "looping": false
         },
         {
@@ -6805,7 +7154,7 @@
           "id": "HumanEval/31",
           "closed": true,
           "correct": true,
-          "think_tokens": 572,
+          "think_tokens": 427,
           "looping": false
         },
         {
@@ -6813,8 +7162,8 @@
           "dataset_index": 32,
           "id": "HumanEval/32",
           "closed": true,
-          "correct": true,
-          "think_tokens": 950,
+          "correct": false,
+          "think_tokens": 899,
           "looping": false
         },
         {
@@ -6823,7 +7172,7 @@
           "id": "HumanEval/33",
           "closed": true,
           "correct": true,
-          "think_tokens": 478,
+          "think_tokens": 520,
           "looping": false
         },
         {
@@ -6832,7 +7181,7 @@
           "id": "HumanEval/34",
           "closed": true,
           "correct": true,
-          "think_tokens": 244,
+          "think_tokens": 201,
           "looping": false
         },
         {
@@ -6841,7 +7190,7 @@
           "id": "HumanEval/35",
           "closed": true,
           "correct": true,
-          "think_tokens": 534,
+          "think_tokens": 137,
           "looping": false
         },
         {
@@ -6850,7 +7199,7 @@
           "id": "HumanEval/36",
           "closed": true,
           "correct": true,
-          "think_tokens": 922,
+          "think_tokens": 563,
           "looping": false
         },
         {
@@ -6859,7 +7208,7 @@
           "id": "HumanEval/37",
           "closed": true,
           "correct": true,
-          "think_tokens": 436,
+          "think_tokens": 570,
           "looping": false
         },
         {
@@ -6868,7 +7217,7 @@
           "id": "HumanEval/38",
           "closed": true,
           "correct": true,
-          "think_tokens": 454,
+          "think_tokens": 549,
           "looping": false
         },
         {
@@ -6876,8 +7225,8 @@
           "dataset_index": 39,
           "id": "HumanEval/39",
           "closed": true,
-          "correct": true,
-          "think_tokens": 644,
+          "correct": false,
+          "think_tokens": 619,
           "looping": false
         },
         {
@@ -6886,7 +7235,7 @@
           "id": "HumanEval/40",
           "closed": true,
           "correct": true,
-          "think_tokens": 648,
+          "think_tokens": 543,
           "looping": false
         },
         {
@@ -6895,7 +7244,7 @@
           "id": "HumanEval/41",
           "closed": true,
           "correct": true,
-          "think_tokens": 456,
+          "think_tokens": 438,
           "looping": false
         },
         {
@@ -6904,7 +7253,7 @@
           "id": "HumanEval/42",
           "closed": true,
           "correct": true,
-          "think_tokens": 376,
+          "think_tokens": 328,
           "looping": false
         },
         {
@@ -6913,7 +7262,7 @@
           "id": "HumanEval/43",
           "closed": true,
           "correct": true,
-          "think_tokens": 738,
+          "think_tokens": 647,
           "looping": false
         },
         {
@@ -6922,7 +7271,7 @@
           "id": "HumanEval/44",
           "closed": true,
           "correct": true,
-          "think_tokens": 573,
+          "think_tokens": 290,
           "looping": false
         },
         {
@@ -6931,7 +7280,7 @@
           "id": "HumanEval/45",
           "closed": true,
           "correct": true,
-          "think_tokens": 153,
+          "think_tokens": 130,
           "looping": false
         },
         {
@@ -6940,7 +7289,7 @@
           "id": "HumanEval/46",
           "closed": true,
           "correct": true,
-          "think_tokens": 765,
+          "think_tokens": 679,
           "looping": false
         },
         {
@@ -6949,28 +7298,28 @@
           "id": "HumanEval/47",
           "closed": true,
           "correct": true,
-          "think_tokens": 559,
+          "think_tokens": 472,
           "looping": false
         }
       ]
     },
     "paired_mcnemar": {
       "math_mcnemar": {
-        "gate_wins": 7,
-        "base_wins": 1,
-        "n_discordant": 8,
-        "exact_two_sided_p": 0.0703125
+        "gate_wins": 6,
+        "base_wins": 6,
+        "n_discordant": 12,
+        "exact_two_sided_p": 1.0
       },
       "code_mcnemar": {
-        "gate_wins": 1,
-        "base_wins": 1,
+        "gate_wins": 0,
+        "base_wins": 2,
         "n_discordant": 2,
-        "exact_two_sided_p": 1.0
+        "exact_two_sided_p": 0.5
       }
     }
   },
   "heldout_level5_6k": null,
-  "patch_remote": "v2_2_release/Qwen_Qwen3_5-35B-A3B_autogamma_g1.50.npz",
+  "patch_remote": "v2_5_release/Qwen_Qwen3_5-35B-A3B_autogamma_g4.50.npz",
   "patch_size_kb": 67.6,
-  "total_elapsed_s": 1067.5
+  "total_elapsed_s": 1459.6
 }

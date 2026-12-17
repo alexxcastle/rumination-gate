@@ -110,63 +110,63 @@ CAL_PROMPTS: list[str] = [
 ]
 
 
-# 8 standalone Python coding validation problems (byte-for-byte identical to `de_overthink.py`; ZERO overlap with ALL 164 HumanEval!)
+# 8 standalone Python coding validation problems with edge-case unit tests (byte-for-byte identical to `de_overthink.py`; ZERO overlap with ALL 164 HumanEval!)
 VAL_CODE_PROBLEMS: list[dict[str, str]] = [
     {
         "id": "val_code_0",
         "entry_point": "rle_encode",
         "raw_prompt": "def rle_encode(s: str) -> str:\n    \"\"\"Return run-length encoding of s, e.g. 'aaabbc' -> 'a3b2c1', '' -> ''.\"\"\"\n",
         "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef rle_encode(s: str) -> str:\n    \"\"\"Return run-length encoding of s, e.g. 'aaabbc' -> 'a3b2c1', '' -> ''.\"\"\"\n",
-        "test": "def check(fn):\n    assert fn('') == ''\n    assert fn('a') == 'a1'\n    assert fn('aaabbc') == 'a3b2c1'\n    assert fn('abbaaa') == 'a1b2a3'\n",
+        "test": "def check(fn):\n    assert fn('') == ''\n    assert fn('a') == 'a1'\n    assert fn('aaabbc') == 'a3b2c1'\n    assert fn('abbaaa') == 'a1b2a3'\n    assert fn('zzzzzzzzzz') == 'z10'\n    assert fn('abc') == 'a1b1c1'\n",
     },
     {
         "id": "val_code_1",
         "entry_point": "valid_brackets",
         "raw_prompt": "def valid_brackets(s: str) -> bool:\n    \"\"\"Return True iff (), [], {} brackets in s are balanced.\"\"\"\n",
         "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef valid_brackets(s: str) -> bool:\n    \"\"\"Return True iff (), [], {} brackets in s are balanced.\"\"\"\n",
-        "test": "def check(fn):\n    assert fn('()[]{}') is True\n    assert fn('([{}])') is True\n    assert fn('(]') is False\n    assert fn('([)]') is False\n    assert fn('') is True\n",
+        "test": "def check(fn):\n    assert fn('()[]{}') is True\n    assert fn('([{}])') is True\n    assert fn('(]') is False\n    assert fn('([)]') is False\n    assert fn('') is True\n    assert fn('(((') is False\n    assert fn(']') is False\n",
     },
     {
         "id": "val_code_2",
         "entry_point": "max_subarray_sum",
         "raw_prompt": "def max_subarray_sum(nums: list[int]) -> int:\n    \"\"\"Return the maximum sum of any non-empty contiguous subarray.\"\"\"\n",
         "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef max_subarray_sum(nums: list[int]) -> int:\n    \"\"\"Return the maximum sum of any non-empty contiguous subarray.\"\"\"\n",
-        "test": "def check(fn):\n    assert fn([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6\n    assert fn([-5, -2, -8]) == -2\n    assert fn([7]) == 7\n",
+        "test": "def check(fn):\n    assert fn([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6\n    assert fn([-5, -2, -8]) == -2\n    assert fn([7]) == 7\n    assert fn([-1]) == -1\n    assert fn([0, 0, 0]) == 0\n    assert fn([5, 4, -1, 7, 8]) == 23\n",
     },
     {
         "id": "val_code_3",
         "entry_point": "flatten_nested",
         "raw_prompt": "def flatten_nested(items: list) -> list:\n    \"\"\"Recursively flatten arbitrarily nested lists into a single flat list.\"\"\"\n",
         "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef flatten_nested(items: list) -> list:\n    \"\"\"Recursively flatten arbitrarily nested lists into a single flat list.\"\"\"\n",
-        "test": "def check(fn):\n    assert fn([1, [2, [3, 4], 5], []]) == [1, 2, 3, 4, 5]\n    assert fn([]) == []\n    assert fn([[[9]]]) == [9]\n",
+        "test": "def check(fn):\n    assert fn([1, [2, [3, 4], 5], []]) == [1, 2, 3, 4, 5]\n    assert fn([]) == []\n    assert fn([[[9]]]) == [9]\n    assert fn([[], [[]], [1, [], [2]]]) == [1, 2]\n    assert fn(['a', ['b', ['c']]]) == ['a', 'b', 'c']\n",
     },
     {
         "id": "val_code_4",
         "entry_point": "two_sum_sorted",
         "raw_prompt": "def two_sum_sorted(nums: list[int], target: int) -> tuple[int, int] | None:\n    \"\"\"Return 0-based indices (i, j) with i < j such that nums[i] + nums[j] == target, or None.\"\"\"\n",
         "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef two_sum_sorted(nums: list[int], target: int) -> tuple[int, int] | None:\n    \"\"\"Return 0-based indices (i, j) with i < j such that nums[i] + nums[j] == target, or None.\"\"\"\n",
-        "test": "def check(fn):\n    assert fn([1, 2, 4, 7, 11], 9) == (1, 3)\n    assert fn([1, 3, 5], 10) is None\n    assert fn([-3, 0, 3, 6], 0) == (0, 2)\n",
+        "test": "def check(fn):\n    assert fn([1, 2, 4, 7, 11], 9) == (1, 3)\n    assert fn([1, 3, 5], 10) is None\n    assert fn([-3, 0, 3, 6], 0) == (0, 2)\n    assert fn([2, 2, 5], 4) == (0, 1)\n    assert fn([4], 8) is None\n    assert fn([], 0) is None\n",
     },
     {
         "id": "val_code_5",
         "entry_point": "group_anagrams",
         "raw_prompt": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    \"\"\"Group words that are anagrams. Each group and the outer list can be in any order.\"\"\"\n",
         "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    \"\"\"Group words that are anagrams. Each group and the outer list can be in any order.\"\"\"\n",
-        "test": "def check(fn):\n    out = sorted(sorted(g) for g in fn(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']))\n    assert out == [['ate', 'eat', 'tea'], ['bat'], ['nat', 'tan']]\n    assert fn([]) == []\n",
+        "test": "def check(fn):\n    out = sorted(sorted(g) for g in fn(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']))\n    assert out == [['ate', 'eat', 'tea'], ['bat'], ['nat', 'tan']]\n    assert fn([]) == []\n    assert sorted(sorted(g) for g in fn(['', ''])) == [['', '']]\n    assert sorted(sorted(g) for g in fn(['a'])) == [['a']]\n    assert sorted(sorted(g) for g in fn(['ab', 'ba', 'ab'])) == [['ab', 'ab', 'ba']]\n",
     },
     {
         "id": "val_code_6",
         "entry_point": "roman_to_int",
         "raw_prompt": "def roman_to_int(s: str) -> int:\n    \"\"\"Convert a valid Roman numeral string (I..MMMCMXCIX) to an integer.\"\"\"\n",
         "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef roman_to_int(s: str) -> int:\n    \"\"\"Convert a valid Roman numeral string (I..MMMCMXCIX) to an integer.\"\"\"\n",
-        "test": "def check(fn):\n    assert fn('III') == 3\n    assert fn('IV') == 4\n    assert fn('MCMXCIV') == 1994\n    assert fn('LVIII') == 58\n",
+        "test": "def check(fn):\n    assert fn('III') == 3\n    assert fn('IV') == 4\n    assert fn('IX') == 9\n    assert fn('XLII') == 42\n    assert fn('LVIII') == 58\n    assert fn('MCMXCIV') == 1994\n    assert fn('MMMCMXCIX') == 3999\n",
     },
     {
         "id": "val_code_7",
         "entry_point": "gcd_list",
         "raw_prompt": "def gcd_list(nums: list[int]) -> int:\n    \"\"\"Return the greatest common divisor of a non-empty list of positive integers.\"\"\"\n",
         "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef gcd_list(nums: list[int]) -> int:\n    \"\"\"Return the greatest common divisor of a non-empty list of positive integers.\"\"\"\n",
-        "test": "def check(fn):\n    assert fn([12, 18, 24]) == 6\n    assert fn([7, 13]) == 1\n    assert fn([42]) == 42\n",
+        "test": "def check(fn):\n    assert fn([12, 18, 24]) == 6\n    assert fn([7, 13]) == 1\n    assert fn([42]) == 42\n    assert fn([100, 100, 100]) == 100\n    assert fn([48, 180, 300, 12]) == 12\n    assert fn([1, 5, 10]) == 1\n",
     },
 ]
 
@@ -1098,7 +1098,8 @@ def _run_vllm_suite(
     val_executor.shutdown(wait=False)
 
     if best_gamma is None:
-        raise RuntimeError("No candidate gamma passed all validation guards (PPL / coding / collapse).")
+        print(f"[{slug}] WARNING: No candidate gamma passed all validation guards (PPL / coding / collapse). Falling back to gamma = 0.0 (no-op).", flush=True)
+        best_gamma = 0.0
 
     print(f"[{slug}] --auto-gamma LOCKED gamma* = {best_gamma:.2f} strictly from disjoint VAL split!", flush=True)
 
@@ -1251,14 +1252,14 @@ def _run_vllm_suite(
 
     executor.shutdown(wait=False)
 
-    out_dir = Path("/vol/v2_4_release")
+    out_dir = Path("/vol/v2_5_release")
     npz_path, npz_kb = _save_npz_patch(vecs, model_id, slug, best_gamma, out_dir)
 
     report = {
         "model_id": model_id,
         "slug": slug,
         "engine": "vLLM",
-        "version": "v2.4",
+        "version": "v2.5",
         "is_moe": pt_meta["is_moe"],
         "target_module": pt_meta["target_rel_path"],
         "n_layers": pt_meta["n_layers"],
@@ -1282,7 +1283,7 @@ def _run_vllm_suite(
         },
         "heldout_control_16k": control_16k,
         "heldout_level5_6k": heldout_level5_6k,
-        "patch_remote": f"v2_4_release/{npz_path.name}",
+        "patch_remote": f"v2_5_release/{npz_path.name}",
         "patch_size_kb": npz_kb,
         "total_elapsed_s": round(time.perf_counter() - t_all, 1),
     }

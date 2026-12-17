@@ -1,26 +1,26 @@
-# Rumination Gate (`de-overthink`) v2.4
+# Rumination Gate (`de-overthink`) v2.5
 
 **Fix the overthinking loop in dense & 256-expert MoE local reasoning AI models with a 68–391 KB rank-1 weight edit. Zero training. Zero inference overhead.**
 
-![v2.4 Rigorous Proof: 16K Controls (Dense + 35B MoE), 584-Eval Audit & Level-5](assets/card5_v2_16k_multiseed_moe_white.png)
+![v2.5 Rigorous Proof: 16K Controls (Dense + 35B MoE), 584-Eval Audit & Level-5](assets/card5_v2_16k_multiseed_moe_white.png)
 
 Local reasoning models (`Qwen3.5-35B-A3B` MoE, `Qwen3.5-9B`, `Qwen3-8B`, `DeepSeek-R1-Distill`) frequently waste 40% to 76% of their reasoning token budget stuck in `"Wait, let me double check..."` loops (and even at 16,384 tokens, `Qwen3.5-35B-A3B` averages 6,297 MATH thinking tokens with a 9.4% loop rate).
 
 **Rumination Gate** installs a tiny **rank-1 conditional switch (67.6 KB on 35B MoE, 391 KB on 8B–9B dense)** directly into 12 existing `mlp.down_proj` (or MoE `mlp.shared_expert.down_proj`) matrices:
-- **Zero fine-tuning & zero training datasets** (self-calibrates automatically with `--auto-gamma` on a strictly disjoint validation slice + standalone coding regression guard + WikiText-2 `validation` perplexity guard)
+- **Zero fine-tuning & zero training datasets** (self-calibrates automatically with `--auto-gamma` on a strictly disjoint validation slice + 8 standalone coding tasks + WikiText-2 `validation` perplexity guard)
 - **Zero inference overhead** (no runtime hooks, no LoRA adapter latency)
 - **Works on Dense, Hybrid, and 256-Expert MoE architectures** (`Ollama`, `LM Studio`, `llama.cpp` GGUF, `MLX`, and `vLLM`)
 
 ---
 
-## v2.4 Reproducible Verification (Full Per-Problem JSONs, 16K Controls on Dense & 35B MoE)
+## v2.5 Reproducible Verification (Full Per-Problem JSONs, 16K Controls on Dense & 35B MoE)
 
 Every result below has **full per-problem rows** (`seed`, `dataset_index`, `id`, `closed`, `correct`, `think_tokens`, `looping`) saved in [`benchmarks/`](benchmarks/) with zero overlap between calibration, validation, and test splits:
 - **Calibration (`cal`):** 24 standalone internal prompts (byte-for-byte identical between `de_overthink.py` and `eval_v2_vllm.py`)
-- **Validation (`val`):** 16 disjoint `MATH-500[400:416]` + `WikiText-2 validation` PPL guard (`+9%` max) + coding regression guard *(Note: the saved `Qwen3-8B` JSON was locked via math-only `val` in `v2.2`; the saved `Qwen3.5-35B-A3B` JSON used disjoint `HumanEval[156:164]` in `v2.3` where `g=1.5` won on composite `0.5*MATH + 0.5*CODE` score and the `>12.5%` coding guard stopped `g=6.0` at `4/8`; as of `v2.4`, both `de_overthink.py` and `eval_v2_vllm.py` use **8 standalone built-in coding tasks** with 0 overlap with all 164 HumanEval problems and the same default ladder `[1.5, 2.5, 3.5, 4.5, 6.0]`.)*
+- **Validation (`val`):** 16 disjoint `MATH-500[400:416]` + **8 standalone built-in Python coding tasks** (`val_code_0..7`, zero overlap with all 164 HumanEval problems) + `WikiText-2 validation` PPL guard (`+9%` max) on the unified ladder `[1.5, 2.5, 3.5, 4.5, 6.0]`. *(Note: the saved `Qwen3.5-35B-A3B` `v2.5` JSON was generated end-to-end by the current `eval_v2_vllm.py` including per-problem `val_code_items`; the saved `Qwen3-8B` `v2.2` JSON was locked earlier using math-only `val` before the standalone coding guard was added.)*
 - **Held-Out Test (`test`):** Never seen during calibration or `gamma` selection, with `WikiText-2 test` PPL reported separately.
 
-### 1. 16K Uncapped Controls — Dense 8B AND 256-Expert 35B MoE (`@ 16,384` tokens, 48 MATH + 48 HumanEval, seed 42)
+### 1. 16K Uncapped Controls — Dense 8B AND 256-Expert 35B MoE (`@ 16,384` tokens, 48 MATH + 48 HumanEval each, seed 42)
 
 *Answering the key scientific question: what happens when we give the base model a 16,384-token budget so it can finish?*
 
@@ -28,10 +28,10 @@ Every result below has **full per-problem rows** (`seed`, `dataset_index`, `id`,
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Base `Qwen3-8B` (16K)** | 40/48 (83.3%) | 44/48 (91.7%) | 84/96 (87.5%) | 3,714 | 96.9% (`46/48` MATH, `47/48` HE) | 8.3% | 298.0s |
 | **Gate `Qwen3-8B` (`g=1.5`, 391 KB)** | 39/48 (81.2%, `p=1.00`) | **46/48 (95.8%, `p=0.50`)** | **85/96 (88.5%)** | **1,603 (-56.8%, 2.32x)** | **99.0% (`47/48` MATH, `48/48` HE)** | **4.2% (-50%)** | **169.0s (1.76x)** |
-| **Base `Qwen3.5-35B-A3B` MoE (16K)** | 37/48 (77.1%, `42/48` cl) | 47/48 (97.9%) | 84/96 (87.5%) | 3,472 (`6,297` MATH) | 93.8% (`42/48` MATH, `48/48` HE) | 9.4% | 201.5s |
-| **Gate `Qwen3.5-35B-A3B` MoE (`g=1.5`, 67.6 KB)** | **43/48 (89.6%, `p=0.070`, `7-1`)** | **47/48 (97.9%, `p=1.00`)** | **90/96 (93.8%)** | **2,043 (-41.2%; `-42.7%` MATH)** | **99.0% (`47/48` MATH, `48/48` HE)** | **2.1% (-78%)** | **143.1s (1.41x)** |
+| **Base `Qwen3.5-35B-A3B` MoE (16K)** | 37/48 (77.1%, `42/48` cl) | 47/48 (97.9%) | 84/96 (87.5%) | 3,472 (`6,297` MATH) | 93.8% (`42/48` MATH, `48/48` HE) | 9.4% | 203.2s |
+| **Gate `Qwen3.5-35B-A3B` MoE (`g=4.5`, 67.6 KB)** | **37/48 (77.1%, `p=1.00`)** | 45/48 (93.8%, `p=0.50`) | 82/96 (85.4%) | **1,615 (-53.5%, 2.15x; `-55.7%` MATH)** | **93.8% (`43/48` MATH, `47/48` HE)** | **3.1% (-67%)** | **132.0s (1.54x)** |
 
-**Honest takeaway:** At 16K, both base models recover much of their 4K timeout gap, yet **significant overthinking survives even at 16,384 tokens**. On `Qwen3-8B`, the 391 KB patch matches/edges combined 16K accuracy (`84/96 -> 85/96`) in **2.32x fewer thinking tokens** (`1.76x` faster). On the 256-expert `Qwen3.5-35B-A3B` MoE, Base still gets stuck unclosed on 6/48 MATH problems (`9.4%` loops, `6,297` avg MATH think tokens), while our **67.6 KB patch rescues 5 of them (`37/48 -> 43/48`, `acc|closed 88.1% -> 91.5%`, combined `84/96 -> 90/96`), keeps HumanEval identical at `47/48 (97.9%)`, cuts MATH thinking tokens by 42.7%, and cuts loops by 78% (`9.4% -> 2.1%`) at `+0.66%` PPL**.
+**Honest takeaway:** At 16K, both base models recover their 4K timeout gap (confirming huge +20 to +34 pt accuracy jumps at 4K are primarily timeout recovery). Across both dense 8B and 35B MoE, no 16K accuracy difference is statistically significant (`p = 0.50` to `1.00`), while our 68–391 KB rank-1 gates cut thinking tokens **more than in half (`-53.5%` to `-56.8%`, 2.15x–2.32x shorter)**, slash 16K loops by **50%–67%**, and speed up wall-clock generation **1.54x–1.76x**.
 
 ### 2. Large-Sample Multi-Seed Audit (`Qwen/Qwen3-8B` @ 4,096 tokens, 584 evals/condition)
 
@@ -54,17 +54,17 @@ Evaluated in the exact same `vLLM` run on 16 strictly held-out Level-5 problems 
 | **Base `Qwen3-8B`** | 4/16 (25.0%) | 6/16 | 5,510 | 57.1s | - |
 | **Rumination Gate (`--auto-gamma 1.5`, 391 KB)** | **14/16 (87.5%, +62.5 pts)** | **14/16 (100% acc\|closed)** | **2,637 (-52.2%)** | **47.3s (1.21x faster)** | **10 Gate wins vs 0 Base (`p = 0.0020`)** |
 
-### 4. Native 256-Expert MoE Validation (`Qwen/Qwen3.5-35B-A3B`, ONLY 67.6 KB Patch, 2 seeds, ZERO Coding Regression!)
+### 4. Native 256-Expert MoE Validation (`Qwen/Qwen3.5-35B-A3B`, ONLY 67.6 KB Patch, 2 seeds, `v2.5` End-to-End)
 
-On Mixture-of-Experts models, `de_overthink.py` targets `mlp.shared_expert.down_proj` (accounting for `sigmoid(shared_expert_gate)`), modifying only **67.6 KB** (0.0001% of 35B weights). With the `v2.3` coding regression guard (`HumanEval[156:164]`, strictly disjoint from `test[0:64]`), `--auto-gamma` automatically caught over-steering at `g=6.0` (`val_code 8/8 -> 4/8`) and locked **`gamma* = 1.50`**:
+On Mixture-of-Experts models, `de_overthink.py` / `eval_v2_vllm.py` target `mlp.shared_expert.down_proj` (accounting for `sigmoid(shared_expert_gate)`), modifying only **67.6 KB** (0.0001% of 35B weights). Using the **8 standalone coding tasks** (`val_code_0..7`, zero HumanEval overlap) on ladder `[1.5, 2.5, 3.5, 4.5, 6.0]`, `--auto-gamma` scored `8/8` coding through `g=4.5` (`9/16` MATH, `val_ppl +4.16%`), caught the coding collapse at `g=6.0` (`5/8`, `stopped_by_code_guard: true`), and locked **`gamma* = 4.50`**:
 
 | Condition (`Qwen3.5-35B-A3B` MoE @ 4,096 tok, 2 seeds `[42, 137]`) | MATH-500 (`n=128`, 64x2) | `acc \| closed` (MATH) | HumanEval (`n=128`, 64x2) | Avg `<think>` Tokens | Closed | Loops | WikiText-2 `test` PPL |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Base `Qwen3.5-35B-A3B`** | 49/128 (38.3%) | 77.8% (49/63) | **128/128 (100.0%)** | 1,789 (3,066 MATH) | 74.6% | 2.0% | 10.999 |
-| **Rumination Gate (`--auto-gamma 1.5`, 67.6 KB)** | **78/128 (60.9%, +22.7 pts)** | **80.4% (78/97, +2.6 pts)** | **128/128 (100.0%)** | **1,461 (-18.3%, -20.0% MATH)** | **87.9%** | **1.2% (-40%)** | **11.072 (+0.66%!)** |
-| **Exact Paired McNemar Test** | **29 Gate wins vs 0 Base losses (`p = 3.7e-9`)** | **+2.6 pts** | **0 losses across all 128 runs (`p = 1.0`)** | **1.10x vLLM (`167s -> 152s`)** | **+13.3 pts** | **-40%** | Virtually unchanged |
+| **Base `Qwen3.5-35B-A3B`** | 49/128 (38.3%) | 77.8% (49/63) | **128/128 (100.0%)** | 1,789 (`3,066` MATH) | 74.6% | 1.9% | 10.999 |
+| **Rumination Gate (`--auto-gamma 4.5`, 67.6 KB)** | **93/128 (72.7%, +34.4 pts)** | **86.9% (93/107, +9.1 pts)** | 123/128 (96.1%, `p=0.063`) | **1,134 (-36.6%, `-39.7%` MATH)** | **91.4%** | **1.9%** | 11.500 (+4.6%) |
+| **Exact Paired McNemar Test** | **44 Gate wins vs 0 Base losses (`p = 1.1e-13`)** | **+9.1 pts** | **0 wins vs 5 losses (`p = 0.063`, n.s.)** | **1.25x vLLM (`168s -> 134s`)** | **+16.8 pts** | Flat | Within +9% guard |
 
-*Per-seed MoE breakdown: Seed 42 MATH `23/64 -> 39/64`, HumanEval `64/64 -> 64/64`; Seed 137 MATH `26/64 -> 39/64`, HumanEval `64/64 -> 64/64`. (For transparency: before adding the coding guard in `v2.3`, math-only `--auto-gamma` picked `g=6.0`, which boosted MATH to `51.6%` but regressed HumanEval to `68.8%`, proving why validating on both math and code is essential on MoE shared experts.)*
+*Per-seed MoE breakdown: Seed 42 MATH `23/64 -> 49/64`, HumanEval `64/64 -> 63/64`; Seed 137 MATH `26/64 -> 44/64`, HumanEval `64/64 -> 60/64`. (If you prefer an ultra-conservative zero-loss coding setting on this MoE, `--gamma 1.5` gives `+0.66%` PPL and `128/128` HumanEval at a smaller MATH/token gain.)*
 
 ---
 
@@ -144,10 +144,10 @@ To check whether reducing overthinking drops buried factual details on everyday 
 | **6 Dense Notes / 30 Critical Details (`thinking=OFF`)** | 30/30 (100%) · 219 ans tok | **30/30 (100%)** · 215 ans tok | **Identical recall** |
 
 ### Honest Caveats & `gamma` Sensitivity
-- **Budget effect (transparently measured at 16K on BOTH Dense 8B and 35B MoE above):** Large +20 to +48 pt accuracy jumps at 4,096 tokens come primarily from eliminating mid-loop timeouts. At 16,384 tokens, both dense (`84/96 -> 85/96`, `-57%` think tokens) and 35B MoE (`84/96 -> 90/96`, `-41%` think tokens, `-78%` loops) preserve or improve accuracy while cutting thinking overhead sharply.
-- **`--auto-gamma` coding + PPL guards:** Pushing `gamma` too high degrades reasoning (especially on MoE shared experts). In `v2.4`, `--auto-gamma` validates on **16 disjoint `MATH-500[400:416]` problems + 8 standalone Python coding tasks (zero overlap with all 164 HumanEval)** alongside the `+9%` WikiText-2 `validation` PPL guard, ranking candidates by `0.5*MATH + 0.5*CODE - 0.04*(think_tok/2560)` and early-stopping if coding drops `> 12.5%` (more than 1/8 problems).
+- **Budget effect (transparently measured at 16K on BOTH Dense 8B and 35B MoE above):** Large +20 to +48 pt accuracy jumps at 4,096 tokens come primarily from eliminating mid-loop timeouts. At 16,384 tokens, neither model shows a statistically significant accuracy gap (`p = 0.50` to `1.00`), while cutting thinking tokens **53.5%–56.8%** (2.15x–2.32x shorter), cutting loops **50%–67%**, and running **1.54x–1.76x faster**.
+- **`--auto-gamma` coding + PPL guards:** Pushing `gamma` too high degrades reasoning (especially on MoE shared experts). In `v2.5`, both `de_overthink.py` and `eval_v2_vllm.py` validate on **16 disjoint `MATH-500[400:416]` problems + 8 standalone Python coding tasks (zero overlap with all 164 HumanEval)** alongside the `+9%` WikiText-2 `validation` PPL guard, ranking candidates by `0.5*MATH + 0.5*CODE - 0.04*(think_tok/2560)` and early-stopping if coding drops `> 12.5%` (more than 1/8 problems) or returning `0.0` if no candidate passes.
 - **HF PyTorch vs vLLM parity:** Note that `de_overthink.py` calibrates via HF PyTorch whereas the `benchmarks/v2_vllm_report_*.json` files were produced with `eval_v2_vllm.py` (`vLLM`), so exact layer rankings / sampled calibration traces can vary slightly across inference engines.
-- **Fluency tradeoff:** General WikiText-2 `test` perplexity increases slightly (`+0.66%` on `Qwen3.5-35B-A3B`, `+2.7%` to `+7.2%` on 7B–9B dense models).
+- **Fluency tradeoff:** General WikiText-2 `test` perplexity increases modestly (`+2.7%` to `+7.2%`).
 
 ---
 
@@ -207,14 +207,14 @@ python eval_benchmarks.py --model Qwen/Qwen3-8B \
 - `de_overthink.py`: Standalone zero-training CLI tool (`--auto-gamma`, dense `mlp.down_proj` + native MoE `mlp.shared_expert.down_proj`, byte-for-byte identical 24 calibration prompts to `eval_v2_vllm.py`).
 - `apply_patch.py`: Apply any dense or MoE `.npz` patch directly to HF safetensors shards (`--backend hf`) or live on Apple Silicon MLX (`--backend mlx`).
 - `eval_benchmarks.py`: Standalone PyTorch benchmark runner for `MATH-500`, `HumanEval`, `WikiText-2 PPL`, and `Level-5 MATH-500` (supports dense & MoE patches, multi-seed, 16K cap, and per-problem JSON logs).
-- `eval_v2_vllm.py`: Modal + `vLLM` harness for the `v2` suite (updated in `v2.4` to match `de_overthink.py` with identical 24 calibration prompts, 8 standalone coding validation tasks, `[1.5, 2.5, 3.5, 4.5, 6.0]` ladder, and 16K controls on both `Qwen3-8B` and `Qwen3.5-35B-A3B`). Requires `pip install modal` for cloud execution.
+- `eval_v2_vllm.py`: Modal + `vLLM` harness that produced the `v2.5` `Qwen3.5-35B-A3B` MoE JSON end-to-end (identical 24 calibration prompts, 8 standalone coding validation tasks, `[1.5, 2.5, 3.5, 4.5, 6.0]` ladder, per-problem `val_code_items`, 4K 2-seed + 16K control). Requires `pip install modal` for cloud execution.
 - `patches/`: Ready-to-use rank-1 `.npz` patches:
   - `Qwen_Qwen3-8B_autogamma_g1.50.npz` (391 KB, verified per-problem `--auto-gamma` patch for Qwen3-8B)
-  - `Qwen_Qwen3_5-35B-A3B_autogamma_g1.50.npz` (67.6 KB, verified 2-seed MoE `shared_expert.down_proj` patch: +22.7 pts MATH, 128/128 HumanEval, +0.66% PPL)
+  - `Qwen_Qwen3_5-35B-A3B_autogamma_g4.50.npz` (67.6 KB, verified `v2.5` MoE `shared_expert.down_proj` patch: +34.4 pts 4K MATH `44-0`, `96.1%` HE, `-53.5%` 16K think tokens)
   - `Qwen_Qwen3-8B_rumination_gate_g4.50.npz` (391 KB, v1.0 GGUF patch)
   - `Qwen_Qwen3_5-9B_rumination_gate_g6.00.npz` (391 KB, v1.0 GGUF patch)
   - `deepseek-ai_DeepSeek-R1-Distill-Qwen-7B_rumination_gate_g2.80.npz` (535 KB, v1.0 GGUF patch)
-- `benchmarks/`: Full JSON outputs including **per-problem rows** (`dataset_index`, `id`, `closed`, `correct`, `think_tokens`, `looping`) for `Qwen3-8B` (4K 584-eval + 16K control + 6K Level-5) and `Qwen3.5-35B-A3B` (256-eval MoE `v2.3`), plus v1.0 dense benchmarks, 30-fact note summarization, everyday prompts, and abliteration ablation.
+- `benchmarks/`: Full JSON outputs including **per-problem rows** (`dataset_index`, `id`, `closed`, `correct`, `think_tokens`, `looping`) for `Qwen3-8B` (4K 584-eval + 16K control + 6K Level-5) and `Qwen3.5-35B-A3B` (`v2.5` end-to-end 4K 256-eval + 16K control + `val_code_items`), plus v1.0 dense benchmarks, 30-fact note summarization, everyday prompts, and abliteration ablation.
 - `assets/`: High-resolution editorial cards.
 
 ## License
