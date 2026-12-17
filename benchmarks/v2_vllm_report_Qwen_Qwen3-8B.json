@@ -1,0 +1,385 @@
+{
+  "model_id": "Qwen/Qwen3-8B",
+  "slug": "Qwen_Qwen3-8B",
+  "engine": "vLLM",
+  "is_moe": false,
+  "target_module": "mlp.down_proj",
+  "n_layers": 36,
+  "top_layers": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    23,
+    33,
+    34
+  ],
+  "top_layer_scores": [
+    [
+      12,
+      3.328
+    ],
+    [
+      13,
+      3.287
+    ],
+    [
+      14,
+      3.148
+    ],
+    [
+      15,
+      3.098
+    ],
+    [
+      16,
+      3.09
+    ],
+    [
+      21,
+      3.083
+    ],
+    [
+      19,
+      3.066
+    ],
+    [
+      33,
+      3.049
+    ],
+    [
+      23,
+      3.048
+    ],
+    [
+      20,
+      3.044
+    ],
+    [
+      17,
+      3.034
+    ],
+    [
+      34,
+      3.001
+    ]
+  ],
+  "auto_gamma_val_history": [
+    {
+      "gamma": 0.0,
+      "ppl": 17.2941,
+      "ppl_delta_pct": 0.0,
+      "val_acc": 0.3125,
+      "val_correct": 5,
+      "val_mean_think": 2196.4,
+      "val_close": 0.5
+    },
+    {
+      "gamma": 1.5,
+      "ppl": 17.8139,
+      "ppl_delta_pct": 3.01,
+      "val_acc": 0.75,
+      "val_correct": 12,
+      "val_mean_think": 1436.9,
+      "val_close": 0.8125
+    },
+    {
+      "gamma": 2.5,
+      "ppl": 18.2557,
+      "ppl_delta_pct": 5.56,
+      "val_acc": 0.75,
+      "val_correct": 12,
+      "val_mean_think": 1289.2,
+      "val_close": 0.8125
+    },
+    {
+      "gamma": 3.5,
+      "ppl": 18.7724,
+      "ppl_delta_pct": 8.55,
+      "val_acc": 0.6875,
+      "val_correct": 11,
+      "val_mean_think": 1137.9,
+      "val_close": 0.875
+    },
+    {
+      "gamma": 4.5,
+      "ppl": 19.3965,
+      "stopped_by_ppl_guard": true
+    }
+  ],
+  "locked_auto_gamma": 2.5,
+  "heldout_test_4k": {
+    "n_math_per_seed": 128,
+    "n_code_per_seed": 164,
+    "seeds": [
+      42,
+      137
+    ],
+    "max_new_tokens": 4096,
+    "base": {
+      "label": "base_high",
+      "gamma": 0.0,
+      "effort": "high",
+      "wikitext2_ppl": 17.2941,
+      "math_correct_total": 139,
+      "math_closed_total": 165,
+      "math_n_total": 256,
+      "math_acc": 0.543,
+      "math_acc_given_closed": 0.8424,
+      "math_wilson_95ci": [
+        0.4818,
+        0.6029
+      ],
+      "code_correct_total": 242,
+      "code_closed_total": 259,
+      "code_n_total": 328,
+      "code_pass1": 0.7378,
+      "code_pass1_given_closed": 0.9344,
+      "code_wilson_95ci": [
+        0.6876,
+        0.7825
+      ],
+      "mean_think_tokens": 2597.2,
+      "close_rate": 0.726,
+      "loop_rate": 0.0497,
+      "elapsed_s": 267.47,
+      "per_seed": [
+        {
+          "seed": 42,
+          "math_correct": 68,
+          "math_closed": 81,
+          "math_total": 128,
+          "math_acc": 0.5312,
+          "math_acc_given_closed": 0.8395,
+          "code_correct": 116,
+          "code_closed": 128,
+          "code_total": 164,
+          "code_pass1": 0.7073,
+          "code_pass1_given_closed": 0.9062,
+          "mean_think_tokens": 2620.2,
+          "close_rate": 0.7158,
+          "loop_rate": 0.0445,
+          "elapsed_s": 134.39
+        },
+        {
+          "seed": 137,
+          "math_correct": 71,
+          "math_closed": 84,
+          "math_total": 128,
+          "math_acc": 0.5547,
+          "math_acc_given_closed": 0.8452,
+          "code_correct": 126,
+          "code_closed": 131,
+          "code_total": 164,
+          "code_pass1": 0.7683,
+          "code_pass1_given_closed": 0.9618,
+          "mean_think_tokens": 2574.3,
+          "close_rate": 0.7363,
+          "loop_rate": 0.0548,
+          "elapsed_s": 133.08
+        }
+      ]
+    },
+    "autogamma_gate": {
+      "label": "autogamma_2.50",
+      "gamma": 2.5,
+      "effort": "high",
+      "wikitext2_ppl": 18.2557,
+      "math_correct_total": 195,
+      "math_closed_total": 230,
+      "math_n_total": 256,
+      "math_acc": 0.7617,
+      "math_acc_given_closed": 0.8478,
+      "math_wilson_95ci": [
+        0.7059,
+        0.8098
+      ],
+      "code_correct_total": 294,
+      "code_closed_total": 323,
+      "code_n_total": 328,
+      "code_pass1": 0.8963,
+      "code_pass1_given_closed": 0.9102,
+      "code_wilson_95ci": [
+        0.8586,
+        0.9249
+      ],
+      "mean_think_tokens": 1187.8,
+      "close_rate": 0.9469,
+      "loop_rate": 0.0154,
+      "elapsed_s": 172.21,
+      "per_seed": [
+        {
+          "seed": 42,
+          "math_correct": 96,
+          "math_closed": 116,
+          "math_total": 128,
+          "math_acc": 0.75,
+          "math_acc_given_closed": 0.8276,
+          "code_correct": 149,
+          "code_closed": 163,
+          "code_total": 164,
+          "code_pass1": 0.9085,
+          "code_pass1_given_closed": 0.9141,
+          "mean_think_tokens": 1194.6,
+          "close_rate": 0.9555,
+          "loop_rate": 0.0137,
+          "elapsed_s": 86.39
+        },
+        {
+          "seed": 137,
+          "math_correct": 99,
+          "math_closed": 114,
+          "math_total": 128,
+          "math_acc": 0.7734,
+          "math_acc_given_closed": 0.8684,
+          "code_correct": 145,
+          "code_closed": 160,
+          "code_total": 164,
+          "code_pass1": 0.8841,
+          "code_pass1_given_closed": 0.9062,
+          "mean_think_tokens": 1181.0,
+          "close_rate": 0.9384,
+          "loop_rate": 0.0171,
+          "elapsed_s": 85.82
+        }
+      ]
+    },
+    "builtin_low_effort": null,
+    "paired_mcnemar": {
+      "math_mcnemar": {
+        "gate_wins": 57,
+        "base_wins": 1,
+        "n_discordant": 58,
+        "exact_two_sided_p": 0.0
+      },
+      "code_mcnemar": {
+        "gate_wins": 62,
+        "base_wins": 10,
+        "n_discordant": 72,
+        "exact_two_sided_p": 0.0
+      }
+    }
+  },
+  "heldout_control_16k": {
+    "n_math": 48,
+    "n_code": 48,
+    "max_new_tokens": 16384,
+    "seed": 42,
+    "base": {
+      "label": "base_16k",
+      "gamma": 0.0,
+      "effort": "high",
+      "wikitext2_ppl": 17.2941,
+      "math_correct_total": 37,
+      "math_closed_total": 44,
+      "math_n_total": 48,
+      "math_acc": 0.7708,
+      "math_acc_given_closed": 0.8409,
+      "math_wilson_95ci": [
+        0.6346,
+        0.8669
+      ],
+      "code_correct_total": 47,
+      "code_closed_total": 48,
+      "code_n_total": 48,
+      "code_pass1": 0.9792,
+      "code_pass1_given_closed": 0.9792,
+      "code_wilson_95ci": [
+        0.891,
+        0.9963
+      ],
+      "mean_think_tokens": 3730.4,
+      "close_rate": 0.9583,
+      "loop_rate": 0.125,
+      "elapsed_s": 270.76,
+      "per_seed": [
+        {
+          "seed": 42,
+          "math_correct": 37,
+          "math_closed": 44,
+          "math_total": 48,
+          "math_acc": 0.7708,
+          "math_acc_given_closed": 0.8409,
+          "code_correct": 47,
+          "code_closed": 48,
+          "code_total": 48,
+          "code_pass1": 0.9792,
+          "code_pass1_given_closed": 0.9792,
+          "mean_think_tokens": 3730.4,
+          "close_rate": 0.9583,
+          "loop_rate": 0.125,
+          "elapsed_s": 270.76
+        }
+      ]
+    },
+    "autogamma_gate": {
+      "label": "gate_16k_g2.50",
+      "gamma": 2.5,
+      "effort": "high",
+      "wikitext2_ppl": 18.2557,
+      "math_correct_total": 38,
+      "math_closed_total": 48,
+      "math_n_total": 48,
+      "math_acc": 0.7917,
+      "math_acc_given_closed": 0.7917,
+      "math_wilson_95ci": [
+        0.6574,
+        0.8827
+      ],
+      "code_correct_total": 44,
+      "code_closed_total": 48,
+      "code_n_total": 48,
+      "code_pass1": 0.9167,
+      "code_pass1_given_closed": 0.9167,
+      "code_wilson_95ci": [
+        0.8045,
+        0.9671
+      ],
+      "mean_think_tokens": 1190.2,
+      "close_rate": 1.0,
+      "loop_rate": 0.0,
+      "elapsed_s": 117.84,
+      "per_seed": [
+        {
+          "seed": 42,
+          "math_correct": 38,
+          "math_closed": 48,
+          "math_total": 48,
+          "math_acc": 0.7917,
+          "math_acc_given_closed": 0.7917,
+          "code_correct": 44,
+          "code_closed": 48,
+          "code_total": 48,
+          "code_pass1": 0.9167,
+          "code_pass1_given_closed": 0.9167,
+          "mean_think_tokens": 1190.2,
+          "close_rate": 1.0,
+          "loop_rate": 0.0,
+          "elapsed_s": 117.84
+        }
+      ]
+    },
+    "paired_mcnemar": {
+      "math_mcnemar": {
+        "gate_wins": 3,
+        "base_wins": 2,
+        "n_discordant": 5,
+        "exact_two_sided_p": 1.0
+      },
+      "code_mcnemar": {
+        "gate_wins": 0,
+        "base_wins": 3,
+        "n_discordant": 3,
+        "exact_two_sided_p": 0.25
+      }
+    }
+  },
+  "patch_remote": "v2_release/Qwen_Qwen3-8B_autogamma_g2.50.npz",
+  "patch_size_kb": 391.4,
+  "total_elapsed_s": 1556.6
+}

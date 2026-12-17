@@ -1,27 +1,30 @@
 #!/usr/bin/env python3
-"""de_overthink.py — Phase-Conditional Rumination Gate Weight Surgery (Zero Training).
+"""de_overthink.py (v2.0) — Phase-Conditional Rumination Gate Weight Surgery (Zero Training).
 
 Permanently removes redundant overthinking loops ("Wait, let me double check...") from
-reasoning LLMs (Qwen3.5, Qwen3, DeepSeek-R1-Distill, QwQ, etc.) with ZERO retraining,
-ZERO gradients, and ZERO inference overhead.
+dense AND Mixture-of-Experts (MoE) reasoning LLMs (`Qwen3.5-35B-A3B`, `Qwen3.5-9B`,
+`Qwen3-8B`, `DeepSeek-R1-Distill`, etc.) with ZERO retraining, ZERO gradients, and
+ZERO inference overhead.
 
-Equation (applied to the top-K rumination layers' `mlp.down_proj.weight`):
+v2.0 upgrades:
+  - `--auto-gamma`: automatic gamma selection on a strictly disjoint validation slice
+    (`MATH-500[400:416]`) with automatic WikiText-2 PPL (+9%) and accuracy-collapse guards.
+  - Native MoE support: auto-detects `mlp.shared_expert.down_proj` + `shared_expert_gate`
+    (produces a ~68 KB rank-1 edit on a 35B 256-expert MoE model!).
+  - Universal special-token & non-fast tokenizer handling (`skip_special_tokens=False`).
+
+Equation (applied to the top-K rumination layers' `mlp.down_proj` or `mlp.shared_expert.down_proj`):
     W_down <- W_down - (gamma / K) * scale_l * outer(d_prot_l, v_hat_l)
 
-where:
-  - d_prot_l = orth_{Phase1}(mu_rum_l - mu_closure_l) is the residual-stream rumination
-    direction, orthogonalized against Phase-1 first-pass reasoning principal components.
-  - v_hat_l  = orth_{Phase1}(x_rum_l - x_fp_l) is the input-space MLP trigger direction,
-    so the edit stays ~0 during genuine first-pass solving and fires only during Phase-2
-    rumination to steer cleanly toward `</think>`.
+Examples:
+  # Automatic safe gamma selection (recommended for any new model)
+  python de_overthink.py --model Qwen/Qwen3-8B --auto-gamma --output ./Qwen3-8B-DeOverthink
 
-Outputs:
-  - Standard HuggingFace safetensors directory (ready for llama.cpp GGUF / Ollama / LM Studio / vLLM)
-  - Optional ~384 KB rank-1 `.npz` overlay patch (for Apple Silicon MLX quantized models).
+  # Native 256-expert MoE (67.6 KB patch on shared_expert.down_proj)
+  python de_overthink.py --model Qwen/Qwen3.5-35B-A3B --auto-gamma --save-npz ./qwen35_35b_moe.npz
 
-Example:
+  # Fixed gamma
   python de_overthink.py --model Qwen/Qwen3-8B --gamma 4.5 --output ./Qwen3-8B-DeOverthink
-  python de_overthink.py --model Qwen/Qwen3.5-9B --gamma 6.0 --output ./Qwen3.5-9B-DeOverthink --save-npz ./qwen35_gate.npz
 """
 
 from __future__ import annotations
@@ -139,6 +142,27 @@ def format_thinking_prompt(tok, prompt: str, model_id: str) -> str:
     return txt
 
 
+def get_down_proj_and_gate(layer):
+    """Auto-detect dense `layer.mlp.down_proj` vs MoE `layer.mlp.shared_expert.down_proj` (+ optional gate)."""
+    mlp = layer.mlp
+    if hasattr(mlp, "shared_expert") and hasattr(mlp.shared_expert, "down_proj"):
+        return mlp.shared_expert.down_proj, getattr(mlp, "shared_expert_gate", None), "mlp.shared_expert.down_proj"
+    if hasattr(mlp, "down_proj"):
+        return mlp.down_proj, None, "mlp.down_proj"
+    raise RuntimeError(f"Unsupported MLP block: {type(mlp).__name__}")
+
+
+def _decode_preserving_think(tok, token_ids) -> list[str]:
+    raw_texts = tok.batch_decode(token_ids, skip_special_tokens=False)
+    strip_toks = [t for t in (tok.pad_token, tok.eos_token, "<|im_end|>", "<|endoftext|>", "<｜end▁of▁sentence｜>", "<|im_start|>") if t]
+    out = []
+    for rt in raw_texts:
+        for st in strip_toks:
+            rt = rt.replace(st, "")
+        out.append(rt)
+    return out
+
+
 def compute_rumination_gates(
     model,
     tok,
@@ -150,8 +174,12 @@ def compute_rumination_gates(
     max_new_tokens: int = 1800,
     top_k_layers: int = 12,
     device: str = "cuda",
-) -> tuple[list[int], dict[int, torch.Tensor], dict[int, torch.Tensor], dict[int, float]]:
+) -> tuple[list[int], dict[int, torch.Tensor], dict[int, torch.Tensor], dict[int, float], str]:
     n_layers = len(layers)
+    _, sample_gate, target_rel_path = get_down_proj_and_gate(layers[0])
+    is_moe = "shared_expert" in target_rel_path
+    print(f"[Info] Architecture: {n_layers} layers | is_moe={is_moe} | target={target_rel_path} | shared_gate={sample_gate is not None}")
+
     eos_ids = {tok.eos_token_id} if tok.eos_token_id is not None else set()
     for sp in ("<|im_end|>", "<｜end▁of▁sentence｜>", "<|endoftext|>"):
         enc_sp = tok.encode(sp, add_special_tokens=False)
@@ -180,29 +208,40 @@ def compute_rumination_gates(
                 pad_token_id=tok.pad_token_id,
                 eos_token_id=eos_list,
             )
-        texts = tok.batch_decode(gen[:, plen:], skip_special_tokens=True)
+        texts = _decode_preserving_think(tok, gen[:, plen:])
         for p_txt, g_txt in zip(formatted, texts):
             closed = "</think>" in g_txt
-            th_txt = g_txt.split("</think>", 1)[0].strip() if closed else g_txt.strip()
+            th_txt = g_txt.split("</think>", 1)[0].replace("<think>", "").strip() if closed else g_txt.replace("<think>", "").strip()
             traces.append({"prompt_text": p_txt, "gen_text": g_txt, "think_text": th_txt, "think_closed": closed})
     print(f"      Done in {time.perf_counter()-t0:.1f}s ({sum(t['think_closed'] for t in traces)}/{len(traces)} closed </think>).")
 
-    # 2. Harvest 3-phase residual stream h_l and mlp.down_proj input x_l
+    # 2. Harvest 3-phase residual stream h_l and target down_proj input x_l (+ optional shared_expert_gate)
     print(f"[2/3] Harvesting 3-phase activations across {n_layers} layers...")
     h_buf: dict[int, torch.Tensor] = {}
     x_buf: dict[int, torch.Tensor] = {}
+    g_buf: dict[int, torch.Tensor] = {}
     hooks = []
     for li in range(n_layers):
+        dp_mod, sg_mod, _ = get_down_proj_and_gate(layers[li])
+
         def make_h(idx: int):
             def _fn(m, inp, out):
                 h_buf[idx] = (out[0] if isinstance(out, tuple) else out).detach()
             return _fn
+
         def make_x(idx: int):
             def _fn(m, inp, out):
                 x_buf[idx] = inp[0].detach()
             return _fn
+
         hooks.append(layers[li].register_forward_hook(make_h(li)))
-        hooks.append(layers[li].mlp.down_proj.register_forward_hook(make_x(li)))
+        hooks.append(dp_mod.register_forward_hook(make_x(li)))
+        if sg_mod is not None:
+            def make_g(idx: int):
+                def _fn(m, inp, out):
+                    g_buf[idx] = torch.sigmoid(out.detach().float())
+                return _fn
+            hooks.append(sg_mod.register_forward_hook(make_g(li)))
 
     fp_h: list[list[torch.Tensor]] = [[] for _ in range(n_layers)]
     rum_h: list[list[torch.Tensor]] = [[] for _ in range(n_layers)]
@@ -213,29 +252,51 @@ def compute_rumination_gates(
     for tr in traces:
         full_text = tr["prompt_text"] + tr["gen_text"]
         p_len = len(tok.encode(tr["prompt_text"], add_special_tokens=False))
-        enc_full = tok(full_text, return_offsets_mapping=True, add_special_tokens=False, truncation=True, max_length=2560)
-        ids_list = enc_full["input_ids"]
-        offsets = enc_full["offset_mapping"]
-        p_char_len = len(tr["prompt_text"])
         th_text = tr["think_text"]
-        th_end_char = p_char_len + len(th_text)
-
-        cue_spans = [(p_char_len + m.start(), p_char_len + m.end()) for m in RUMINATION_RE.finditer(th_text)]
-        first_cue = cue_spans[0][0] if cue_spans else (p_char_len + int(len(th_text) * 0.45))
-
-        gen_idx = [ti for ti in range(p_len, len(ids_list)) if offsets[ti][0] < th_end_char]
-        if len(gen_idx) < 30:
-            continue
-
-        fp_pos = [ti for ti in gen_idx if 20 <= (ti - p_len) <= 300 and offsets[ti][0] < first_cue - 20]
-        rum_pos: list[int] = []
-        for cs, _ in cue_spans:
+        if getattr(tok, "is_fast", False):
+            enc_full = tok(full_text, return_offsets_mapping=True, add_special_tokens=False, truncation=True, max_length=2560)
+            ids_list = enc_full["input_ids"]
+            offsets = enc_full["offset_mapping"]
+            p_char_len = len(tr["prompt_text"])
+            th_end_char = p_char_len + len(th_text)
+            cue_spans = [(p_char_len + m.start(), p_char_len + m.end()) for m in RUMINATION_RE.finditer(th_text)]
+            first_cue = cue_spans[0][0] if cue_spans else (p_char_len + int(len(th_text) * 0.45))
+            gen_idx = [ti for ti in range(p_len, len(ids_list)) if offsets[ti][0] < th_end_char]
+            if len(gen_idx) < 30:
+                continue
+            fp_pos = [ti for ti in gen_idx if 20 <= (ti - p_len) <= 300 and offsets[ti][0] < first_cue - 20]
+            rum_pos: list[int] = []
+            for cs, _ in cue_spans:
+                for ti in gen_idx:
+                    if offsets[ti][0] >= cs and (ti - p_len) >= 80:
+                        for off in range(-1, 10):
+                            if 0 <= ti + off < len(ids_list) and offsets[ti + off][0] < th_end_char:
+                                rum_pos.append(ti + off)
+                        break
+        else:
+            ids_list = tok.encode(full_text, add_special_tokens=False)[:2560]
+            th_ids = tok.encode(th_text, add_special_tokens=False)
+            th_len = min(len(th_ids), len(ids_list) - p_len)
+            gen_idx = list(range(p_len, p_len + th_len))
+            if len(gen_idx) < 30:
+                continue
+            cum_chars, acc = [], 0
             for ti in gen_idx:
-                if offsets[ti][0] >= cs and (ti - p_len) >= 80:
-                    for off in range(-1, 10):
-                        if 0 <= ti + off < len(ids_list) and offsets[ti + off][0] < th_end_char:
-                            rum_pos.append(ti + off)
-                    break
+                piece = tok.decode([ids_list[ti]], skip_special_tokens=False)
+                cum_chars.append(acc)
+                acc += len(piece)
+            cue_spans = [(m.start(), m.end()) for m in RUMINATION_RE.finditer(th_text)]
+            first_cue = cue_spans[0][0] if cue_spans else int(len(th_text) * 0.45)
+            fp_pos = [gen_idx[k] for k in range(len(gen_idx)) if 20 <= k <= 300 and cum_chars[k] < first_cue - 20]
+            rum_pos = []
+            for cs, _ in cue_spans:
+                for k in range(len(gen_idx)):
+                    if cum_chars[k] >= cs and k >= 80:
+                        for off in range(-1, 10):
+                            if 0 <= k + off < len(gen_idx):
+                                rum_pos.append(gen_idx[k + off])
+                        break
+
         if not tr["think_closed"] and len(gen_idx) > 250:
             rum_pos.extend(gen_idx[-120::3])
 
@@ -251,8 +312,21 @@ def compute_rumination_gates(
             _ = model(input_ids=inp_t, use_cache=False)
 
         for li in range(n_layers):
-            H = h_buf[li][0].float()
-            X = x_buf[li][0].float()
+            H = h_buf[li].float()
+            if H.ndim == 4:
+                H = H[0]
+                H = H.mean(dim=1) if H.shape[0] == len(ids_list) else H.mean(dim=0)
+            elif H.ndim == 3:
+                H = H[0]
+            X = x_buf[li].float()
+            if X.ndim == 3:
+                X = X[0]
+            if li in g_buf:
+                G = g_buf[li]
+                if G.ndim == 3:
+                    G = G[0]
+                if G.shape[0] == X.shape[0]:
+                    X = X * G
             if fp_pos:
                 fp_h[li].append(H[fp_pos].cpu())
                 fp_x[li].append(X[fp_pos].cpu())
@@ -263,6 +337,7 @@ def compute_rumination_gates(
                 conc_h[li].append(H[conc_pos].cpu())
         h_buf.clear()
         x_buf.clear()
+        g_buf.clear()
 
     for hk in hooks:
         hk.remove()
@@ -320,24 +395,161 @@ def compute_rumination_gates(
 
     scores.sort(reverse=True)
     top_layers = sorted([li for _, li in scores[:top_k_layers]])
-    print(f"      Selected top-{len(top_layers)} layers: {top_layers}")
-    return top_layers, d_prot_layers, v_gate_layers, v_gate_scale
+    print(f"      Selected top-{len(top_layers)} layers ({target_rel_path}): {top_layers}")
+    return top_layers, d_prot_layers, v_gate_layers, v_gate_scale, target_rel_path
+
+
+def _norm_math(s: str) -> str:
+    s = s.strip().replace("$", "").replace(",", "").replace("\\left", "").replace("\\right", "")
+    s = s.replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac")
+    s = re.sub(r"\\text\{([^}]*)\}", r"\1", s)
+    return re.sub(r"\s+", "", s).rstrip(".")
+
+
+def _check_math(ans_text: str, gold: str) -> bool:
+    idx = ans_text.rfind("\\boxed{")
+    pred = ""
+    if idx != -1:
+        i = idx + len("\\boxed{")
+        depth, start = 1, i
+        while i < len(ans_text) and depth > 0:
+            if ans_text[i] == "{":
+                depth += 1
+            elif ans_text[i] == "}":
+                depth -= 1
+            i += 1
+        if depth == 0:
+            pred = ans_text[start : i - 1].strip()
+    if not pred:
+        nums = re.findall(r"-?\d+(?:\.\d+)?(?:/\d+)?", "\n".join(ans_text.strip().splitlines()[-3:]))
+        pred = nums[-1] if nums else ""
+    if not pred:
+        return False
+    p, g = _norm_math(pred), _norm_math(gold)
+    if p == g:
+        return True
+    try:
+        return abs(float(p) - float(g)) < 1e-4
+    except Exception:
+        return False
+
+
+def select_auto_gamma(
+    model,
+    tok,
+    layers,
+    model_id: str,
+    top_layers: list[int],
+    d_prot: dict[int, torch.Tensor],
+    v_gate: dict[int, torch.Tensor],
+    v_scale: dict[int, float],
+    *,
+    gamma_ladder: list[float],
+    ppl_max_ratio: float = 1.09,
+    batch_size: int = 8,
+    device: str = "cuda",
+) -> float:
+    """Select gamma* strictly on a disjoint validation slice (MATH-500[400:416]) + WikiText-2 PPL guard."""
+    import torch.nn.functional as F
+    from datasets import load_dataset
+
+    print(f"\n[Auto-Gamma] Sweeping {gamma_ladder} on 16 disjoint VAL problems (MATH-500[400:416]) + WikiText-2 PPL guard (+{(ppl_max_ratio-1)*100:.0f}%)...")
+    math_ds = load_dataset("HuggingFaceH4/MATH-500", split="test")
+    wt_ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
+    val_items = [{"prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])} for i in range(400, 416)]
+
+    wt_joined = "\n".join(x["text"] for x in wt_ds if len(x["text"].strip()) > 60)
+    wt_ids = tok.encode(wt_joined, add_special_tokens=False)
+    ppl_chunks = [wt_ids[i : i + 256] for i in range(0, min(len(wt_ids) - 256, 20 * 256), 256)]
+
+    eos_ids = {tok.eos_token_id} if tok.eos_token_id is not None else set()
+    for sp in ("<|im_end|>", "<｜end▁of▁sentence｜>", "<|endoftext|>"):
+        enc_sp = tok.encode(sp, add_special_tokens=False)
+        if len(enc_sp) == 1:
+            eos_ids.add(enc_sp[0])
+    eos_list = sorted(eos_ids)
+
+    orig_w = {li: get_down_proj_and_gate(layers[li])[0].weight.detach().clone().cpu() for li in top_layers}
+
+    def apply_g(g: float):
+        with torch.no_grad():
+            for li in top_layers:
+                dp_mod, _, _ = get_down_proj_and_gate(layers[li])
+                w = orig_w[li].to(dp_mod.weight.device, dtype=torch.float32)
+                if g != 0.0:
+                    step_g = (g / len(top_layers)) * v_scale[li]
+                    w = w - step_g * torch.outer(d_prot[li].to(w.device, dtype=torch.float32), v_gate[li].to(w.device, dtype=torch.float32))
+                dp_mod.weight.copy_(w.to(dp_mod.weight.dtype))
+
+    def eval_ppl() -> float:
+        tot_nll, tot_tok = 0.0, 0
+        with torch.no_grad(), torch.amp.autocast("cuda" if device.startswith("cuda") else "cpu", dtype=torch.bfloat16):
+            for ci in range(0, len(ppl_chunks), 4):
+                batch = torch.tensor(ppl_chunks[ci : ci + 4], dtype=torch.long, device=device)
+                logits = model(input_ids=batch, use_cache=False).logits[:, :-1, :].float()
+                targets = batch[:, 1:]
+                tot_nll += float(F.cross_entropy(logits.reshape(-1, logits.size(-1)), targets.reshape(-1), reduction="sum").item())
+                tot_tok += int(targets.numel())
+        return round(math.exp(tot_nll / max(1, tot_tok)), 4)
+
+    apply_g(0.0)
+    base_ppl = eval_ppl()
+    best_gamma, best_score, peak_acc = gamma_ladder[0], -1e9, -1.0
+
+    for g in [0.0] + gamma_ladder:
+        apply_g(g)
+        ppl = base_ppl if g == 0.0 else eval_ppl()
+        if g > 0.0 and (ppl / base_ppl) > ppl_max_ratio:
+            print(f"  [auto-gamma] g={g:4.2f} | PPL={ppl:.3f} (> +{(ppl_max_ratio-1)*100:.0f}% guard) -> EARLY STOP!")
+            break
+        torch.manual_seed(77)
+        val_ok, val_th = [], []
+        for s in range(0, len(val_items), batch_size):
+            chunk = val_items[s : s + batch_size]
+            formatted = [format_thinking_prompt(tok, m["prompt"], model_id) for m in chunk]
+            enc = tok(formatted, return_tensors="pt", padding=True, truncation=True, max_length=1024).to(device)
+            plen = int(enc["input_ids"].shape[1])
+            with torch.no_grad(), torch.amp.autocast("cuda" if device.startswith("cuda") else "cpu", dtype=torch.bfloat16):
+                gen = model.generate(**enc, max_new_tokens=2560, do_sample=True, temperature=0.6, top_p=0.95, top_k=20, pad_token_id=tok.pad_token_id, eos_token_id=eos_list)
+            for txt, item in zip(_decode_preserving_think(tok, gen[:, plen:]), chunk):
+                closed = "</think>" in txt
+                ans = txt.split("</think>", 1)[1] if closed else ""
+                th_clean = (txt.split("</think>", 1)[0] if closed else txt).replace("<think>", "").strip()
+                val_ok.append(closed and _check_math(ans, item["answer"]))
+                val_th.append(len(tok.encode(th_clean, add_special_tokens=False)))
+        acc = sum(val_ok) / len(val_ok)
+        mean_th = float(np.mean(val_th))
+        print(f"  [auto-gamma] g={g:4.2f} | VAL={sum(val_ok):2d}/16 ({acc*100:5.1f}%) | th_tok={mean_th:6.1f} | PPL={ppl:.3f} ({(ppl/base_ppl-1)*100:+.1f}%)")
+        if g > 0.0:
+            score = acc - 0.04 * (mean_th / 2560.0)
+            if score > best_score:
+                best_score, best_gamma = score, g
+            if peak_acc > 0 and (peak_acc - acc) >= 0.18:
+                print(f"  [auto-gamma] g={g:4.2f} accuracy dropped sharply -> EARLY STOP!")
+                break
+        peak_acc = max(peak_acc, acc)
+
+    apply_g(0.0)
+    print(f"[Auto-Gamma] Locked gamma* = {best_gamma:.2f} strictly from disjoint VAL split!\n")
+    return best_gamma
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Apply Phase-Conditional Rumination Gate to any reasoning LLM.")
-    parser.add_argument("--model", required=True, help="HuggingFace model ID or local path (e.g. Qwen/Qwen3-8B)")
-    parser.add_argument("--gamma", type=float, default=4.5, help="Gate strength (recommended: Qwen3.5=6.0, Qwen3=4.5, R1-Distill=2.8)")
+    parser = argparse.ArgumentParser(description="Apply Phase-Conditional Rumination Gate to any dense or MoE reasoning LLM.")
+    parser.add_argument("--model", required=True, help="HuggingFace model ID or local path (e.g. Qwen/Qwen3-8B or Qwen/Qwen3.5-35B-A3B)")
+    parser.add_argument("--gamma", type=float, default=4.5, help="Fixed gate strength (ignored if --auto-gamma is set)")
+    parser.add_argument("--auto-gamma", action="store_true", help="Automatically select gamma* on disjoint MATH-500[400:416] + WikiText-2 PPL guard")
+    parser.add_argument("--gamma-ladder", default="1.5,2.5,3.5,4.5,5.5", help="Comma-separated candidate gammas for --auto-gamma")
     parser.add_argument("--top-k-layers", type=int, default=12, help="Number of top rumination layers to edit")
     parser.add_argument("--batch-size", type=int, default=8, help="Calibration generation batch size")
     parser.add_argument("--output", default="", help="Output directory for edited HuggingFace safetensors (GGUF/Ollama ready)")
-    parser.add_argument("--save-npz", default="", help="Optional output path for ~384KB rank-1 MLX overlay `.npz` patch")
+    parser.add_argument("--save-npz", default="", help="Optional output path for rank-1 `.npz` patch (~68 KB MoE / ~391 KB dense)")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
 
     t_all = time.perf_counter()
     model, tok, layers = load_model_and_layers(args.model, device=args.device)
-    top_layers, d_prot, v_gate, v_scale = compute_rumination_gates(
+    top_layers, d_prot, v_gate, v_scale, target_rel_path = compute_rumination_gates(
         model,
         tok,
         layers,
@@ -348,17 +560,34 @@ def main():
         device=args.device,
     )
 
+    gamma = args.gamma
+    if args.auto_gamma:
+        ladder = [float(x.strip()) for x in args.gamma_ladder.split(",") if x.strip()]
+        gamma = select_auto_gamma(
+            model,
+            tok,
+            layers,
+            args.model,
+            top_layers,
+            d_prot,
+            v_gate,
+            v_scale,
+            gamma_ladder=ladder,
+            batch_size=args.batch_size,
+            device=args.device,
+        )
+
     if args.save_npz:
         arrays: dict[str, np.ndarray] = {}
         entries = []
         for idx, li in enumerate(top_layers):
-            step_g = (args.gamma / len(top_layers)) * v_scale[li]
+            step_g = (gamma / len(top_layers)) * v_scale[li]
             B_fp16 = (-step_g * d_prot[li].numpy().astype(np.float32))[:, None].astype(np.float16)
             A_fp16 = v_gate[li].numpy().astype(np.float32)[None, :].astype(np.float16)
             arrays[f"m{idx}_A"] = A_fp16
             arrays[f"m{idx}_B"] = B_fp16
-            entries.append({"module_path": f"layers.{li}.mlp.down_proj", "key_a": f"m{idx}_A", "key_b": f"m{idx}_B", "scale": 1.0, "dtype": "float16"})
-        manifest = {"patch_id": f"rumination_gate_g{args.gamma:.2f}", "metadata": {"model": args.model, "gamma": args.gamma, "top_layers": top_layers}, "entries": entries}
+            entries.append({"module_path": f"layers.{li}.{target_rel_path}", "key_a": f"m{idx}_A", "key_b": f"m{idx}_B", "scale": 1.0, "dtype": "float16"})
+        manifest = {"patch_id": f"rumination_gate_g{gamma:.2f}", "metadata": {"model": args.model, "gamma": gamma, "auto_gamma": args.auto_gamma, "target": target_rel_path, "top_layers": top_layers}, "entries": entries}
         arrays["__manifest__"] = np.frombuffer(json.dumps(manifest).encode("utf-8"), dtype=np.uint8)
         out_npz = Path(args.save_npz)
         out_npz.parent.mkdir(parents=True, exist_ok=True)
@@ -366,20 +595,20 @@ def main():
         print(f"Saved rank-1 patch to {out_npz} ({out_npz.stat().st_size/1024:.1f} KB)")
 
     if args.output:
-        print(f"Applying permanent rank-1 Rumination Gate (gamma={args.gamma}) to {len(top_layers)} mlp.down_proj matrices...")
+        print(f"Applying permanent rank-1 Rumination Gate (gamma={gamma:.2f}) to {len(top_layers)} {target_rel_path} matrices...")
         with torch.no_grad():
             for li in top_layers:
-                w = layers[li].mlp.down_proj.weight.detach().float()
+                dp_mod, _, _ = get_down_proj_and_gate(layers[li])
+                w = dp_mod.weight.detach().float()
                 d = d_prot[li].to(w.device, dtype=torch.float32)
                 v = v_gate[li].to(w.device, dtype=torch.float32)
-                step_g = (args.gamma / len(top_layers)) * v_scale[li]
+                step_g = (gamma / len(top_layers)) * v_scale[li]
                 w = w - step_g * torch.outer(d, v)
-                layers[li].mlp.down_proj.weight.copy_(w.to(layers[li].mlp.down_proj.weight.dtype))
+                dp_mod.weight.copy_(w.to(dp_mod.weight.dtype))
         out_dir = Path(args.output)
         out_dir.mkdir(parents=True, exist_ok=True)
         model.save_pretrained(str(out_dir))
         tok.save_pretrained(str(out_dir))
-        # Ensure dropped MTP heads in Qwen3.5 don't leave stale mtp_num_hidden_layers=1 for llama.cpp/LM Studio
         cfg_p = out_dir / "config.json"
         if cfg_p.exists():
             cfg = json.loads(cfg_p.read_text(encoding="utf-8"))
@@ -392,7 +621,7 @@ def main():
                 changed = True
             if changed:
                 cfg_p.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-        print(f"Saved edited HuggingFace model to {out_dir} in {time.perf_counter()-t_all:.1f}s (ready for llama.cpp GGUF / Ollama / LM Studio / MLX!)")
+        print(f"Saved edited HuggingFace model to {out_dir} in {time.perf_counter()-t_all:.1f}s (ready for llama.cpp GGUF / Ollama / LM Studio / MLX / vLLM!)")
 
 
 if __name__ == "__main__":
