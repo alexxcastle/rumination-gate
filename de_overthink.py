@@ -434,6 +434,47 @@ def _check_math(ans_text: str, gold: str) -> bool:
         return False
 
 
+def _verify_humaneval(prompt_code: str, gen_answer: str, test_code: str, entry_point: str) -> bool:
+    import os
+    import subprocess
+    import sys
+    import tempfile
+
+    blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", gen_answer, flags=re.DOTALL | re.IGNORECASE)
+    if blocks:
+        code_blocks = [b.strip() for b in blocks if ("def " in b or "import " in b or "return " in b)]
+        code = max(code_blocks, key=len) if code_blocks else max((b.strip() for b in blocks), key=len)
+    elif "def " in gen_answer:
+        code = gen_answer[gen_answer.find("def ") :].strip()
+    else:
+        code = gen_answer.strip()
+    if not code:
+        return False
+    if f"def {entry_point}" in code:
+        imports = "\n".join(ln for ln in prompt_code.splitlines() if ln.startswith(("import ", "from ")))
+        full_src = f"{imports}\n\n{code}\n\n{test_code}\n\ncheck({entry_point})\n"
+    else:
+        indented = "\n".join(("    " + ln if ln.strip() else "") for ln in code.splitlines())
+        full_src = f"{prompt_code}\n{indented}\n\n{test_code}\n\ncheck({entry_point})\n"
+    try:
+        compile(full_src, "<he>", "exec")
+    except SyntaxError:
+        return False
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as tf:
+        tf.write(full_src)
+        tf_path = tf.name
+    try:
+        proc = subprocess.run([sys.executable, tf_path], capture_output=True, text=True, timeout=4.0, env={"PATH": os.environ.get("PATH", "")})
+        return proc.returncode == 0
+    except Exception:
+        return False
+    finally:
+        try:
+            os.unlink(tf_path)
+        except OSError:
+            pass
+
+
 def select_auto_gamma(
     model,
     tok,
@@ -446,18 +487,34 @@ def select_auto_gamma(
     *,
     gamma_ladder: list[float],
     ppl_max_ratio: float = 1.09,
+    val_code_count: int = 8,
     batch_size: int = 8,
     device: str = "cuda",
 ) -> float:
-    """Select gamma* strictly on a disjoint validation slice (MATH-500[400:416]) + WikiText-2 PPL guard."""
+    """Select gamma* on disjoint MATH-500[400:416] + HumanEval[156:164] + WikiText-2 validation PPL guard."""
     import torch.nn.functional as F
     from datasets import load_dataset
 
-    print(f"\n[Auto-Gamma] Sweeping {gamma_ladder} on 16 disjoint VAL problems (MATH-500[400:416]) + WikiText-2 validation PPL guard (+{(ppl_max_ratio-1)*100:.0f}%)...")
+    print(
+        f"\n[Auto-Gamma] Sweeping {gamma_ladder} on 16 MATH-500[400:416] + {val_code_count} HumanEval[156:164] "
+        f"+ WikiText-2 validation PPL guard (+{(ppl_max_ratio-1)*100:.0f}%)..."
+    )
     math_ds = load_dataset("HuggingFaceH4/MATH-500", split="test")
-    # Use WikiText-2 `validation` split for the PPL guard so WikiText-2 `test` remains strictly held-out!
     wt_ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="validation")
     val_items = [{"prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])} for i in range(400, 416)]
+    val_code_items = []
+    if val_code_count > 0:
+        he_ds = load_dataset("openai/openai_humaneval", split="test")
+        start_c = max(0, len(he_ds) - val_code_count)
+        val_code_items = [
+            {
+                "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\n" + he_ds[i]["prompt"],
+                "raw_prompt": he_ds[i]["prompt"],
+                "test": he_ds[i]["test"],
+                "entry_point": he_ds[i]["entry_point"],
+            }
+            for i in range(start_c, len(he_ds))
+        ]
 
     wt_joined = "\n".join(x["text"] for x in wt_ds if len(x["text"].strip()) > 60)
     wt_ids = tok.encode(wt_joined, add_special_tokens=False)
@@ -497,6 +554,7 @@ def select_auto_gamma(
     base_ppl = eval_ppl()
     best_gamma: float | None = None
     best_score, peak_acc = -1e9, -1.0
+    base_code_acc: float | None = None
 
     for g in [0.0] + gamma_ladder:
         apply_g(g)
@@ -519,15 +577,39 @@ def select_auto_gamma(
                 th_clean = (txt.split("</think>", 1)[0] if closed else txt).replace("<think>", "").strip()
                 val_ok.append(closed and _check_math(ans, item["answer"]))
                 val_th.append(len(tok.encode(th_clean, add_special_tokens=False)))
+
+        code_ok = []
+        if val_code_items:
+            torch.manual_seed(77)
+            for s in range(0, len(val_code_items), batch_size):
+                chunk = val_code_items[s : s + batch_size]
+                formatted = [format_thinking_prompt(tok, c["prompt"], model_id) for c in chunk]
+                enc = tok(formatted, return_tensors="pt", padding=True, truncation=True, max_length=1024).to(device)
+                plen = int(enc["input_ids"].shape[1])
+                with torch.no_grad(), torch.amp.autocast("cuda" if device.startswith("cuda") else "cpu", dtype=torch.bfloat16):
+                    gen = model.generate(**enc, max_new_tokens=2560, do_sample=True, temperature=0.6, top_p=0.95, top_k=20, pad_token_id=tok.pad_token_id, eos_token_id=eos_list)
+                for txt, item in zip(_decode_preserving_think(tok, gen[:, plen:]), chunk):
+                    closed = "</think>" in txt
+                    ans = txt.split("</think>", 1)[1] if closed else ""
+                    code_ok.append(closed and _verify_humaneval(item["raw_prompt"], ans, item["test"], item["entry_point"]))
+
         acc = sum(val_ok) / len(val_ok)
+        code_acc = (sum(code_ok) / len(code_ok)) if code_ok else 1.0
         mean_th = float(np.mean(val_th))
-        print(f"  [auto-gamma] g={g:4.2f} | VAL={sum(val_ok):2d}/16 ({acc*100:5.1f}%) | th_tok={mean_th:6.1f} | PPL={ppl:.3f} ({(ppl/base_ppl-1)*100:+.1f}%)")
-        if g > 0.0:
-            score = acc - 0.04 * (mean_th / 2560.0)
+        code_str = f" | CODE={sum(code_ok)}/{len(code_ok)} ({code_acc*100:5.1f}%)" if code_ok else ""
+        print(f"  [auto-gamma] g={g:4.2f} | MATH={sum(val_ok):2d}/16 ({acc*100:5.1f}%){code_str} | th_tok={mean_th:6.1f} | PPL={ppl:.3f} ({(ppl/base_ppl-1)*100:+.1f}%)")
+        if g == 0.0:
+            base_code_acc = code_acc
+        else:
+            # Coding regression guard: stop immediately if code pass@1 drops > 12.5% (more than 1/8 problems) vs base!
+            if code_ok and base_code_acc is not None and (base_code_acc - code_acc) > 0.125:
+                print(f"  [auto-gamma] g={g:4.2f} coding regressed ({base_code_acc*100:.1f}% -> {code_acc*100:.1f}%) -> EARLY STOP!")
+                break
+            score = 0.5 * acc + 0.5 * code_acc - 0.04 * (mean_th / 2560.0) if code_ok else acc - 0.04 * (mean_th / 2560.0)
             if score > best_score:
                 best_score, best_gamma = score, g
             if peak_acc > 0 and (peak_acc - acc) >= 0.18:
-                print(f"  [auto-gamma] g={g:4.2f} accuracy dropped sharply -> EARLY STOP!")
+                print(f"  [auto-gamma] g={g:4.2f} math accuracy dropped sharply -> EARLY STOP!")
                 break
         peak_acc = max(peak_acc, acc)
 

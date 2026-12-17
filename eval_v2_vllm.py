@@ -855,6 +855,7 @@ def _run_vllm_suite(
     n_test_math: int,
     n_test_code: int,
     seeds: list[int],
+    val_code_count: int = 0,
     run_16k_control: bool = False,
     run_level5_6k: bool = False,
     test_qwen4_low_effort: bool = False,
@@ -877,6 +878,20 @@ def _run_vllm_suite(
         {"dataset_index": i, "id": str(math_ds[i]["unique_id"]), "prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])}
         for i in range(400, 416)
     ]
+    val_code: list[dict[str, Any]] = []
+    if val_code_count > 0:
+        start_vc = max(n_test_code, len(he_ds) - val_code_count)
+        val_code = [
+            {
+                "dataset_index": i,
+                "id": str(he_ds[i]["task_id"]),
+                "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\n" + he_ds[i]["prompt"],
+                "raw_prompt": he_ds[i]["prompt"],
+                "test": he_ds[i]["test"],
+                "entry_point": he_ds[i]["entry_point"],
+            }
+            for i in range(start_vc, len(he_ds))
+        ]
     test_math = [
         {"dataset_index": i, "id": str(math_ds[i]["unique_id"]), "prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])}
         for i in range(n_test_math)
@@ -908,6 +923,8 @@ def _run_vllm_suite(
         {"name": "cal", "prompts": CAL_PROMPTS, "max_tokens": 2048, "seed": 123, "effort": "high"},
         {"name": "val_0", "prompts": [m["prompt"] for m in val_math], "max_tokens": 2560, "seed": 77, "effort": "high"},
     ]
+    if val_code:
+        base_jobs.append({"name": "val_code_0", "prompts": [c["prompt"] for c in val_code], "max_tokens": 2560, "seed": 77, "effort": "high"})
     for sd in seeds:
         base_jobs.append({"name": f"base_math_s{sd}", "prompts": [m["prompt"] for m in test_math], "max_tokens": 4096, "seed": sd, "effort": "high"})
         base_jobs.append({"name": f"base_code_s{sd}", "prompts": [c["prompt"] for c in test_code], "max_tokens": 4096, "seed": sd, "effort": "high"})
@@ -957,24 +974,43 @@ def _run_vllm_suite(
     base_ppl = ppls["0.0"]
     base_val_ppl = val_ppls["0.0"]
 
-    # PHASE 3: STRICT `--auto-gamma` on 16 disjoint VAL problems (MATH-500[400:416]) + WikiText-2 validation PPL guard!
-    print(f"\n[{slug}] PHASE 3: --auto-gamma on 16 disjoint VAL problems (MATH-500[400:416])...", flush=True)
+    # PHASE 3: STRICT `--auto-gamma` on 16 disjoint MATH (+ optional 8 disjoint HumanEval) + WikiText-2 validation PPL guard!
+    print(f"\n[{slug}] PHASE 3: --auto-gamma on 16 disjoint VAL MATH + {len(val_code)} disjoint VAL CODE...", flush=True)
     val_history: list[dict[str, Any]] = []
+    val_executor = ThreadPoolExecutor(max_workers=8)
 
-    def score_val(g: float, recs: list[dict[str, Any]], ppl_val: float) -> dict[str, Any]:
+    def score_val(g: float, recs: list[dict[str, Any]], code_recs: list[dict[str, Any]] | None, ppl_val: float) -> dict[str, Any]:
         v_ok = [r["think_closed"] and _check_math(r["answer_text"], m["answer"]) for r, m in zip(recs, val_math)]
         v_acc = sum(v_ok) / len(v_ok)
         v_tok = float(np.mean([r["think_tokens"] for r in recs]))
         v_cl = float(np.mean([1.0 if r["think_closed"] else 0.0 for r in recs]))
         dpct = round((ppl_val / base_val_ppl - 1.0) * 100.0, 2)
-        rec = {"gamma": g, "val_ppl": ppl_val, "ppl_delta_pct": dpct, "val_acc": round(v_acc, 4), "val_correct": sum(v_ok), "val_mean_think": round(v_tok, 1), "val_close": round(v_cl, 4)}
-        print(f"  [auto-gamma] g={g:4.2f} | VAL={sum(v_ok):2d}/16 ({v_acc*100:5.1f}%) | th_tok={v_tok:6.1f} | close={v_cl*100:5.1f}% | VAL_PPL={ppl_val:.3f} ({dpct:+.1f}%)", flush=True)
+        c_ok = []
+        if code_recs and val_code:
+            futs = [val_executor.submit(_verify_humaneval, c["raw_prompt"], r["answer_text"], c["test"], c["entry_point"]) if r["think_closed"] else None for r, c in zip(code_recs, val_code)]
+            c_ok = [(f.result() if f is not None else False) for f in futs]
+        c_acc = (sum(c_ok) / len(c_ok)) if c_ok else None
+        rec = {
+            "gamma": g,
+            "val_ppl": ppl_val,
+            "ppl_delta_pct": dpct,
+            "val_acc": round(v_acc, 4),
+            "val_correct": sum(v_ok),
+            "val_code_acc": round(c_acc, 4) if c_acc is not None else None,
+            "val_code_correct": sum(c_ok) if c_ok else None,
+            "val_mean_think": round(v_tok, 1),
+            "val_close": round(v_cl, 4),
+        }
+        c_str = f" | CODE={sum(c_ok)}/{len(c_ok)} ({c_acc*100:5.1f}%)" if c_acc is not None else ""
+        print(f"  [auto-gamma] g={g:4.2f} | MATH={sum(v_ok):2d}/16 ({v_acc*100:5.1f}%){c_str} | th_tok={v_tok:6.1f} | close={v_cl*100:5.1f}% | VAL_PPL={ppl_val:.3f} ({dpct:+.1f}%)", flush=True)
         return rec
 
-    val_history.append(score_val(0.0, base_out["val_0"]["records"], base_val_ppl))
+    base_vrec = score_val(0.0, base_out["val_0"]["records"], base_out["val_code_0"]["records"] if val_code else None, base_val_ppl)
+    val_history.append(base_vrec)
+    base_val_code_acc = base_vrec["val_code_acc"]
     best_gamma: float | None = None
     best_val_score = -1e9
-    prev_val_acc = val_history[0]["val_acc"]
+    prev_val_acc = base_vrec["val_acc"]
 
     for g in gamma_ladder:
         ppl_g = val_ppls[str(g)]
@@ -983,23 +1019,30 @@ def _run_vllm_suite(
             val_history.append({"gamma": g, "val_ppl": ppl_g, "stopped_by_ppl_guard": True})
             break
         cand_dir = _create_symlink_patched_dir(snap_dir, work_dir / f"cand_g{g}", vecs, g)
-        v_out = _run_vllm_jobs(
-            str(cand_dir),
-            model_id,
-            4096,
-            [{"name": "val", "prompts": [m["prompt"] for m in val_math], "max_tokens": 2560, "seed": 77, "effort": "high"}],
-        )
+        v_jobs = [{"name": "val", "prompts": [m["prompt"] for m in val_math], "max_tokens": 2560, "seed": 77, "effort": "high"}]
+        if val_code:
+            v_jobs.append({"name": "val_code", "prompts": [c["prompt"] for c in val_code], "max_tokens": 2560, "seed": 77, "effort": "high"})
+        v_out = _run_vllm_jobs(str(cand_dir), model_id, 4096, v_jobs)
         shutil.rmtree(cand_dir, ignore_errors=True)
-        rec = score_val(g, v_out["val"]["records"], ppl_g)
+        rec = score_val(g, v_out["val"]["records"], v_out["val_code"]["records"] if val_code else None, ppl_g)
         val_history.append(rec)
-        comp_score = rec["val_acc"] - 0.04 * (rec["val_mean_think"] / 2560.0)
+        # Coding regression guard: stop immediately if code pass@1 drops > 12.5% (more than 1/8 problems) vs base!
+        if rec["val_code_acc"] is not None and base_val_code_acc is not None and (base_val_code_acc - rec["val_code_acc"]) > 0.125:
+            rec["stopped_by_code_guard"] = True
+            print(f"  [auto-gamma] g={g:.2f} coding regressed ({base_val_code_acc*100:.1f}% -> {rec['val_code_acc']*100:.1f}%) -> EARLY STOP!", flush=True)
+            break
+        if rec["val_code_acc"] is not None:
+            comp_score = 0.5 * rec["val_acc"] + 0.5 * rec["val_code_acc"] - 0.04 * (rec["val_mean_think"] / 2560.0)
+        else:
+            comp_score = rec["val_acc"] - 0.04 * (rec["val_mean_think"] / 2560.0)
         if comp_score > best_val_score:
             best_val_score = comp_score
             best_gamma = g
         if prev_val_acc > 0 and (prev_val_acc - rec["val_acc"]) >= 0.18:
-            print(f"  [auto-gamma] g={g:.2f} accuracy dropped sharply -> EARLY STOP!", flush=True)
+            print(f"  [auto-gamma] g={g:.2f} math accuracy dropped sharply -> EARLY STOP!", flush=True)
             break
         prev_val_acc = max(prev_val_acc, rec["val_acc"])
+    val_executor.shutdown(wait=False)
 
     if best_gamma is None:
         raise RuntimeError("All candidate gammas exceeded the +9% WikiText-2 validation PPL guard.")
@@ -1162,13 +1205,14 @@ def _run_vllm_suite(
         "model_id": model_id,
         "slug": slug,
         "engine": "vLLM",
-        "version": "v2.2",
+        "version": "v2.3",
         "is_moe": pt_meta["is_moe"],
         "target_module": pt_meta["target_rel_path"],
         "n_layers": pt_meta["n_layers"],
         "top_layers": pt_meta["top_layers"],
         "top_layer_scores": pt_meta["top_layer_scores"],
         "val_math_indices": [m["dataset_index"] for m in val_math],
+        "val_code_indices": [c["dataset_index"] for c in val_code],
         "auto_gamma_val_history": val_history,
         "locked_auto_gamma": best_gamma,
         "heldout_test_4k": {
@@ -1216,7 +1260,8 @@ def run_qwen35_35b_moe_v2_vllm() -> dict[str, Any]:
         gamma_ladder=[1.5, 3.0, 4.5, 6.0, 8.0],
         n_test_math=64,
         n_test_code=64,
-        seeds=[42, 137],  # 2 independent seeds = 256 evaluations/condition on MoE too!
+        seeds=[42, 137],  # 2 independent seeds = 256 evaluations/condition on MoE!
+        val_code_count=8,  # Disjoint HumanEval[156:164] coding guard inside --auto-gamma!
         run_16k_control=False,
         run_level5_6k=False,
         test_qwen4_low_effort=False,
