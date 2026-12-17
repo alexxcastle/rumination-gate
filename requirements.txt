@@ -10,3 +10,5 @@ sentencepiece>=0.2.0
 protobuf>=4.25.0
 pillow>=10.0.0
 einops>=0.8.0
+# Optional (only required to run the cloud vLLM suite `eval_v2_vllm.py`):
+# modal>=1.0.0

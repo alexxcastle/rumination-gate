@@ -2,16 +2,17 @@
   "model_id": "Qwen/Qwen3.5-35B-A3B",
   "slug": "Qwen_Qwen3_5-35B-A3B",
   "engine": "vLLM",
+  "version": "v2.2",
   "is_moe": true,
   "target_module": "mlp.shared_expert.down_proj",
   "n_layers": 40,
   "top_layers": [
+    18,
     19,
-    28,
+    25,
     29,
     30,
     31,
-    32,
     33,
     34,
     35,
@@ -21,58 +22,76 @@
   ],
   "top_layer_scores": [
     [
+      37,
+      3.174
+    ],
+    [
       36,
-      3.14
+      3.173
+    ],
+    [
+      38,
+      3.17
     ],
     [
       35,
-      3.122
-    ],
-    [
-      37,
-      3.108
-    ],
-    [
-      30,
-      3.052
-    ],
-    [
-      33,
-      3.029
-    ],
-    [
-      31,
-      3.025
+      3.105
     ],
     [
       34,
       3.015
     ],
     [
-      29,
-      3.014
-    ],
-    [
-      32,
-      3.006
-    ],
-    [
-      28,
-      2.997
-    ],
-    [
-      38,
-      2.946
+      33,
+      2.978
     ],
     [
       19,
-      2.897
+      2.937
+    ],
+    [
+      30,
+      2.931
+    ],
+    [
+      18,
+      2.906
+    ],
+    [
+      31,
+      2.888
+    ],
+    [
+      29,
+      2.883
+    ],
+    [
+      25,
+      2.879
     ]
+  ],
+  "val_math_indices": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415
   ],
   "auto_gamma_val_history": [
     {
       "gamma": 0.0,
-      "ppl": 10.999,
+      "val_ppl": 7.2127,
       "ppl_delta_pct": 0.0,
       "val_acc": 0.375,
       "val_correct": 6,
@@ -81,47 +100,185 @@
     },
     {
       "gamma": 1.5,
-      "ppl": 11.064,
-      "ppl_delta_pct": 0.59,
+      "val_ppl": 7.2562,
+      "ppl_delta_pct": 0.6,
       "val_acc": 0.5,
       "val_correct": 8,
-      "val_mean_think": 1828.5,
-      "val_close": 0.5
+      "val_mean_think": 1822.6,
+      "val_close": 0.5625
     },
     {
       "gamma": 3.0,
-      "ppl": 11.2535,
-      "ppl_delta_pct": 2.31,
+      "val_ppl": 7.3663,
+      "ppl_delta_pct": 2.13,
       "val_acc": 0.5,
       "val_correct": 8,
-      "val_mean_think": 1779.4,
+      "val_mean_think": 1752.8,
       "val_close": 0.5625
     },
     {
       "gamma": 4.5,
-      "ppl": 11.5059,
-      "ppl_delta_pct": 4.61,
+      "val_ppl": 7.5125,
+      "ppl_delta_pct": 4.16,
       "val_acc": 0.5625,
       "val_correct": 9,
-      "val_mean_think": 1381.4,
-      "val_close": 0.6875
+      "val_mean_think": 1628.0,
+      "val_close": 0.5625
     },
     {
       "gamma": 6.0,
-      "ppl": 11.8833,
-      "ppl_delta_pct": 8.04,
-      "val_acc": 0.3125,
-      "val_correct": 5,
-      "val_mean_think": 1153.0,
-      "val_close": 0.5
+      "val_ppl": 7.7099,
+      "ppl_delta_pct": 6.89,
+      "val_acc": 0.625,
+      "val_correct": 10,
+      "val_mean_think": 1218.9,
+      "val_close": 0.75
+    },
+    {
+      "gamma": 8.0,
+      "val_ppl": 8.0729,
+      "stopped_by_ppl_guard": true
     }
   ],
-  "locked_auto_gamma": 4.5,
+  "locked_auto_gamma": 6.0,
   "heldout_test_4k": {
     "n_math_per_seed": 64,
     "n_code_per_seed": 64,
+    "math_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "code_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
     "seeds": [
-      42
+      42,
+      137
     ],
     "max_new_tokens": 4096,
     "base": {
@@ -129,28 +286,28 @@
       "gamma": 0.0,
       "effort": "high",
       "wikitext2_ppl": 10.999,
-      "math_correct_total": 23,
-      "math_closed_total": 30,
-      "math_n_total": 64,
-      "math_acc": 0.3594,
-      "math_acc_given_closed": 0.7667,
+      "math_correct_total": 49,
+      "math_closed_total": 63,
+      "math_n_total": 128,
+      "math_acc": 0.3828,
+      "math_acc_given_closed": 0.7778,
       "math_wilson_95ci": [
-        0.2529,
-        0.4818
+        0.3032,
+        0.4693
       ],
-      "code_correct_total": 64,
-      "code_closed_total": 64,
-      "code_n_total": 64,
+      "code_correct_total": 128,
+      "code_closed_total": 128,
+      "code_n_total": 128,
       "code_pass1": 1.0,
       "code_pass1_given_closed": 1.0,
       "code_wilson_95ci": [
-        0.9434,
+        0.9709,
         1.0
       ],
-      "mean_think_tokens": 1831.9,
-      "close_rate": 0.7344,
-      "loop_rate": 0.0234,
-      "elapsed_s": 81.24,
+      "mean_think_tokens": 1789.0,
+      "close_rate": 0.7461,
+      "loop_rate": 0.0195,
+      "elapsed_s": 167.19,
       "per_seed": [
         {
           "seed": 42,
@@ -167,75 +324,4726 @@
           "mean_think_tokens": 1831.9,
           "close_rate": 0.7344,
           "loop_rate": 0.0234,
-          "elapsed_s": 81.24
+          "elapsed_s": 81.95
+        },
+        {
+          "seed": 137,
+          "math_correct": 26,
+          "math_closed": 33,
+          "math_total": 64,
+          "math_acc": 0.4062,
+          "math_acc_given_closed": 0.7879,
+          "code_correct": 64,
+          "code_closed": 64,
+          "code_total": 64,
+          "code_pass1": 1.0,
+          "code_pass1_given_closed": 1.0,
+          "mean_think_tokens": 1746.1,
+          "close_rate": 0.7578,
+          "loop_rate": 0.0156,
+          "elapsed_s": 85.24
+        }
+      ],
+      "per_problem_math": [
+        {
+          "seed": 42,
+          "dataset_index": 0,
+          "id": "test/precalculus/807.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 1,
+          "id": "test/intermediate_algebra/1994.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 2,
+          "id": "test/algebra/2584.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1306,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 3,
+          "id": "test/number_theory/572.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1129,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 4,
+          "id": "test/algebra/1349.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 5,
+          "id": "test/prealgebra/1622.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 966,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 6,
+          "id": "test/number_theory/515.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2872,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 7,
+          "id": "test/precalculus/927.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3628,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 8,
+          "id": "test/algebra/2036.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2363,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 9,
+          "id": "test/prealgebra/1139.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 10,
+          "id": "test/number_theory/1032.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 11,
+          "id": "test/intermediate_algebra/1197.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 12,
+          "id": "test/number_theory/737.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 13,
+          "id": "test/geometry/248.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1460,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 14,
+          "id": "test/precalculus/1303.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 15,
+          "id": "test/precalculus/990.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 4030,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 16,
+          "id": "test/intermediate_algebra/134.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1589,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 17,
+          "id": "test/precalculus/1199.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 18,
+          "id": "test/geometry/434.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 19,
+          "id": "test/intermediate_algebra/1000.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 20,
+          "id": "test/algebra/1098.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 3209,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 21,
+          "id": "test/intermediate_algebra/607.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 22,
+          "id": "test/algebra/1837.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 23,
+          "id": "test/algebra/2193.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1376,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 24,
+          "id": "test/algebra/2427.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 25,
+          "id": "test/intermediate_algebra/1388.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 26,
+          "id": "test/counting_and_probability/525.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 27,
+          "id": "test/prealgebra/1840.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 28,
+          "id": "test/precalculus/779.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2462,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 29,
+          "id": "test/counting_and_probability/666.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 3243,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 30,
+          "id": "test/number_theory/864.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": true
+        },
+        {
+          "seed": 42,
+          "dataset_index": 31,
+          "id": "test/prealgebra/1302.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1059,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 32,
+          "id": "test/counting_and_probability/134.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 33,
+          "id": "test/algebra/1072.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 34,
+          "id": "test/counting_and_probability/119.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3759,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 35,
+          "id": "test/number_theory/627.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 36,
+          "id": "test/intermediate_algebra/428.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3581,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 37,
+          "id": "test/geometry/967.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 38,
+          "id": "test/algebra/24.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1348,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 39,
+          "id": "test/number_theory/45.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2759,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 40,
+          "id": "test/prealgebra/930.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 41,
+          "id": "test/geometry/627.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3601,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 42,
+          "id": "test/algebra/2214.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1142,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 43,
+          "id": "test/intermediate_algebra/1454.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 44,
+          "id": "test/prealgebra/1558.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1598,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 45,
+          "id": "test/geometry/178.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2022,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 46,
+          "id": "test/precalculus/285.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 47,
+          "id": "test/algebra/305.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2502,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 48,
+          "id": "test/algebra/1265.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 49,
+          "id": "test/prealgebra/1388.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2277,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 50,
+          "id": "test/number_theory/1055.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 51,
+          "id": "test/intermediate_algebra/1217.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 52,
+          "id": "test/prealgebra/951.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 53,
+          "id": "test/precalculus/1105.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 54,
+          "id": "test/prealgebra/572.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 570,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 55,
+          "id": "test/algebra/187.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1287,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 56,
+          "id": "test/algebra/769.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 962,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 57,
+          "id": "test/intermediate_algebra/1168.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1512,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 58,
+          "id": "test/algebra/722.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1960,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 59,
+          "id": "test/prealgebra/1247.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1330,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 60,
+          "id": "test/intermediate_algebra/956.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 61,
+          "id": "test/intermediate_algebra/1247.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 62,
+          "id": "test/precalculus/675.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 63,
+          "id": "test/intermediate_algebra/279.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 0,
+          "id": "test/precalculus/807.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1059,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 1,
+          "id": "test/intermediate_algebra/1994.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 2,
+          "id": "test/algebra/2584.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 3,
+          "id": "test/number_theory/572.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1150,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 4,
+          "id": "test/algebra/1349.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 5,
+          "id": "test/prealgebra/1622.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1069,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 6,
+          "id": "test/number_theory/515.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 7,
+          "id": "test/precalculus/927.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 8,
+          "id": "test/algebra/2036.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1186,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 9,
+          "id": "test/prealgebra/1139.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 10,
+          "id": "test/number_theory/1032.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 11,
+          "id": "test/intermediate_algebra/1197.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 12,
+          "id": "test/number_theory/737.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 13,
+          "id": "test/geometry/248.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1493,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 14,
+          "id": "test/precalculus/1303.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 15,
+          "id": "test/precalculus/990.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 16,
+          "id": "test/intermediate_algebra/134.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 3307,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 17,
+          "id": "test/precalculus/1199.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 18,
+          "id": "test/geometry/434.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 19,
+          "id": "test/intermediate_algebra/1000.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 20,
+          "id": "test/algebra/1098.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 3727,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 21,
+          "id": "test/intermediate_algebra/607.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 22,
+          "id": "test/algebra/1837.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 23,
+          "id": "test/algebra/2193.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1380,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 24,
+          "id": "test/algebra/2427.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3624,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 25,
+          "id": "test/intermediate_algebra/1388.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 26,
+          "id": "test/counting_and_probability/525.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 27,
+          "id": "test/prealgebra/1840.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 2623,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 28,
+          "id": "test/precalculus/779.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1222,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 29,
+          "id": "test/counting_and_probability/666.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1789,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 30,
+          "id": "test/number_theory/864.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": true
+        },
+        {
+          "seed": 137,
+          "dataset_index": 31,
+          "id": "test/prealgebra/1302.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1050,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 32,
+          "id": "test/counting_and_probability/134.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2570,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 33,
+          "id": "test/algebra/1072.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1952,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 34,
+          "id": "test/counting_and_probability/119.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2846,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 35,
+          "id": "test/number_theory/627.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1688,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 36,
+          "id": "test/intermediate_algebra/428.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 37,
+          "id": "test/geometry/967.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 38,
+          "id": "test/algebra/24.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 848,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 39,
+          "id": "test/number_theory/45.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3606,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 40,
+          "id": "test/prealgebra/930.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3407,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 41,
+          "id": "test/geometry/627.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 42,
+          "id": "test/algebra/2214.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1198,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 43,
+          "id": "test/intermediate_algebra/1454.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 44,
+          "id": "test/prealgebra/1558.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1860,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 45,
+          "id": "test/geometry/178.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 46,
+          "id": "test/precalculus/285.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 47,
+          "id": "test/algebra/305.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1353,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 48,
+          "id": "test/algebra/1265.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 993,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 49,
+          "id": "test/prealgebra/1388.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1809,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 50,
+          "id": "test/number_theory/1055.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 51,
+          "id": "test/intermediate_algebra/1217.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 52,
+          "id": "test/prealgebra/951.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3642,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 53,
+          "id": "test/precalculus/1105.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1580,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 54,
+          "id": "test/prealgebra/572.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 612,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 55,
+          "id": "test/algebra/187.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2288,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 56,
+          "id": "test/algebra/769.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 956,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 57,
+          "id": "test/intermediate_algebra/1168.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1707,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 58,
+          "id": "test/algebra/722.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2455,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 59,
+          "id": "test/prealgebra/1247.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1236,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 60,
+          "id": "test/intermediate_algebra/956.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 61,
+          "id": "test/intermediate_algebra/1247.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 62,
+          "id": "test/precalculus/675.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 63,
+          "id": "test/intermediate_algebra/279.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        }
+      ],
+      "per_problem_code": [
+        {
+          "seed": 42,
+          "dataset_index": 0,
+          "id": "HumanEval/0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 577,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 1,
+          "id": "HumanEval/1",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 500,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 2,
+          "id": "HumanEval/2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 350,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 3,
+          "id": "HumanEval/3",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 216,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 4,
+          "id": "HumanEval/4",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 503,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 5,
+          "id": "HumanEval/5",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 342,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 6,
+          "id": "HumanEval/6",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 784,
+          "looping": true
+        },
+        {
+          "seed": 42,
+          "dataset_index": 7,
+          "id": "HumanEval/7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 247,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 8,
+          "id": "HumanEval/8",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 376,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 9,
+          "id": "HumanEval/9",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 735,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 10,
+          "id": "HumanEval/10",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 757,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 11,
+          "id": "HumanEval/11",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 573,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 12,
+          "id": "HumanEval/12",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 438,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 13,
+          "id": "HumanEval/13",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 344,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 14,
+          "id": "HumanEval/14",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 317,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 15,
+          "id": "HumanEval/15",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 225,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 16,
+          "id": "HumanEval/16",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 328,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 17,
+          "id": "HumanEval/17",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 535,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 18,
+          "id": "HumanEval/18",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 487,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 19,
+          "id": "HumanEval/19",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 497,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 20,
+          "id": "HumanEval/20",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 732,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 21,
+          "id": "HumanEval/21",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 679,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 22,
+          "id": "HumanEval/22",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 510,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 23,
+          "id": "HumanEval/23",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 800,
+          "looping": true
+        },
+        {
+          "seed": 42,
+          "dataset_index": 24,
+          "id": "HumanEval/24",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 639,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 25,
+          "id": "HumanEval/25",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 583,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 26,
+          "id": "HumanEval/26",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 457,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 27,
+          "id": "HumanEval/27",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 385,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 28,
+          "id": "HumanEval/28",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 809,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 29,
+          "id": "HumanEval/29",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 301,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 30,
+          "id": "HumanEval/30",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 312,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 31,
+          "id": "HumanEval/31",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 643,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 32,
+          "id": "HumanEval/32",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 868,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 33,
+          "id": "HumanEval/33",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 449,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 34,
+          "id": "HumanEval/34",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 334,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 35,
+          "id": "HumanEval/35",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 397,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 36,
+          "id": "HumanEval/36",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 853,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 37,
+          "id": "HumanEval/37",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 545,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 38,
+          "id": "HumanEval/38",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 583,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 39,
+          "id": "HumanEval/39",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1004,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 40,
+          "id": "HumanEval/40",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 503,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 41,
+          "id": "HumanEval/41",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 647,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 42,
+          "id": "HumanEval/42",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 375,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 43,
+          "id": "HumanEval/43",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 775,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 44,
+          "id": "HumanEval/44",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 492,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 45,
+          "id": "HumanEval/45",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 225,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 46,
+          "id": "HumanEval/46",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 801,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 47,
+          "id": "HumanEval/47",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 564,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 48,
+          "id": "HumanEval/48",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 212,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 49,
+          "id": "HumanEval/49",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 459,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 50,
+          "id": "HumanEval/50",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 546,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 51,
+          "id": "HumanEval/51",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 390,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 52,
+          "id": "HumanEval/52",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 366,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 53,
+          "id": "HumanEval/53",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 349,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 54,
+          "id": "HumanEval/54",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 451,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 55,
+          "id": "HumanEval/55",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 453,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 56,
+          "id": "HumanEval/56",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 303,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 57,
+          "id": "HumanEval/57",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 490,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 58,
+          "id": "HumanEval/58",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 347,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 59,
+          "id": "HumanEval/59",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 840,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 60,
+          "id": "HumanEval/60",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 266,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 61,
+          "id": "HumanEval/61",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 365,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 62,
+          "id": "HumanEval/62",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 472,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 63,
+          "id": "HumanEval/63",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 608,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 0,
+          "id": "HumanEval/0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 587,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 1,
+          "id": "HumanEval/1",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 705,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 2,
+          "id": "HumanEval/2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 219,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 3,
+          "id": "HumanEval/3",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 421,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 4,
+          "id": "HumanEval/4",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 491,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 5,
+          "id": "HumanEval/5",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 460,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 6,
+          "id": "HumanEval/6",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 716,
+          "looping": true
+        },
+        {
+          "seed": 137,
+          "dataset_index": 7,
+          "id": "HumanEval/7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 292,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 8,
+          "id": "HumanEval/8",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 315,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 9,
+          "id": "HumanEval/9",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 709,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 10,
+          "id": "HumanEval/10",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 691,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 11,
+          "id": "HumanEval/11",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 346,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 12,
+          "id": "HumanEval/12",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 456,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 13,
+          "id": "HumanEval/13",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 420,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 14,
+          "id": "HumanEval/14",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 281,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 15,
+          "id": "HumanEval/15",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 277,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 16,
+          "id": "HumanEval/16",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 336,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 17,
+          "id": "HumanEval/17",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 556,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 18,
+          "id": "HumanEval/18",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 540,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 19,
+          "id": "HumanEval/19",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 495,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 20,
+          "id": "HumanEval/20",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 661,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 21,
+          "id": "HumanEval/21",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 732,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 22,
+          "id": "HumanEval/22",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 426,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 23,
+          "id": "HumanEval/23",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 115,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 24,
+          "id": "HumanEval/24",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 504,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 25,
+          "id": "HumanEval/25",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 645,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 26,
+          "id": "HumanEval/26",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 544,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 27,
+          "id": "HumanEval/27",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 180,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 28,
+          "id": "HumanEval/28",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 171,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 29,
+          "id": "HumanEval/29",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 281,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 30,
+          "id": "HumanEval/30",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 315,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 31,
+          "id": "HumanEval/31",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 743,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 32,
+          "id": "HumanEval/32",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1354,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 33,
+          "id": "HumanEval/33",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 638,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 34,
+          "id": "HumanEval/34",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 366,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 35,
+          "id": "HumanEval/35",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 234,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 36,
+          "id": "HumanEval/36",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 740,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 37,
+          "id": "HumanEval/37",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 544,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 38,
+          "id": "HumanEval/38",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 466,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 39,
+          "id": "HumanEval/39",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 739,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 40,
+          "id": "HumanEval/40",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 553,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 41,
+          "id": "HumanEval/41",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 510,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 42,
+          "id": "HumanEval/42",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 321,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 43,
+          "id": "HumanEval/43",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 609,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 44,
+          "id": "HumanEval/44",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 597,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 45,
+          "id": "HumanEval/45",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 185,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 46,
+          "id": "HumanEval/46",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 603,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 47,
+          "id": "HumanEval/47",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2411,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 48,
+          "id": "HumanEval/48",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 297,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 49,
+          "id": "HumanEval/49",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 462,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 50,
+          "id": "HumanEval/50",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 392,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 51,
+          "id": "HumanEval/51",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 336,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 52,
+          "id": "HumanEval/52",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 278,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 53,
+          "id": "HumanEval/53",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 343,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 54,
+          "id": "HumanEval/54",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 757,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 55,
+          "id": "HumanEval/55",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 671,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 56,
+          "id": "HumanEval/56",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 413,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 57,
+          "id": "HumanEval/57",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 721,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 58,
+          "id": "HumanEval/58",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 595,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 59,
+          "id": "HumanEval/59",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 736,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 60,
+          "id": "HumanEval/60",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 252,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 61,
+          "id": "HumanEval/61",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 376,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 62,
+          "id": "HumanEval/62",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 557,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 63,
+          "id": "HumanEval/63",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 556,
+          "looping": false
         }
       ]
     },
     "autogamma_gate": {
-      "label": "autogamma_4.50",
-      "gamma": 4.5,
+      "label": "autogamma_6.00",
+      "gamma": 6.0,
       "effort": "high",
-      "wikitext2_ppl": 11.5059,
-      "math_correct_total": 39,
-      "math_closed_total": 47,
-      "math_n_total": 64,
-      "math_acc": 0.6094,
-      "math_acc_given_closed": 0.8298,
+      "wikitext2_ppl": 11.8705,
+      "math_correct_total": 66,
+      "math_closed_total": 100,
+      "math_n_total": 128,
+      "math_acc": 0.5156,
+      "math_acc_given_closed": 0.66,
       "math_wilson_95ci": [
-        0.4869,
-        0.7194
+        0.4299,
+        0.6005
       ],
-      "code_correct_total": 62,
-      "code_closed_total": 63,
-      "code_n_total": 64,
-      "code_pass1": 0.9688,
-      "code_pass1_given_closed": 0.9841,
+      "code_correct_total": 88,
+      "code_closed_total": 120,
+      "code_n_total": 128,
+      "code_pass1": 0.6875,
+      "code_pass1_given_closed": 0.7333,
       "code_wilson_95ci": [
-        0.893,
-        0.9914
+        0.6027,
+        0.7613
       ],
-      "mean_think_tokens": 1103.1,
+      "mean_think_tokens": 857.1,
       "close_rate": 0.8594,
-      "loop_rate": 0.0547,
-      "elapsed_s": 65.81,
+      "loop_rate": 0.0312,
+      "elapsed_s": 113.63,
       "per_seed": [
         {
           "seed": 42,
-          "math_correct": 39,
-          "math_closed": 47,
+          "math_correct": 33,
+          "math_closed": 49,
           "math_total": 64,
-          "math_acc": 0.6094,
-          "math_acc_given_closed": 0.8298,
-          "code_correct": 62,
-          "code_closed": 63,
+          "math_acc": 0.5156,
+          "math_acc_given_closed": 0.6735,
+          "code_correct": 45,
+          "code_closed": 59,
           "code_total": 64,
-          "code_pass1": 0.9688,
-          "code_pass1_given_closed": 0.9841,
-          "mean_think_tokens": 1103.1,
-          "close_rate": 0.8594,
-          "loop_rate": 0.0547,
-          "elapsed_s": 65.81
+          "code_pass1": 0.7031,
+          "code_pass1_given_closed": 0.7627,
+          "mean_think_tokens": 866.3,
+          "close_rate": 0.8438,
+          "loop_rate": 0.0234,
+          "elapsed_s": 57.17
+        },
+        {
+          "seed": 137,
+          "math_correct": 33,
+          "math_closed": 51,
+          "math_total": 64,
+          "math_acc": 0.5156,
+          "math_acc_given_closed": 0.6471,
+          "code_correct": 43,
+          "code_closed": 61,
+          "code_total": 64,
+          "code_pass1": 0.6719,
+          "code_pass1_given_closed": 0.7049,
+          "mean_think_tokens": 847.9,
+          "close_rate": 0.875,
+          "loop_rate": 0.0391,
+          "elapsed_s": 56.46
+        }
+      ],
+      "per_problem_math": [
+        {
+          "seed": 42,
+          "dataset_index": 0,
+          "id": "test/precalculus/807.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 747,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 1,
+          "id": "test/intermediate_algebra/1994.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 759,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 2,
+          "id": "test/algebra/2584.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 383,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 3,
+          "id": "test/number_theory/572.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1172,
+          "looping": true
+        },
+        {
+          "seed": 42,
+          "dataset_index": 4,
+          "id": "test/algebra/1349.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 977,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 5,
+          "id": "test/prealgebra/1622.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 934,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 6,
+          "id": "test/number_theory/515.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 880,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 7,
+          "id": "test/precalculus/927.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1437,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 8,
+          "id": "test/algebra/2036.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1237,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 9,
+          "id": "test/prealgebra/1139.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 10,
+          "id": "test/number_theory/1032.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1534,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 11,
+          "id": "test/intermediate_algebra/1197.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1337,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 12,
+          "id": "test/number_theory/737.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1729,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 13,
+          "id": "test/geometry/248.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 560,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 14,
+          "id": "test/precalculus/1303.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 499,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 15,
+          "id": "test/precalculus/990.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1152,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 16,
+          "id": "test/intermediate_algebra/134.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 799,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 17,
+          "id": "test/precalculus/1199.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 18,
+          "id": "test/geometry/434.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 19,
+          "id": "test/intermediate_algebra/1000.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 20,
+          "id": "test/algebra/1098.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 635,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 21,
+          "id": "test/intermediate_algebra/607.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1387,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 22,
+          "id": "test/algebra/1837.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1714,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 23,
+          "id": "test/algebra/2193.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1129,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 24,
+          "id": "test/algebra/2427.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 1386,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 25,
+          "id": "test/intermediate_algebra/1388.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3081,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 26,
+          "id": "test/counting_and_probability/525.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 27,
+          "id": "test/prealgebra/1840.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1331,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 28,
+          "id": "test/precalculus/779.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 715,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 29,
+          "id": "test/counting_and_probability/666.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 662,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 30,
+          "id": "test/number_theory/864.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 648,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 31,
+          "id": "test/prealgebra/1302.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 757,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 32,
+          "id": "test/counting_and_probability/134.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1202,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 33,
+          "id": "test/algebra/1072.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 925,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 34,
+          "id": "test/counting_and_probability/119.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1211,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 35,
+          "id": "test/number_theory/627.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1246,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 36,
+          "id": "test/intermediate_algebra/428.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1421,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 37,
+          "id": "test/geometry/967.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 462,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 38,
+          "id": "test/algebra/24.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 591,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 39,
+          "id": "test/number_theory/45.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 262,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 40,
+          "id": "test/prealgebra/930.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 882,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 41,
+          "id": "test/geometry/627.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": true
+        },
+        {
+          "seed": 42,
+          "dataset_index": 42,
+          "id": "test/algebra/2214.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 654,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 43,
+          "id": "test/intermediate_algebra/1454.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 835,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 44,
+          "id": "test/prealgebra/1558.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1028,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 45,
+          "id": "test/geometry/178.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 916,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 46,
+          "id": "test/precalculus/285.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 843,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 47,
+          "id": "test/algebra/305.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 309,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 48,
+          "id": "test/algebra/1265.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 262,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 49,
+          "id": "test/prealgebra/1388.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 562,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 50,
+          "id": "test/number_theory/1055.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1333,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 51,
+          "id": "test/intermediate_algebra/1217.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1330,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 52,
+          "id": "test/prealgebra/951.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1285,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 53,
+          "id": "test/precalculus/1105.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 686,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 54,
+          "id": "test/prealgebra/572.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 748,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 55,
+          "id": "test/algebra/187.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": true
+        },
+        {
+          "seed": 42,
+          "dataset_index": 56,
+          "id": "test/algebra/769.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 632,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 57,
+          "id": "test/intermediate_algebra/1168.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1076,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 58,
+          "id": "test/algebra/722.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1135,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 59,
+          "id": "test/prealgebra/1247.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 806,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 60,
+          "id": "test/intermediate_algebra/956.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1119,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 61,
+          "id": "test/intermediate_algebra/1247.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3641,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 62,
+          "id": "test/precalculus/675.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 1275,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 63,
+          "id": "test/intermediate_algebra/279.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1822,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 0,
+          "id": "test/precalculus/807.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1113,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 1,
+          "id": "test/intermediate_algebra/1994.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 692,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 2,
+          "id": "test/algebra/2584.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 437,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 3,
+          "id": "test/number_theory/572.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 161,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 4,
+          "id": "test/algebra/1349.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 851,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 5,
+          "id": "test/prealgebra/1622.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 721,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 6,
+          "id": "test/number_theory/515.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 707,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 7,
+          "id": "test/precalculus/927.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1528,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 8,
+          "id": "test/algebra/2036.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 754,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 9,
+          "id": "test/prealgebra/1139.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3355,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 10,
+          "id": "test/number_theory/1032.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 882,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 11,
+          "id": "test/intermediate_algebra/1197.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1351,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 12,
+          "id": "test/number_theory/737.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 529,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 13,
+          "id": "test/geometry/248.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 719,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 14,
+          "id": "test/precalculus/1303.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 2279,
+          "looping": true
+        },
+        {
+          "seed": 137,
+          "dataset_index": 15,
+          "id": "test/precalculus/990.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1172,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 16,
+          "id": "test/intermediate_algebra/134.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 906,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 17,
+          "id": "test/precalculus/1199.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2400,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 18,
+          "id": "test/geometry/434.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1079,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 19,
+          "id": "test/intermediate_algebra/1000.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 1328,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 20,
+          "id": "test/algebra/1098.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 744,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 21,
+          "id": "test/intermediate_algebra/607.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 978,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 22,
+          "id": "test/algebra/1837.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2062,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 23,
+          "id": "test/algebra/2193.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1043,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 24,
+          "id": "test/algebra/2427.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 1356,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 25,
+          "id": "test/intermediate_algebra/1388.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 778,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 26,
+          "id": "test/counting_and_probability/525.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 3662,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 27,
+          "id": "test/prealgebra/1840.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 921,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 28,
+          "id": "test/precalculus/779.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1185,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 29,
+          "id": "test/counting_and_probability/666.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": true
+        },
+        {
+          "seed": 137,
+          "dataset_index": 30,
+          "id": "test/number_theory/864.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1130,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 31,
+          "id": "test/prealgebra/1302.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 809,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 32,
+          "id": "test/counting_and_probability/134.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 997,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 33,
+          "id": "test/algebra/1072.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 1024,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 34,
+          "id": "test/counting_and_probability/119.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 1279,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 35,
+          "id": "test/number_theory/627.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 990,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 36,
+          "id": "test/intermediate_algebra/428.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 874,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 37,
+          "id": "test/geometry/967.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 730,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 38,
+          "id": "test/algebra/24.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 791,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 39,
+          "id": "test/number_theory/45.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 317,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 40,
+          "id": "test/prealgebra/930.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 520,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 41,
+          "id": "test/geometry/627.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 42,
+          "id": "test/algebra/2214.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 672,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 43,
+          "id": "test/intermediate_algebra/1454.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": true
+        },
+        {
+          "seed": 137,
+          "dataset_index": 44,
+          "id": "test/prealgebra/1558.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1453,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 45,
+          "id": "test/geometry/178.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1196,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 46,
+          "id": "test/precalculus/285.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 569,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 47,
+          "id": "test/algebra/305.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 982,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 48,
+          "id": "test/algebra/1265.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 690,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 49,
+          "id": "test/prealgebra/1388.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 887,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 50,
+          "id": "test/number_theory/1055.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1472,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 51,
+          "id": "test/intermediate_algebra/1217.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": true
+        },
+        {
+          "seed": 137,
+          "dataset_index": 52,
+          "id": "test/prealgebra/951.json",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 1059,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 53,
+          "id": "test/precalculus/1105.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1181,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 54,
+          "id": "test/prealgebra/572.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 474,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 55,
+          "id": "test/algebra/187.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 310,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 56,
+          "id": "test/algebra/769.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": true
+        },
+        {
+          "seed": 137,
+          "dataset_index": 57,
+          "id": "test/intermediate_algebra/1168.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1039,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 58,
+          "id": "test/algebra/722.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1077,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 59,
+          "id": "test/prealgebra/1247.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 1044,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 60,
+          "id": "test/intermediate_algebra/956.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2114,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 61,
+          "id": "test/intermediate_algebra/1247.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 4096,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 62,
+          "id": "test/precalculus/675.json",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 2526,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 63,
+          "id": "test/intermediate_algebra/279.json",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 857,
+          "looping": false
+        }
+      ],
+      "per_problem_code": [
+        {
+          "seed": 42,
+          "dataset_index": 0,
+          "id": "HumanEval/0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 665,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 1,
+          "id": "HumanEval/1",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 538,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 2,
+          "id": "HumanEval/2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 256,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 3,
+          "id": "HumanEval/3",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 267,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 4,
+          "id": "HumanEval/4",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 412,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 5,
+          "id": "HumanEval/5",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 274,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 6,
+          "id": "HumanEval/6",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 561,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 7,
+          "id": "HumanEval/7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 124,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 8,
+          "id": "HumanEval/8",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 427,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 9,
+          "id": "HumanEval/9",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 167,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 10,
+          "id": "HumanEval/10",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 582,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 11,
+          "id": "HumanEval/11",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 405,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 12,
+          "id": "HumanEval/12",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 419,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 13,
+          "id": "HumanEval/13",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 260,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 14,
+          "id": "HumanEval/14",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 194,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 15,
+          "id": "HumanEval/15",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 233,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 16,
+          "id": "HumanEval/16",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 220,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 17,
+          "id": "HumanEval/17",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 207,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 18,
+          "id": "HumanEval/18",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 390,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 19,
+          "id": "HumanEval/19",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 567,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 20,
+          "id": "HumanEval/20",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 451,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 21,
+          "id": "HumanEval/21",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 506,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 22,
+          "id": "HumanEval/22",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 377,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 23,
+          "id": "HumanEval/23",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 352,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 24,
+          "id": "HumanEval/24",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 524,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 25,
+          "id": "HumanEval/25",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 401,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 26,
+          "id": "HumanEval/26",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 344,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 27,
+          "id": "HumanEval/27",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 268,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 28,
+          "id": "HumanEval/28",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 331,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 29,
+          "id": "HumanEval/29",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 268,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 30,
+          "id": "HumanEval/30",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 322,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 31,
+          "id": "HumanEval/31",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 200,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 32,
+          "id": "HumanEval/32",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 558,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 33,
+          "id": "HumanEval/33",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 289,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 34,
+          "id": "HumanEval/34",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 226,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 35,
+          "id": "HumanEval/35",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 274,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 36,
+          "id": "HumanEval/36",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 320,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 37,
+          "id": "HumanEval/37",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 406,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 38,
+          "id": "HumanEval/38",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 417,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 39,
+          "id": "HumanEval/39",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 253,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 40,
+          "id": "HumanEval/40",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 502,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 41,
+          "id": "HumanEval/41",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 452,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 42,
+          "id": "HumanEval/42",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 306,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 43,
+          "id": "HumanEval/43",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 505,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 44,
+          "id": "HumanEval/44",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 170,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 45,
+          "id": "HumanEval/45",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 66,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 46,
+          "id": "HumanEval/46",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 580,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 47,
+          "id": "HumanEval/47",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 435,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 48,
+          "id": "HumanEval/48",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 202,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 49,
+          "id": "HumanEval/49",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 420,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 50,
+          "id": "HumanEval/50",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 334,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 51,
+          "id": "HumanEval/51",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 279,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 52,
+          "id": "HumanEval/52",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 220,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 53,
+          "id": "HumanEval/53",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 248,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 54,
+          "id": "HumanEval/54",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 330,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 55,
+          "id": "HumanEval/55",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 168,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 56,
+          "id": "HumanEval/56",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 338,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 57,
+          "id": "HumanEval/57",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 330,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 58,
+          "id": "HumanEval/58",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 335,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 59,
+          "id": "HumanEval/59",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 369,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 60,
+          "id": "HumanEval/60",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 259,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 61,
+          "id": "HumanEval/61",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 247,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 62,
+          "id": "HumanEval/62",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 375,
+          "looping": false
+        },
+        {
+          "seed": 42,
+          "dataset_index": 63,
+          "id": "HumanEval/63",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 408,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 0,
+          "id": "HumanEval/0",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 432,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 1,
+          "id": "HumanEval/1",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 526,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 2,
+          "id": "HumanEval/2",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 138,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 3,
+          "id": "HumanEval/3",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 388,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 4,
+          "id": "HumanEval/4",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 162,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 5,
+          "id": "HumanEval/5",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 439,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 6,
+          "id": "HumanEval/6",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 409,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 7,
+          "id": "HumanEval/7",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 150,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 8,
+          "id": "HumanEval/8",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 140,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 9,
+          "id": "HumanEval/9",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 158,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 10,
+          "id": "HumanEval/10",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 406,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 11,
+          "id": "HumanEval/11",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 83,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 12,
+          "id": "HumanEval/12",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 293,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 13,
+          "id": "HumanEval/13",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 199,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 14,
+          "id": "HumanEval/14",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 184,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 15,
+          "id": "HumanEval/15",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 238,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 16,
+          "id": "HumanEval/16",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 253,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 17,
+          "id": "HumanEval/17",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 294,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 18,
+          "id": "HumanEval/18",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 382,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 19,
+          "id": "HumanEval/19",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 433,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 20,
+          "id": "HumanEval/20",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 576,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 21,
+          "id": "HumanEval/21",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 487,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 22,
+          "id": "HumanEval/22",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 257,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 23,
+          "id": "HumanEval/23",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 101,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 24,
+          "id": "HumanEval/24",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 354,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 25,
+          "id": "HumanEval/25",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 324,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 26,
+          "id": "HumanEval/26",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 306,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 27,
+          "id": "HumanEval/27",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 348,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 28,
+          "id": "HumanEval/28",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 75,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 29,
+          "id": "HumanEval/29",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 159,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 30,
+          "id": "HumanEval/30",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 371,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 31,
+          "id": "HumanEval/31",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 220,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 32,
+          "id": "HumanEval/32",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 722,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 33,
+          "id": "HumanEval/33",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 290,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 34,
+          "id": "HumanEval/34",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 283,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 35,
+          "id": "HumanEval/35",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 152,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 36,
+          "id": "HumanEval/36",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 484,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 37,
+          "id": "HumanEval/37",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 392,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 38,
+          "id": "HumanEval/38",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 391,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 39,
+          "id": "HumanEval/39",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 266,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 40,
+          "id": "HumanEval/40",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 513,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 41,
+          "id": "HumanEval/41",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 318,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 42,
+          "id": "HumanEval/42",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 240,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 43,
+          "id": "HumanEval/43",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 500,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 44,
+          "id": "HumanEval/44",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 207,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 45,
+          "id": "HumanEval/45",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 122,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 46,
+          "id": "HumanEval/46",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 428,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 47,
+          "id": "HumanEval/47",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 414,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 48,
+          "id": "HumanEval/48",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 207,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 49,
+          "id": "HumanEval/49",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 267,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 50,
+          "id": "HumanEval/50",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 143,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 51,
+          "id": "HumanEval/51",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 171,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 52,
+          "id": "HumanEval/52",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 303,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 53,
+          "id": "HumanEval/53",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 86,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 54,
+          "id": "HumanEval/54",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 420,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 55,
+          "id": "HumanEval/55",
+          "closed": true,
+          "correct": false,
+          "think_tokens": 160,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 56,
+          "id": "HumanEval/56",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 287,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 57,
+          "id": "HumanEval/57",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 407,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 58,
+          "id": "HumanEval/58",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 312,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 59,
+          "id": "HumanEval/59",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 210,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 60,
+          "id": "HumanEval/60",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 117,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 61,
+          "id": "HumanEval/61",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 401,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 62,
+          "id": "HumanEval/62",
+          "closed": true,
+          "correct": true,
+          "think_tokens": 429,
+          "looping": false
+        },
+        {
+          "seed": 137,
+          "dataset_index": 63,
+          "id": "HumanEval/63",
+          "closed": false,
+          "correct": false,
+          "think_tokens": 278,
+          "looping": false
         }
       ]
     },
     "builtin_low_effort": null,
     "paired_mcnemar": {
       "math_mcnemar": {
-        "gate_wins": 21,
-        "base_wins": 5,
-        "n_discordant": 26,
-        "exact_two_sided_p": 0.00249392
+        "gate_wins": 30,
+        "base_wins": 13,
+        "n_discordant": 43,
+        "exact_two_sided_p": 0.01371819
       },
       "code_mcnemar": {
         "gate_wins": 0,
-        "base_wins": 2,
-        "n_discordant": 2,
-        "exact_two_sided_p": 0.5
+        "base_wins": 40,
+        "n_discordant": 40,
+        "exact_two_sided_p": 0.0
       }
     }
   },
   "heldout_control_16k": null,
-  "patch_remote": "v2_release/Qwen_Qwen3_5-35B-A3B_autogamma_g4.50.npz",
+  "heldout_level5_6k": null,
+  "patch_remote": "v2_2_release/Qwen_Qwen3_5-35B-A3B_autogamma_g6.00.npz",
   "patch_size_kb": 67.6,
-  "total_elapsed_s": 902.6
+  "total_elapsed_s": 973.5
 }

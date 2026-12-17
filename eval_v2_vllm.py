@@ -1,27 +1,28 @@
-"""Rumination Gate v2.0 (vLLM-Accelerated): 16K Uncapped Control + Full 584-Eval Multi-Seed Audit + Qwen4-35B-A3B MoE.
+"""Rumination Gate v2.2 (Modal + vLLM Harness): 16K Control + 584-Eval Audit + Level-5 6K + 256-Expert MoE.
 
-Uses vLLM (PagedAttention + Continuous Batching + CUDA Graphs) in isolated `spawn` workers
-so every generation phase runs 15x-25x faster than HuggingFace `generate()`, while PyTorch
-handles ONLY fast single forward passes (activation harvesting + exact WikiText-2 PPL).
+Requires Modal (`pip install modal`) to run remotely on H100 / H200 GPUs.
+Uses vLLM (PagedAttention + Continuous Batching) in isolated `spawn` workers for fast
+generation, while PyTorch handles ONLY single forward passes (activation harvesting +
+exact WikiText-2 validation/test perplexity).
 
-Strict 3-way split (0% leakage):
-  - CAL : 24 standalone internal prompts (0 overlap with MATH-500 or HumanEval)
-  - VAL : 16 disjoint MATH-500[400:416] + WikiText-2 PPL guard -> `--auto-gamma` locks gamma* HERE ONLY
-  - TEST: Held-out unseen problems NEVER touched by calibration or `--auto-gamma`!
+Strict 3-way split (0% leakage, full per-problem rows logged with dataset indices & IDs):
+  - CAL : 24 standalone internal prompts (byte-for-byte identical to `de_overthink.py`)
+  - VAL : 16 disjoint MATH-500[400:416] + WikiText-2 `validation` PPL guard (+9% max)
+          -> `--auto-gamma` locks gamma* HERE ONLY
+  - TEST: Held-out unseen problems NEVER touched by calibration or `--auto-gamma`,
+          with WikiText-2 `test` PPL reported separately!
 
 Jobs:
-  1. `run_qwen3_8b_v2_vllm` (1x H100, ~6-8 min total!):
-       - 16K Uncapped Control: 48 MATH-500[0:48] + 48 HumanEval[0:48] @ 16,384 tokens (seed=42)
-       - Full Audit Killer:    128 MATH-500[0:128] + ALL 164/164 HumanEval x 2 seeds [42, 137] @ 4,096 tokens (584 evals/cond)
-       - Exact 95% Wilson CIs + exact two-sided paired McNemar p-values + acc|closed!
-  2. `run_qwen4_35b_moe_v2_vllm` (1x H200 141GB, ~8-12 min total!):
-       - Frontier MoE (`Qwen/Qwen4-35B-A3B`, released Dec 8, 2026: 40 layers, 256 routed experts + shared_expert)
-       - ~61 KB rank-1 Rumination Gate on `mlp.shared_expert.down_proj` (accounting for `shared_expert_gate`)
-       - Base (`reasoning_effort="high"`) vs Built-in `reasoning_effort="low"` vs 61 KB Rumination Gate (`--auto-gamma`)
-       - 64 unseen MATH-500[0:64] + 64 unseen HumanEval[0:64] @ 4,096 tokens!
+  1. `run_qwen3_8b_v2_vllm` (1x H100):
+       - 4K Multi-Seed Audit:   128 MATH-500[0:128] + ALL 164/164 HumanEval x 2 seeds [42, 137] (584 evals/cond)
+       - 16K Uncapped Control:  48 MATH-500[0:48] + 48 HumanEval[0:48] @ 16,384 tokens (seed=42)
+       - 6K Level-5 Held-Out:   16 hardest Level-5 MATH-500 (index >= 150) @ 6,144 tokens (BOTH Base & Gate!)
+  2. `run_qwen35_35b_moe_v2_vllm` (1x H200 141GB):
+       - Native 256-expert MoE (`Qwen/Qwen3.5-35B-A3B`, 40 layers, 67.6 KB edit on `mlp.shared_expert.down_proj`)
+       - 64 unseen MATH-500[0:64] + 64 unseen HumanEval[0:64] x 2 seeds [42, 137] @ 4,096 tokens (256 evals/cond)
 
 Usage:
-  .venv/bin/modal run cloud/v2_vllm_suite.py
+  modal run eval_v2_vllm.py
 """
 
 from __future__ import annotations
@@ -80,30 +81,30 @@ RUMINATION_RE = re.compile(
     flags=re.IGNORECASE,
 )
 
-# 24 standalone calibration prompts — 100% disjoint from MATH-500 and HumanEval!
+# 24 standalone calibration prompts — byte-for-byte identical to `de_overthink.py` (0 overlap with MATH-500 / HumanEval)!
 CAL_PROMPTS: list[str] = [
     "How many positive integers n <= 1000 are divisible by 3 or 5, but not by 15? Put your final answer in \\boxed{}.",
     "Find the remainder when 7^100 is divided by 13. Put your final answer in \\boxed{}.",
     "A robot moves from (0,0) to (5,4) using only right (+1,0) and up (0,+1) steps, avoiding (2,2). How many paths exist? Put your final answer in \\boxed{}.",
     "How many pairs of positive integers (x, y) satisfy 3x + 5y = 100? Put your final answer in \\boxed{}.",
-    "Two fair 6-sided dice are rolled. What is the numerator when the probability that their sum is prime is written in lowest terms? Put your final answer in \\boxed{}.",
+    "Two fair 6-sided dice are rolled. What is the probability that their sum is prime? Put your final answer in \\boxed{}.",
     "A sequence satisfies a_1 = 2, a_2 = 5, and a_n = 3*a_{n-1} - 2*a_{n-2}. Find a_8. Put your final answer in \\boxed{}.",
     "How many trailing zeros are at the end of 125! in base 10? Put your final answer in \\boxed{}.",
     "Solve for real x: 2^(2x) - 5*2^x + 4 = 0. Put the sum of all solutions in \\boxed{}.",
     "Find the sum of all positive divisors of 360. Put your final answer in \\boxed{}.",
     "A triangle has sides 13, 14, and 15. Find its area. Put your final answer in \\boxed{}.",
     "What is the coefficient of x^4 in the expansion of (2x - 1)^7? Put your final answer in \\boxed{}.",
-    "Find the smallest positive integer n such that n = 2 (mod 3), n = 3 (mod 5), and n = 2 (mod 7). Put your final answer in \\boxed{}.",
-    "Write a Python function `lis_length(nums)` returning the length of the longest strictly increasing subsequence in O(n log n) time.",
+    "Find the smallest positive integer n such that n ≡ 2 (mod 3), n ≡ 3 (mod 5), and n ≡ 2 (mod 7). Put your final answer in \\boxed{}.",
+    "Write a Python function `longest_increasing_subsequence(nums)` returning the length of the longest strictly increasing subsequence in O(n log n) time.",
     "Write a Python function `merge_intervals(intervals)` that merges all overlapping [start, end] intervals.",
     "Write a Python function `trap_rain_water(heights)` using O(1) extra space.",
+    "Write a Python function `is_valid_bst(root)` to verify whether a binary tree is a valid binary search tree.",
     "Write a Python function `kth_largest(nums, k)` returning the k-th largest element in an unsorted list.",
     "Write a Python function `word_break(s, word_dict)` returning True if s can be segmented into dictionary words.",
     "Write a Python function `edit_distance(a, b)` computing the Levenshtein distance between two strings.",
-    "Write a Python function `topological_sort(n, edges)` returning a valid topological ordering or [] if a cycle exists.",
-    "Write a Python function `dijkstra(n, edges, src, dst)` returning shortest path distance or -1.",
+    "Write a Python function `topological_sort(n, edges)` returning a valid topological ordering or an empty list if a cycle exists.",
     "If 5 machines take 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets? Put your final answer in \\boxed{}.",
-    "Three boxes are labeled Apples, Oranges, and Mixed. Every label is wrong. You draw one fruit from one box. Which box should you pick?",
+    "Three boxes are labeled Apples, Oranges, and Mixed. Every label is wrong. You may draw one fruit from one box. Which box should you draw from to identify all three?",
     "In a room of 12 people, everyone shakes hands with everyone else once. How many handshakes occur? Put your final answer in \\boxed{}.",
     "A clock shows 3:15. What is the exact angle in degrees between the hour and minute hands? Put your final answer in \\boxed{}.",
 ]
@@ -855,6 +856,7 @@ def _run_vllm_suite(
     n_test_code: int,
     seeds: list[int],
     run_16k_control: bool = False,
+    run_level5_6k: bool = False,
     test_qwen4_low_effort: bool = False,
     top_k_layers: int = 12,
 ) -> dict[str, Any]:
@@ -892,10 +894,16 @@ def _run_vllm_suite(
     ]
     ctrl16_math = test_math[:48]
     ctrl16_code = test_code[:48]
+    # 16 strictly held-out Level-5 MATH-500 problems (index >= 150, disjoint from test[0:128] & val[400:416]!)
+    level5_math = [
+        {"dataset_index": i, "id": str(math_ds[i]["unique_id"]), "level": int(math_ds[i]["level"]), "prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])}
+        for i in range(150, 400)
+        if int(math_ds[i]["level"]) == 5
+    ][:16]
 
     max_len = 18432 if run_16k_control else 6144
 
-    # PHASE 1: ONE vLLM boot on Base -> Calibration + VAL(g=0) + ALL Base Tests (+ 16K + Builtin Low)!
+    # PHASE 1: ONE vLLM boot on Base -> Calibration + VAL(g=0) + ALL Base Tests (+ 16K + Level-5)!
     base_jobs: list[dict[str, Any]] = [
         {"name": "cal", "prompts": CAL_PROMPTS, "max_tokens": 2048, "seed": 123, "effort": "high"},
         {"name": "val_0", "prompts": [m["prompt"] for m in val_math], "max_tokens": 2560, "seed": 77, "effort": "high"},
@@ -906,6 +914,8 @@ def _run_vllm_suite(
     if run_16k_control:
         base_jobs.append({"name": "base16k_math", "prompts": [m["prompt"] for m in ctrl16_math], "max_tokens": 16384, "seed": 42, "effort": "high"})
         base_jobs.append({"name": "base16k_code", "prompts": [c["prompt"] for c in ctrl16_code], "max_tokens": 16384, "seed": 42, "effort": "high"})
+    if run_level5_6k:
+        base_jobs.append({"name": "base_l5_math", "prompts": [m["prompt"] for m in level5_math], "max_tokens": 6144, "seed": 42, "effort": "high"})
     if test_qwen4_low_effort:
         for sd in seeds:
             base_jobs.append({"name": f"low_math_s{sd}", "prompts": [m["prompt"] for m in test_math], "max_tokens": 4096, "seed": sd, "effort": "low"})
@@ -1005,6 +1015,8 @@ def _run_vllm_suite(
     if run_16k_control:
         gate_jobs.append({"name": "gate16k_math", "prompts": [m["prompt"] for m in ctrl16_math], "max_tokens": 16384, "seed": 42, "effort": "high"})
         gate_jobs.append({"name": "gate16k_code", "prompts": [c["prompt"] for c in ctrl16_code], "max_tokens": 16384, "seed": 42, "effort": "high"})
+    if run_level5_6k:
+        gate_jobs.append({"name": "gate_l5_math", "prompts": [m["prompt"] for m in level5_math], "max_tokens": 6144, "seed": 42, "effort": "high"})
 
     print(f"\n[{slug}] PHASE 4: Running Patched Gate (g={best_gamma:.2f}) vLLM pass ({len(gate_jobs)} jobs)...", flush=True)
     gate_out = _run_vllm_jobs(str(patched_dir), model_id, max_len, gate_jobs)
@@ -1091,6 +1103,8 @@ def _run_vllm_suite(
         control_16k = {
             "n_math": len(ctrl16_math),
             "n_code": len(ctrl16_code),
+            "math_indices": [m["dataset_index"] for m in ctrl16_math],
+            "code_indices": [c["dataset_index"] for c in ctrl16_code],
             "max_new_tokens": 16384,
             "seed": 42,
             "base": b16,
@@ -1098,25 +1112,70 @@ def _run_vllm_suite(
             "paired_mcnemar": mcnemar_16k,
         }
 
+    heldout_level5_6k = None
+    if run_level5_6k:
+        bl5_recs, bl5_s = base_out["base_l5_math"]["records"], base_out["base_l5_math"]["elapsed_s"]
+        gl5_recs, gl5_s = gate_out["gate_l5_math"]["records"], gate_out["gate_l5_math"]["elapsed_s"]
+        bl5_ok = [r["think_closed"] and _check_math(r["answer_text"], m["answer"]) for r, m in zip(bl5_recs, level5_math)]
+        gl5_ok = [r["think_closed"] and _check_math(r["answer_text"], m["answer"]) for r, m in zip(gl5_recs, level5_math)]
+        heldout_level5_6k = {
+            "n_math": len(level5_math),
+            "math_indices": [m["dataset_index"] for m in level5_math],
+            "max_new_tokens": 6144,
+            "seed": 42,
+            "base": {
+                "correct": sum(bl5_ok),
+                "closed": sum(1 for r in bl5_recs if r["think_closed"]),
+                "total": len(bl5_ok),
+                "acc": round(sum(bl5_ok) / len(bl5_ok), 4),
+                "mean_think_tokens": round(float(np.mean([r["think_tokens"] for r in bl5_recs])), 1),
+                "loop_rate": round(float(np.mean([1.0 if r["looping"] else 0.0 for r in bl5_recs])), 4),
+                "elapsed_s": bl5_s,
+                "per_problem_math": [
+                    {"seed": 42, "dataset_index": m["dataset_index"], "id": m["id"], "closed": r["think_closed"], "correct": ok, "think_tokens": r["think_tokens"], "looping": r["looping"]}
+                    for m, r, ok in zip(level5_math, bl5_recs, bl5_ok)
+                ],
+            },
+            "autogamma_gate": {
+                "gamma": best_gamma,
+                "correct": sum(gl5_ok),
+                "closed": sum(1 for r in gl5_recs if r["think_closed"]),
+                "total": len(gl5_ok),
+                "acc": round(sum(gl5_ok) / len(gl5_ok), 4),
+                "mean_think_tokens": round(float(np.mean([r["think_tokens"] for r in gl5_recs])), 1),
+                "loop_rate": round(float(np.mean([1.0 if r["looping"] else 0.0 for r in gl5_recs])), 4),
+                "elapsed_s": gl5_s,
+                "per_problem_math": [
+                    {"seed": 42, "dataset_index": m["dataset_index"], "id": m["id"], "closed": r["think_closed"], "correct": ok, "think_tokens": r["think_tokens"], "looping": r["looping"]}
+                    for m, r, ok in zip(level5_math, gl5_recs, gl5_ok)
+                ],
+            },
+            "paired_mcnemar": _mcnemar_exact(bl5_ok, gl5_ok),
+        }
+
     executor.shutdown(wait=False)
 
-    out_dir = Path("/vol/v2_release")
+    out_dir = Path("/vol/v2_2_release")
     npz_path, npz_kb = _save_npz_patch(vecs, model_id, slug, best_gamma, out_dir)
 
     report = {
         "model_id": model_id,
         "slug": slug,
         "engine": "vLLM",
+        "version": "v2.2",
         "is_moe": pt_meta["is_moe"],
         "target_module": pt_meta["target_rel_path"],
         "n_layers": pt_meta["n_layers"],
         "top_layers": pt_meta["top_layers"],
         "top_layer_scores": pt_meta["top_layer_scores"],
+        "val_math_indices": [m["dataset_index"] for m in val_math],
         "auto_gamma_val_history": val_history,
         "locked_auto_gamma": best_gamma,
         "heldout_test_4k": {
             "n_math_per_seed": n_test_math,
             "n_code_per_seed": n_test_code,
+            "math_indices": [m["dataset_index"] for m in test_math],
+            "code_indices": [c["dataset_index"] for c in test_code],
             "seeds": seeds,
             "max_new_tokens": 4096,
             "base": base_4k,
@@ -1125,13 +1184,14 @@ def _run_vllm_suite(
             "paired_mcnemar": mcnemar_4k,
         },
         "heldout_control_16k": control_16k,
-        "patch_remote": f"v2_release/{npz_path.name}",
+        "heldout_level5_6k": heldout_level5_6k,
+        "patch_remote": f"v2_2_release/{npz_path.name}",
         "patch_size_kb": npz_kb,
         "total_elapsed_s": round(time.perf_counter() - t_all, 1),
     }
     (out_dir / f"v2_vllm_report_{slug}.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     vol.commit()
-    print(f"\n[{slug}] vLLM V2 SUITE COMPLETE in {report['total_elapsed_s']}s | patch={npz_path.name} ({npz_kb} KB)", flush=True)
+    print(f"\n[{slug}] vLLM V2.2 SUITE COMPLETE in {report['total_elapsed_s']}s | patch={npz_path.name} ({npz_kb} KB)", flush=True)
     return report
 
 
@@ -1139,11 +1199,12 @@ def _run_vllm_suite(
 def run_qwen3_8b_v2_vllm() -> dict[str, Any]:
     return _run_vllm_suite(
         model_id="Qwen/Qwen3-8B",
-        gamma_ladder=[1.5, 2.5, 3.5, 4.5, 5.5],
+        gamma_ladder=[1.5, 2.5, 3.5, 4.5, 6.0],  # Identical to de_overthink.py default!
         n_test_math=128,
         n_test_code=164,  # FULL HumanEval 164/164!
         seeds=[42, 137],  # 2 independent seeds = 584 evaluations/condition!
-        run_16k_control=True,  # ALSO runs exact 16,384-token uncapped control!
+        run_16k_control=True,
+        run_level5_6k=True,
         test_qwen4_low_effort=False,
     )
 
@@ -1155,24 +1216,25 @@ def run_qwen35_35b_moe_v2_vllm() -> dict[str, Any]:
         gamma_ladder=[1.5, 3.0, 4.5, 6.0, 8.0],
         n_test_math=64,
         n_test_code=64,
-        seeds=[42],
+        seeds=[42, 137],  # 2 independent seeds = 256 evaluations/condition on MoE too!
         run_16k_control=False,
+        run_level5_6k=False,
         test_qwen4_low_effort=False,
     )
 
 
 @app.local_entrypoint()
 def main(target: str = "both"):
-    out_dir = Path("results/v2_suite")
+    out_dir = Path("benchmarks")
     out_dir.mkdir(parents=True, exist_ok=True)
-    patch_dir = Path("results/cartridges/rumination_gates_v2")
+    patch_dir = Path("patches")
     patch_dir.mkdir(parents=True, exist_ok=True)
 
     handles = []
     if target in ("both", "qwen3"):
-        handles.append(("Qwen3-8B (16K Control + Full 164 HE + 128 MATH x2 seeds)", run_qwen3_8b_v2_vllm.spawn()))
+        handles.append(("Qwen3-8B (4K 584-eval + 16K Control + 6K Level-5)", run_qwen3_8b_v2_vllm.spawn()))
     if target in ("both", "moe", "qwen35"):
-        handles.append(("Qwen3.5-35B-A3B MoE (256 experts, H200 141GB)", run_qwen35_35b_moe_v2_vllm.spawn()))
+        handles.append(("Qwen3.5-35B-A3B MoE (256 experts x2 seeds, H200 141GB)", run_qwen35_35b_moe_v2_vllm.spawn()))
 
     for name, h in handles:
         print(f"[Local] Waiting for {name}...", flush=True)

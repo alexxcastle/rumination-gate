@@ -1,184 +1,345 @@
 {
   "model_id": "Qwen/Qwen3-8B",
+  "engine": "vLLM",
+  "version": "v2.2",
+  "source_report": "benchmarks/v2_vllm_report_Qwen_Qwen3-8B.json",
+  "locked_auto_gamma": 1.5,
+  "n_math": 16,
+  "math_indices": [
+    150,
+    151,
+    152,
+    154,
+    162,
+    163,
+    166,
+    168,
+    170,
+    173,
+    184,
+    188,
+    189,
+    190,
+    194,
+    197
+  ],
   "max_new_tokens": 6144,
-  "base": null,
-  "upgraded": {
-    "correct": 11,
+  "seed": 42,
+  "base": {
+    "correct": 4,
+    "closed": 6,
     "total": 16,
-    "acc_pct": 68.8,
-    "closed": 15,
-    "mean_think_tokens": 1785.1,
-    "elapsed_s": 731.5,
-    "items": [
+    "acc": 0.25,
+    "mean_think_tokens": 5510.4,
+    "loop_rate": 0.0,
+    "elapsed_s": 57.12,
+    "per_problem_math": [
       {
+        "seed": 42,
+        "dataset_index": 150,
         "id": "test/intermediate_algebra/964.json",
-        "subject": "Intermediate Algebra",
-        "gold": "1",
-        "pred": "1",
-        "correct": true,
-        "think_closed": true,
-        "think_tokens": 1511,
-        "total_tokens": 2918
+        "closed": true,
+        "correct": false,
+        "think_tokens": 5114,
+        "looping": false
       },
       {
+        "seed": 42,
+        "dataset_index": 151,
         "id": "test/precalculus/986.json",
-        "subject": "Precalculus",
-        "gold": "144",
-        "pred": "144",
+        "closed": true,
         "correct": true,
-        "think_closed": true,
-        "think_tokens": 584,
-        "total_tokens": 1222
+        "think_tokens": 4272,
+        "looping": false
       },
       {
+        "seed": 42,
+        "dataset_index": 152,
         "id": "test/geometry/172.json",
-        "subject": "Geometry",
-        "gold": "8",
-        "pred": "8",
-        "correct": true,
-        "think_closed": true,
-        "think_tokens": 2437,
-        "total_tokens": 3295
-      },
-      {
-        "id": "test/geometry/880.json",
-        "subject": "Geometry",
-        "gold": "2\\sqrt{113}",
-        "pred": "2\\sqrt{10}",
+        "closed": false,
         "correct": false,
-        "think_closed": true,
-        "think_tokens": 2012,
-        "total_tokens": 2616
-      },
-      {
-        "id": "test/prealgebra/1655.json",
-        "subject": "Prealgebra",
-        "gold": "\\dfrac{17}{50}",
-        "pred": "\\dfrac{17}{50}",
-        "correct": true,
-        "think_closed": true,
-        "think_tokens": 631,
-        "total_tokens": 1160
-      },
-      {
-        "id": "test/algebra/2517.json",
-        "subject": "Algebra",
-        "gold": "-\\frac{35}{9}",
-        "pred": "-\\dfrac{35}{9}",
-        "correct": true,
-        "think_closed": true,
-        "think_tokens": 720,
-        "total_tokens": 1260
-      },
-      {
-        "id": "test/prealgebra/1003.json",
-        "subject": "Prealgebra",
-        "gold": "\\frac{270}7\\text{ degrees}",
-        "pred": "\\dfrac{180}{7}",
-        "correct": false,
-        "think_closed": true,
-        "think_tokens": 3186,
-        "total_tokens": 3783
-      },
-      {
-        "id": "test/counting_and_probability/181.json",
-        "subject": "Counting & Probability",
-        "gold": "19",
-        "pred": "14",
-        "correct": false,
-        "think_closed": true,
-        "think_tokens": 1668,
-        "total_tokens": 2489
-      },
-      {
-        "id": "test/algebra/297.json",
-        "subject": "Algebra",
-        "gold": "1736",
-        "pred": "-20",
-        "correct": false,
-        "think_closed": true,
-        "think_tokens": 1392,
-        "total_tokens": 2511
-      },
-      {
-        "id": "test/algebra/686.json",
-        "subject": "Algebra",
-        "gold": "4",
-        "pred": "4",
-        "correct": true,
-        "think_closed": true,
-        "think_tokens": 1629,
-        "total_tokens": 2537
-      },
-      {
-        "id": "test/intermediate_algebra/183.json",
-        "subject": "Intermediate Algebra",
-        "gold": "(2,\\infty)",
-        "pred": "",
-        "correct": false,
-        "think_closed": false,
         "think_tokens": 6144,
-        "total_tokens": 6144
+        "looping": false
       },
       {
+        "seed": 42,
+        "dataset_index": 154,
+        "id": "test/geometry/880.json",
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 162,
+        "id": "test/prealgebra/1655.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 4650,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 163,
+        "id": "test/algebra/2517.json",
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 166,
+        "id": "test/prealgebra/1003.json",
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 168,
+        "id": "test/counting_and_probability/181.json",
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 170,
+        "id": "test/algebra/297.json",
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 173,
+        "id": "test/algebra/686.json",
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 184,
+        "id": "test/intermediate_algebra/183.json",
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 188,
         "id": "test/algebra/733.json",
-        "subject": "Algebra",
-        "gold": "6",
-        "pred": "6",
+        "closed": true,
         "correct": true,
-        "think_closed": true,
-        "think_tokens": 930,
-        "total_tokens": 1803
+        "think_tokens": 4406,
+        "looping": false
       },
       {
+        "seed": 42,
+        "dataset_index": 189,
         "id": "test/geometry/702.json",
-        "subject": "Geometry",
-        "gold": "160",
-        "pred": "160",
-        "correct": true,
-        "think_closed": true,
-        "think_tokens": 2244,
-        "total_tokens": 3526
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
       },
       {
+        "seed": 42,
+        "dataset_index": 190,
         "id": "test/counting_and_probability/51.json",
-        "subject": "Counting & Probability",
-        "gold": "\\frac{13}{18}",
-        "pred": "\\dfrac{13}{18}",
+        "closed": true,
         "correct": true,
-        "think_closed": true,
-        "think_tokens": 583,
-        "total_tokens": 997
+        "think_tokens": 2747,
+        "looping": false
       },
       {
+        "seed": 42,
+        "dataset_index": 194,
         "id": "test/intermediate_algebra/2196.json",
-        "subject": "Intermediate Algebra",
-        "gold": "\\frac{1}{4}",
-        "pred": "\\dfrac{1}{4}",
-        "correct": true,
-        "think_closed": true,
-        "think_tokens": 1677,
-        "total_tokens": 2601
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
       },
       {
+        "seed": 42,
+        "dataset_index": 197,
         "id": "test/number_theory/838.json",
-        "subject": "Number Theory",
-        "gold": "6",
-        "pred": "6",
-        "correct": true,
-        "think_closed": true,
-        "think_tokens": 1214,
-        "total_tokens": 1972
+        "closed": true,
+        "correct": false,
+        "think_tokens": 5538,
+        "looping": false
       }
     ]
   },
-  "base_summary_from_prior_run": {
-    "correct": 3,
+  "autogamma_gate": {
+    "gamma": 1.5,
+    "correct": 14,
+    "closed": 14,
     "total": 16,
-    "acc_pct": 18.8,
-    "closed": 5,
-    "mean_think_tokens": 5729.8,
-    "elapsed_s": 669.3,
-    "note": "Exact same 16 Level-5 problems (index >= 150, seed=42, max_new_tokens=6144) logged right before container 900s timeout."
+    "acc": 0.875,
+    "mean_think_tokens": 2636.6,
+    "loop_rate": 0.0625,
+    "elapsed_s": 47.32,
+    "per_problem_math": [
+      {
+        "seed": 42,
+        "dataset_index": 150,
+        "id": "test/intermediate_algebra/964.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 2475,
+        "looping": true
+      },
+      {
+        "seed": 42,
+        "dataset_index": 151,
+        "id": "test/precalculus/986.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 994,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 152,
+        "id": "test/geometry/172.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 2874,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 154,
+        "id": "test/geometry/880.json",
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 162,
+        "id": "test/prealgebra/1655.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 614,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 163,
+        "id": "test/algebra/2517.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 2165,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 166,
+        "id": "test/prealgebra/1003.json",
+        "closed": false,
+        "correct": false,
+        "think_tokens": 6144,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 168,
+        "id": "test/counting_and_probability/181.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 2493,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 170,
+        "id": "test/algebra/297.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 2633,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 173,
+        "id": "test/algebra/686.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 1520,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 184,
+        "id": "test/intermediate_algebra/183.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 4873,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 188,
+        "id": "test/algebra/733.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 1688,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 189,
+        "id": "test/geometry/702.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 3111,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 190,
+        "id": "test/counting_and_probability/51.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 1100,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 194,
+        "id": "test/intermediate_algebra/2196.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 1634,
+        "looping": false
+      },
+      {
+        "seed": 42,
+        "dataset_index": 197,
+        "id": "test/number_theory/838.json",
+        "closed": true,
+        "correct": true,
+        "think_tokens": 1723,
+        "looping": false
+      }
+    ]
+  },
+  "paired_mcnemar": {
+    "gate_wins": 10,
+    "base_wins": 0,
+    "n_discordant": 10,
+    "exact_two_sided_p": 0.00195312
   }
 }
