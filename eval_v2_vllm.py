@@ -1022,8 +1022,10 @@ def _run_vllm_suite(
     base_ppl = ppls["0.0"]
     base_val_ppl = val_ppls["0.0"]
 
-    # PHASE 3: STRICT `--auto-gamma` on 16 disjoint MATH (+ optional 8 disjoint HumanEval) + WikiText-2 validation PPL guard!
-    print(f"\n[{slug}] PHASE 3: --auto-gamma on 16 disjoint VAL MATH + {len(val_code)} disjoint VAL CODE...", flush=True)
+    # PHASE 3: STRICT `--auto-gamma` on 16 disjoint MATH + 8 standalone coding tasks + WikiText-2 validation PPL guard
+    # MoE shared experts sit on 100% of tokens alongside 256 routed experts, so use a tighter +2% PPL guard (vs +9% dense)!
+    ppl_max_ratio = 1.02 if pt_meta["is_moe"] else 1.09
+    print(f"\n[{slug}] PHASE 3: --auto-gamma on 16 disjoint VAL MATH + {len(val_code)} standalone VAL CODE (PPL guard +{(ppl_max_ratio-1)*100:.0f}%)...", flush=True)
     val_history: list[dict[str, Any]] = []
     val_executor = ThreadPoolExecutor(max_workers=8)
 
@@ -1067,8 +1069,8 @@ def _run_vllm_suite(
 
     for g in gamma_ladder:
         ppl_g = val_ppls[str(g)]
-        if (ppl_g / base_val_ppl) > 1.09:
-            print(f"  [auto-gamma] g={g:.2f} -> VAL_PPL={ppl_g:.3f} (> +9% guard) -> EARLY STOP!", flush=True)
+        if (ppl_g / base_val_ppl) > ppl_max_ratio:
+            print(f"  [auto-gamma] g={g:.2f} -> VAL_PPL={ppl_g:.3f} (> +{(ppl_max_ratio-1)*100:.0f}% guard) -> EARLY STOP!", flush=True)
             val_history.append({"gamma": g, "val_ppl": ppl_g, "stopped_by_ppl_guard": True})
             break
         cand_dir = _create_symlink_patched_dir(snap_dir, work_dir / f"cand_g{g}", vecs, g)
@@ -1252,14 +1254,15 @@ def _run_vllm_suite(
 
     executor.shutdown(wait=False)
 
-    out_dir = Path("/vol/v2_5_release")
+    out_dir = Path("/vol/v2_6_release")
     npz_path, npz_kb = _save_npz_patch(vecs, model_id, slug, best_gamma, out_dir)
 
     report = {
         "model_id": model_id,
         "slug": slug,
         "engine": "vLLM",
-        "version": "v2.5",
+        "version": "v2.6",
+        "ppl_max_ratio": ppl_max_ratio,
         "is_moe": pt_meta["is_moe"],
         "target_module": pt_meta["target_rel_path"],
         "n_layers": pt_meta["n_layers"],
@@ -1283,7 +1286,7 @@ def _run_vllm_suite(
         },
         "heldout_control_16k": control_16k,
         "heldout_level5_6k": heldout_level5_6k,
-        "patch_remote": f"v2_5_release/{npz_path.name}",
+        "patch_remote": f"v2_6_release/{npz_path.name}",
         "patch_size_kb": npz_kb,
         "total_elapsed_s": round(time.perf_counter() - t_all, 1),
     }

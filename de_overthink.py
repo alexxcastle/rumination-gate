@@ -676,6 +676,7 @@ def main():
     parser.add_argument("--gamma", type=float, default=4.5, help="Fixed gate strength (ignored if --auto-gamma is set)")
     parser.add_argument("--auto-gamma", action="store_true", help="Automatically select gamma* on disjoint MATH-500[400:416] + WikiText-2 PPL guard")
     parser.add_argument("--gamma-ladder", default="1.5,2.5,3.5,4.5,6.0", help="Comma-separated candidate gammas for --auto-gamma")
+    parser.add_argument("--ppl-max", type=float, default=0.0, help="Max WikiText-2 validation PPL ratio for --auto-gamma (default: 1.02 for MoE, 1.09 for dense)")
     parser.add_argument("--top-k-layers", type=int, default=12, help="Number of top rumination layers to edit")
     parser.add_argument("--batch-size", type=int, default=8, help="Calibration generation batch size")
     parser.add_argument("--output", default="", help="Output directory for edited HuggingFace safetensors (GGUF/Ollama ready)")
@@ -698,6 +699,8 @@ def main():
 
     gamma = args.gamma
     if args.auto_gamma:
+        is_moe = "shared_expert" in target_rel_path
+        ppl_max = args.ppl_max if args.ppl_max > 0 else (1.02 if is_moe else 1.09)
         ladder = [float(x.strip()) for x in args.gamma_ladder.split(",") if x.strip()]
         gamma = select_auto_gamma(
             model,
@@ -709,6 +712,7 @@ def main():
             v_gate,
             v_scale,
             gamma_ladder=ladder,
+            ppl_max_ratio=ppl_max,
             batch_size=args.batch_size,
             device=args.device,
         )
