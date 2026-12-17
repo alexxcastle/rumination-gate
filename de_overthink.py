@@ -453,9 +453,10 @@ def select_auto_gamma(
     import torch.nn.functional as F
     from datasets import load_dataset
 
-    print(f"\n[Auto-Gamma] Sweeping {gamma_ladder} on 16 disjoint VAL problems (MATH-500[400:416]) + WikiText-2 PPL guard (+{(ppl_max_ratio-1)*100:.0f}%)...")
+    print(f"\n[Auto-Gamma] Sweeping {gamma_ladder} on 16 disjoint VAL problems (MATH-500[400:416]) + WikiText-2 validation PPL guard (+{(ppl_max_ratio-1)*100:.0f}%)...")
     math_ds = load_dataset("HuggingFaceH4/MATH-500", split="test")
-    wt_ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
+    # Use WikiText-2 `validation` split for the PPL guard so WikiText-2 `test` remains strictly held-out!
+    wt_ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="validation")
     val_items = [{"prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])} for i in range(400, 416)]
 
     wt_joined = "\n".join(x["text"] for x in wt_ds if len(x["text"].strip()) > 60)
@@ -494,7 +495,8 @@ def select_auto_gamma(
 
     apply_g(0.0)
     base_ppl = eval_ppl()
-    best_gamma, best_score, peak_acc = gamma_ladder[0], -1e9, -1.0
+    best_gamma: float | None = None
+    best_score, peak_acc = -1e9, -1.0
 
     for g in [0.0] + gamma_ladder:
         apply_g(g)
@@ -530,6 +532,9 @@ def select_auto_gamma(
         peak_acc = max(peak_acc, acc)
 
     apply_g(0.0)
+    if best_gamma is None:
+        print("[Auto-Gamma] WARNING: Every candidate gamma exceeded the PPL guard! Returning gamma = 0.0 (no-op). Try smaller values in --gamma-ladder.\n")
+        return 0.0
     print(f"[Auto-Gamma] Locked gamma* = {best_gamma:.2f} strictly from disjoint VAL split!\n")
     return best_gamma
 
@@ -539,7 +544,7 @@ def main():
     parser.add_argument("--model", required=True, help="HuggingFace model ID or local path (e.g. Qwen/Qwen3-8B or Qwen/Qwen3.5-35B-A3B)")
     parser.add_argument("--gamma", type=float, default=4.5, help="Fixed gate strength (ignored if --auto-gamma is set)")
     parser.add_argument("--auto-gamma", action="store_true", help="Automatically select gamma* on disjoint MATH-500[400:416] + WikiText-2 PPL guard")
-    parser.add_argument("--gamma-ladder", default="1.5,2.5,3.5,4.5,5.5", help="Comma-separated candidate gammas for --auto-gamma")
+    parser.add_argument("--gamma-ladder", default="1.5,2.5,3.5,4.5,6.0", help="Comma-separated candidate gammas for --auto-gamma")
     parser.add_argument("--top-k-layers", type=int, default=12, help="Number of top rumination layers to edit")
     parser.add_argument("--batch-size", type=int, default=8, help="Calibration generation batch size")
     parser.add_argument("--output", default="", help="Output directory for edited HuggingFace safetensors (GGUF/Ollama ready)")

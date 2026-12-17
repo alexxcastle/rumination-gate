@@ -21,20 +21,36 @@ from pathlib import Path
 import numpy as np
 
 
-def load_npz_patch(patch_path: Path) -> tuple[dict, list[tuple[int, np.ndarray, np.ndarray, float]]]:
+def load_npz_patch(patch_path: Path) -> tuple[dict, list[tuple[int, str, np.ndarray, np.ndarray, float]]]:
     with np.load(str(patch_path), allow_pickle=False) as data:
         manifest = json.loads(bytes(data["__manifest__"].tolist()).decode("utf-8"))
         items = []
         for entry in manifest["entries"]:
-            m = re.match(r"layers\.(\d+)\.mlp\.down_proj$", entry["module_path"])
+            m = re.match(r"layers\.(\d+)\.(mlp(?:\.shared_expert)?\.down_proj)$", entry["module_path"])
             if not m:
                 raise ValueError(f"Unsupported module_path in patch: {entry['module_path']}")
             li = int(m.group(1))
+            rel_path = m.group(2)
             A = data[entry["key_a"]].astype(np.float32)  # (r, in)
             B = data[entry["key_b"]].astype(np.float32)  # (out, r)
             scale = float(entry.get("scale", 1.0))
-            items.append((li, A, B, scale))
+            items.append((li, rel_path, A, B, scale))
     return manifest, items
+
+
+def resolve_submodule(root, dotted_path: str):
+    cur = root
+    for attr in dotted_path.split("."):
+        cur = getattr(cur, attr)
+    return cur
+
+
+def set_submodule(root, dotted_path: str, value) -> None:
+    parts = dotted_path.split(".")
+    parent = root
+    for attr in parts[:-1]:
+        parent = getattr(parent, attr)
+    setattr(parent, parts[-1], value)
 
 
 def apply_hf_direct(model_id_or_dir: str, patch_path: Path, output_dir: Path, gamma_mult: float = 1.0) -> None:
@@ -64,17 +80,18 @@ def apply_hf_direct(model_id_or_dir: str, patch_path: Path, output_dir: Path, ga
         wmap = {k: "model.safetensors" for k in sd_keys}
         all_keys = sd_keys
 
+    first_li, first_rel = items[0][0], items[0][1]
     prefix = ""
     for cand in ("model.language_model.", "language_model.model.", "model.", ""):
-        if f"{cand}layers.{items[0][0]}.mlp.down_proj.weight" in wmap:
+        if f"{cand}layers.{first_li}.{first_rel}.weight" in wmap:
             prefix = cand
             break
     else:
-        raise KeyError(f"Could not find layers.{items[0][0]}.mlp.down_proj.weight in {all_keys[:10]}")
+        raise KeyError(f"Could not find layers.{first_li}.{first_rel}.weight in {all_keys[:10]}")
 
     shards: dict[str, list[tuple[str, torch.Tensor]]] = {}
-    for li, A, B, scale in items:
-        key = f"{prefix}layers.{li}.mlp.down_proj.weight"
+    for li, rel_path, A, B, scale in items:
+        key = f"{prefix}layers.{li}.{rel_path}.weight"
         delta = torch.from_numpy((B @ A) * (scale * gamma_mult))
         shards.setdefault(wmap[key], []).append((key, delta))
 
@@ -132,11 +149,12 @@ def apply_mlx_overlay(model_path: str, patch_path: Path, prompt: str, gamma_mult
     if layers is None:
         raise RuntimeError("Could not locate transformer layers on MLX model.")
 
-    for li, A_np, B_np, scale in items:
+    for li, rel_path, A_np, B_np, scale in items:
         A = mx.array(A_np, dtype=mx.float16)
         B = mx.array(B_np, dtype=mx.float16)
-        layers[li].mlp.down_proj = Rank1Overlay(layers[li].mlp.down_proj, A, B, scale * gamma_mult)
-    print(f"[MLX] Applied {len(items)} rank-1 Rumination Gates ({patch_path.stat().st_size/1024:.1f} KB, gamma_mult={gamma_mult})")
+        base_mod = resolve_submodule(layers[li], rel_path)
+        set_submodule(layers[li], rel_path, Rank1Overlay(base_mod, A, B, scale * gamma_mult))
+    print(f"[MLX] Applied {len(items)} rank-1 Rumination Gates ({items[0][1]}, {patch_path.stat().st_size/1024:.1f} KB, gamma_mult={gamma_mult})")
 
     try:
         formatted = tokenizer.apply_chat_template(

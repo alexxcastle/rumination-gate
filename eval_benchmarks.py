@@ -31,8 +31,24 @@ import torch
 import torch.nn.functional as F
 from datasets import load_dataset
 
-from apply_patch import load_npz_patch
-from de_overthink import format_thinking_prompt, load_model_and_layers
+from apply_patch import load_npz_patch, resolve_submodule
+from de_overthink import _decode_preserving_think, format_thinking_prompt, load_model_and_layers
+
+
+def detect_loop(text: str) -> bool:
+    if len(text) < 250:
+        return False
+    lines = [ln.strip() for ln in text.splitlines() if len(ln.strip()) >= 14]
+    if len(lines) >= 8:
+        counts: dict[str, int] = {}
+        for ln in lines:
+            counts[ln] = counts.get(ln, 0) + 1
+            if counts[ln] >= 6:
+                return True
+    tail = text[-400:]
+    if len(tail) >= 240 and tail.count(tail[-40:]) >= 5:
+        return True
+    return False
 
 
 def norm_math(s: str) -> str:
@@ -132,25 +148,29 @@ def main():
     p.add_argument("--model", required=True)
     p.add_argument("--patch", default="", help="Optional `.npz` patch to evaluate (if omitted, runs baseline)")
     p.add_argument("--gamma-mult", type=float, default=1.0)
+    p.add_argument("--math-start", type=int, default=0, help="Start index into MATH-500 test split")
     p.add_argument("--n-math", type=int, default=48)
+    p.add_argument("--code-start", type=int, default=0, help="Start index into HumanEval test split")
     p.add_argument("--n-code", type=int, default=48)
     p.add_argument("--level5-heldout", action="store_true", help="Evaluate 16 strictly held-out Level-5 MATH-500 problems (index >= 150)")
     p.add_argument("--max-tokens", type=int, default=4096)
     p.add_argument("--batch-size", type=int, default=16)
-    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--seeds", default="42", help="Comma-separated seeds (e.g. '42,137' for multi-seed evaluation)")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--out-json", default="")
     args = p.parse_args()
+    seeds = [int(s.strip()) for s in args.seeds.split(",") if s.strip()]
 
     model, tok, layers = load_model_and_layers(args.model, device=args.device)
     if args.patch:
         _, items = load_npz_patch(Path(args.patch))
         with torch.no_grad():
-            for li, A, B, scale in items:
-                w = layers[li].mlp.down_proj.weight.detach().float()
+            for li, rel_path, A, B, scale in items:
+                dp_mod = resolve_submodule(layers[li], rel_path)
+                w = dp_mod.weight.detach().float()
                 delta = torch.from_numpy((B @ A) * (scale * args.gamma_mult)).to(w.device)
-                layers[li].mlp.down_proj.weight.copy_((w + delta).to(layers[li].mlp.down_proj.weight.dtype))
-        print(f"Applied {len(items)} rank-1 gates from {args.patch} (gamma_mult={args.gamma_mult})")
+                dp_mod.weight.copy_((w + delta).to(dp_mod.weight.dtype))
+        print(f"Applied {len(items)} rank-1 gates ({items[0][1]}) from {args.patch} (gamma_mult={args.gamma_mult})")
 
     eos_ids = {tok.eos_token_id} if tok.eos_token_id is not None else set()
     for sp in ("<|im_end|>", "<｜end▁of▁sentence｜>", "<|endoftext|>"):
@@ -162,10 +182,10 @@ def main():
     ppl = eval_wikitext2_ppl(model, tok, args.device)
     print(f"WikiText-2 PPL: {ppl}")
 
-    def run_gen(prompts: list[str]) -> list[dict[str, Any]]:
-        torch.manual_seed(args.seed)
+    def run_gen(prompts: list[str], seed: int) -> list[dict[str, Any]]:
+        torch.manual_seed(seed)
         if args.device.startswith("cuda"):
-            torch.cuda.manual_seed_all(args.seed)
+            torch.cuda.manual_seed_all(seed)
         out = []
         for s in range(0, len(prompts), args.batch_size):
             chunk = prompts[s : s + args.batch_size]
@@ -184,71 +204,141 @@ def main():
                     eos_token_id=eos_list,
                 )
             comp = gen[:, plen:]
-            texts = tok.batch_decode(comp, skip_special_tokens=True)
+            texts = _decode_preserving_think(tok, comp)
             for bi, txt in enumerate(texts):
                 cids = [int(t) for t in comp[bi].tolist() if t != tok.pad_token_id and t not in eos_ids]
                 closed = "</think>" in txt
                 th, ans = txt.split("</think>", 1) if closed else (txt, "")
-                th_toks = len(tok.encode(th, add_special_tokens=False)) if closed else len(cids)
-                out.append({"closed": closed, "think_tokens": th_toks, "answer": ans.strip()})
+                th_clean = th.replace("<think>", "").strip()
+                th_toks = len(tok.encode(th_clean, add_special_tokens=False)) if closed else len(cids)
+                out.append({"closed": closed, "think_tokens": th_toks, "total_tokens": len(cids), "looping": detect_loop(txt), "answer": ans.strip()})
         return out
 
     math_ds = load_dataset("HuggingFaceH4/MATH-500", split="test")
     if args.level5_heldout:
         math_items = [
-            {"id": str(math_ds[i]["unique_id"]), "prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])}
+            {"dataset_index": i, "id": str(math_ds[i]["unique_id"]), "level": int(math_ds[i]["level"]), "prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])}
             for i in range(150, len(math_ds))
             if int(math_ds[i]["level"]) == 5
         ][:16]
     else:
         math_items = [
-            {"id": str(math_ds[i]["unique_id"]), "prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])}
-            for i in range(args.n_math)
+            {"dataset_index": i, "id": str(math_ds[i]["unique_id"]), "level": int(math_ds[i]["level"]), "prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])}
+            for i in range(args.math_start, args.math_start + args.n_math)
         ]
 
-    t0 = time.perf_counter()
-    m_gens = run_gen([x["prompt"] for x in math_items])
-    m_ok = [g["closed"] and check_math(g["answer"], x["answer"]) for g, x in zip(m_gens, math_items)]
-
-    result: dict[str, Any] = {
-        "model": args.model,
-        "patch": args.patch or "baseline",
-        "max_tokens": args.max_tokens,
-        "wikitext2_ppl": ppl,
-        "math_correct": sum(m_ok),
-        "math_total": len(m_ok),
-        "math_acc": round(sum(m_ok) / len(m_ok), 4),
-        "math_mean_think_tokens": round(float(np.mean([g["think_tokens"] for g in m_gens])), 1),
-        "math_close_rate": round(float(np.mean([1.0 if g["closed"] else 0.0 for g in m_gens])), 4),
-    }
-
+    code_items: list[dict[str, Any]] = []
     if not args.level5_heldout and args.n_code > 0:
         he_ds = load_dataset("openai/openai_humaneval", split="test")
         code_items = [
             {
+                "dataset_index": i,
                 "id": str(he_ds[i]["task_id"]),
                 "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\n" + he_ds[i]["prompt"],
                 "raw_prompt": he_ds[i]["prompt"],
                 "test": he_ds[i]["test"],
                 "entry_point": he_ds[i]["entry_point"],
             }
-            for i in range(args.n_code)
+            for i in range(args.code_start, args.code_start + args.n_code)
         ]
-        c_gens = run_gen([x["prompt"] for x in code_items])
-        with ThreadPoolExecutor(max_workers=8) as ex:
-            futs = [ex.submit(verify_humaneval, c["raw_prompt"], g["answer"], c["test"], c["entry_point"]) if g["closed"] else None for g, c in zip(c_gens, code_items)]
-            c_ok = [(f.result() if f is not None else False) for f in futs]
-        result.update(
+
+    t0 = time.perf_counter()
+    per_seed = []
+    all_m_ok, all_m_cl, all_c_ok, all_c_cl = [], [], [], []
+    all_th, all_lp = [], []
+    per_problem_math: list[dict[str, Any]] = []
+    per_problem_code: list[dict[str, Any]] = []
+
+    for sd in seeds:
+        m_gens = run_gen([x["prompt"] for x in math_items], seed=sd)
+        m_ok = [g["closed"] and check_math(g["answer"], x["answer"]) for g, x in zip(m_gens, math_items)]
+        m_cl = [g["closed"] for g in m_gens]
+        for x, g, ok in zip(math_items, m_gens, m_ok):
+            per_problem_math.append(
+                {
+                    "seed": sd,
+                    "dataset_index": x["dataset_index"],
+                    "id": x["id"],
+                    "level": x["level"],
+                    "closed": g["closed"],
+                    "correct": ok,
+                    "think_tokens": g["think_tokens"],
+                    "total_tokens": g["total_tokens"],
+                    "looping": g["looping"],
+                }
+            )
+
+        c_ok: list[bool] = []
+        c_cl: list[bool] = []
+        c_gens: list[dict[str, Any]] = []
+        if code_items:
+            c_gens = run_gen([x["prompt"] for x in code_items], seed=sd)
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                futs = [ex.submit(verify_humaneval, c["raw_prompt"], g["answer"], c["test"], c["entry_point"]) if g["closed"] else None for g, c in zip(c_gens, code_items)]
+                c_ok = [(f.result() if f is not None else False) for f in futs]
+            c_cl = [g["closed"] for g in c_gens]
+            for c, g, ok in zip(code_items, c_gens, c_ok):
+                per_problem_code.append(
+                    {
+                        "seed": sd,
+                        "dataset_index": c["dataset_index"],
+                        "id": c["id"],
+                        "closed": g["closed"],
+                        "correct": ok,
+                        "think_tokens": g["think_tokens"],
+                        "total_tokens": g["total_tokens"],
+                        "looping": g["looping"],
+                    }
+                )
+
+        comb = m_gens + c_gens
+        all_m_ok.extend(m_ok)
+        all_m_cl.extend(m_cl)
+        all_c_ok.extend(c_ok)
+        all_c_cl.extend(c_cl)
+        all_th.extend([g["think_tokens"] for g in comb])
+        all_lp.extend([1.0 if g["looping"] else 0.0 for g in comb])
+        per_seed.append(
             {
+                "seed": sd,
+                "math_correct": sum(m_ok),
+                "math_closed": sum(m_cl),
+                "math_total": len(m_ok),
+                "math_acc": round(sum(m_ok) / max(1, len(m_ok)), 4),
                 "code_correct": sum(c_ok),
+                "code_closed": sum(c_cl),
                 "code_total": len(c_ok),
-                "code_pass1": round(sum(c_ok) / len(c_ok), 4),
-                "code_mean_think_tokens": round(float(np.mean([g["think_tokens"] for g in c_gens])), 1),
+                "code_pass1": round(sum(c_ok) / max(1, len(c_ok)), 4) if c_ok else None,
+                "mean_think_tokens": round(float(np.mean([g["think_tokens"] for g in comb])), 1),
+                "loop_rate": round(float(np.mean([1.0 if g["looping"] else 0.0 for g in comb])), 4),
             }
         )
 
-    result["elapsed_s"] = round(time.perf_counter() - t0, 1)
-    print(json.dumps(result, indent=2))
+    result: dict[str, Any] = {
+        "model": args.model,
+        "patch": args.patch or "baseline",
+        "max_tokens": args.max_tokens,
+        "seeds": seeds,
+        "wikitext2_ppl": ppl,
+        "math_indices": [x["dataset_index"] for x in math_items],
+        "math_correct": sum(all_m_ok),
+        "math_closed": sum(all_m_cl),
+        "math_total": len(all_m_ok),
+        "math_acc": round(sum(all_m_ok) / max(1, len(all_m_ok)), 4),
+        "math_acc_given_closed": round(sum(all_m_ok) / max(1, sum(all_m_cl)), 4),
+        "code_indices": [x["dataset_index"] for x in code_items],
+        "code_correct": sum(all_c_ok),
+        "code_closed": sum(all_c_cl),
+        "code_total": len(all_c_ok),
+        "code_pass1": round(sum(all_c_ok) / max(1, len(all_c_ok)), 4) if all_c_ok else None,
+        "mean_think_tokens": round(float(np.mean(all_th)), 1),
+        "loop_rate": round(float(np.mean(all_lp)), 4),
+        "elapsed_s": round(time.perf_counter() - t0, 1),
+        "per_seed": per_seed,
+        "per_problem_math": per_problem_math,
+        "per_problem_code": per_problem_code,
+    }
+    print(json.dumps({k: v for k, v in result.items() if not k.startswith("per_problem_")}, indent=2))
     if args.out_json:
         Path(args.out_json).write_text(json.dumps(result, indent=2), encoding="utf-8")
 
