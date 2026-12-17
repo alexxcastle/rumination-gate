@@ -110,6 +110,67 @@ CAL_PROMPTS: list[str] = [
 ]
 
 
+# 8 standalone Python coding validation problems (byte-for-byte identical to `de_overthink.py`; ZERO overlap with ALL 164 HumanEval!)
+VAL_CODE_PROBLEMS: list[dict[str, str]] = [
+    {
+        "id": "val_code_0",
+        "entry_point": "rle_encode",
+        "raw_prompt": "def rle_encode(s: str) -> str:\n    \"\"\"Return run-length encoding of s, e.g. 'aaabbc' -> 'a3b2c1', '' -> ''.\"\"\"\n",
+        "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef rle_encode(s: str) -> str:\n    \"\"\"Return run-length encoding of s, e.g. 'aaabbc' -> 'a3b2c1', '' -> ''.\"\"\"\n",
+        "test": "def check(fn):\n    assert fn('') == ''\n    assert fn('a') == 'a1'\n    assert fn('aaabbc') == 'a3b2c1'\n    assert fn('abbaaa') == 'a1b2a3'\n",
+    },
+    {
+        "id": "val_code_1",
+        "entry_point": "valid_brackets",
+        "raw_prompt": "def valid_brackets(s: str) -> bool:\n    \"\"\"Return True iff (), [], {} brackets in s are balanced.\"\"\"\n",
+        "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef valid_brackets(s: str) -> bool:\n    \"\"\"Return True iff (), [], {} brackets in s are balanced.\"\"\"\n",
+        "test": "def check(fn):\n    assert fn('()[]{}') is True\n    assert fn('([{}])') is True\n    assert fn('(]') is False\n    assert fn('([)]') is False\n    assert fn('') is True\n",
+    },
+    {
+        "id": "val_code_2",
+        "entry_point": "max_subarray_sum",
+        "raw_prompt": "def max_subarray_sum(nums: list[int]) -> int:\n    \"\"\"Return the maximum sum of any non-empty contiguous subarray.\"\"\"\n",
+        "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef max_subarray_sum(nums: list[int]) -> int:\n    \"\"\"Return the maximum sum of any non-empty contiguous subarray.\"\"\"\n",
+        "test": "def check(fn):\n    assert fn([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6\n    assert fn([-5, -2, -8]) == -2\n    assert fn([7]) == 7\n",
+    },
+    {
+        "id": "val_code_3",
+        "entry_point": "flatten_nested",
+        "raw_prompt": "def flatten_nested(items: list) -> list:\n    \"\"\"Recursively flatten arbitrarily nested lists into a single flat list.\"\"\"\n",
+        "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef flatten_nested(items: list) -> list:\n    \"\"\"Recursively flatten arbitrarily nested lists into a single flat list.\"\"\"\n",
+        "test": "def check(fn):\n    assert fn([1, [2, [3, 4], 5], []]) == [1, 2, 3, 4, 5]\n    assert fn([]) == []\n    assert fn([[[9]]]) == [9]\n",
+    },
+    {
+        "id": "val_code_4",
+        "entry_point": "two_sum_sorted",
+        "raw_prompt": "def two_sum_sorted(nums: list[int], target: int) -> tuple[int, int] | None:\n    \"\"\"Return 0-based indices (i, j) with i < j such that nums[i] + nums[j] == target, or None.\"\"\"\n",
+        "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef two_sum_sorted(nums: list[int], target: int) -> tuple[int, int] | None:\n    \"\"\"Return 0-based indices (i, j) with i < j such that nums[i] + nums[j] == target, or None.\"\"\"\n",
+        "test": "def check(fn):\n    assert fn([1, 2, 4, 7, 11], 9) == (1, 3)\n    assert fn([1, 3, 5], 10) is None\n    assert fn([-3, 0, 3, 6], 0) == (0, 2)\n",
+    },
+    {
+        "id": "val_code_5",
+        "entry_point": "group_anagrams",
+        "raw_prompt": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    \"\"\"Group words that are anagrams. Each group and the outer list can be in any order.\"\"\"\n",
+        "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    \"\"\"Group words that are anagrams. Each group and the outer list can be in any order.\"\"\"\n",
+        "test": "def check(fn):\n    out = sorted(sorted(g) for g in fn(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']))\n    assert out == [['ate', 'eat', 'tea'], ['bat'], ['nat', 'tan']]\n    assert fn([]) == []\n",
+    },
+    {
+        "id": "val_code_6",
+        "entry_point": "roman_to_int",
+        "raw_prompt": "def roman_to_int(s: str) -> int:\n    \"\"\"Convert a valid Roman numeral string (I..MMMCMXCIX) to an integer.\"\"\"\n",
+        "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef roman_to_int(s: str) -> int:\n    \"\"\"Convert a valid Roman numeral string (I..MMMCMXCIX) to an integer.\"\"\"\n",
+        "test": "def check(fn):\n    assert fn('III') == 3\n    assert fn('IV') == 4\n    assert fn('MCMXCIV') == 1994\n    assert fn('LVIII') == 58\n",
+    },
+    {
+        "id": "val_code_7",
+        "entry_point": "gcd_list",
+        "raw_prompt": "def gcd_list(nums: list[int]) -> int:\n    \"\"\"Return the greatest common divisor of a non-empty list of positive integers.\"\"\"\n",
+        "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\ndef gcd_list(nums: list[int]) -> int:\n    \"\"\"Return the greatest common divisor of a non-empty list of positive integers.\"\"\"\n",
+        "test": "def check(fn):\n    assert fn([12, 18, 24]) == 6\n    assert fn([7, 13]) == 1\n    assert fn([42]) == 42\n",
+    },
+]
+
+
 def _wilson_ci(k: int, n: int) -> tuple[float, float]:
     if n <= 0:
         return (0.0, 0.0)
@@ -855,7 +916,7 @@ def _run_vllm_suite(
     n_test_math: int,
     n_test_code: int,
     seeds: list[int],
-    val_code_count: int = 0,
+    val_code_count: int = 8,
     run_16k_control: bool = False,
     run_level5_6k: bool = False,
     test_qwen4_low_effort: bool = False,
@@ -878,20 +939,7 @@ def _run_vllm_suite(
         {"dataset_index": i, "id": str(math_ds[i]["unique_id"]), "prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])}
         for i in range(400, 416)
     ]
-    val_code: list[dict[str, Any]] = []
-    if val_code_count > 0:
-        start_vc = max(n_test_code, len(he_ds) - val_code_count)
-        val_code = [
-            {
-                "dataset_index": i,
-                "id": str(he_ds[i]["task_id"]),
-                "prompt": "Complete the following Python function. Return the complete function inside a ```python code block.\n\n" + he_ds[i]["prompt"],
-                "raw_prompt": he_ds[i]["prompt"],
-                "test": he_ds[i]["test"],
-                "entry_point": he_ds[i]["entry_point"],
-            }
-            for i in range(start_vc, len(he_ds))
-        ]
+    val_code: list[dict[str, Any]] = VAL_CODE_PROBLEMS[:val_code_count] if val_code_count > 0 else []
     test_math = [
         {"dataset_index": i, "id": str(math_ds[i]["unique_id"]), "prompt": math_ds[i]["problem"] + "\n\nPut your final answer within \\boxed{}.", "answer": str(math_ds[i]["answer"])}
         for i in range(n_test_math)
@@ -998,6 +1046,11 @@ def _run_vllm_suite(
             "val_correct": sum(v_ok),
             "val_code_acc": round(c_acc, 4) if c_acc is not None else None,
             "val_code_correct": sum(c_ok) if c_ok else None,
+            "val_code_items": (
+                [{"id": c["id"], "closed": r["think_closed"], "correct": ok, "think_tokens": r["think_tokens"]} for c, r, ok in zip(val_code, code_recs, c_ok)]
+                if (code_recs and val_code)
+                else None
+            ),
             "val_mean_think": round(v_tok, 1),
             "val_close": round(v_cl, 4),
         }
@@ -1045,7 +1098,7 @@ def _run_vllm_suite(
     val_executor.shutdown(wait=False)
 
     if best_gamma is None:
-        raise RuntimeError("All candidate gammas exceeded the +9% WikiText-2 validation PPL guard.")
+        raise RuntimeError("No candidate gamma passed all validation guards (PPL / coding / collapse).")
 
     print(f"[{slug}] --auto-gamma LOCKED gamma* = {best_gamma:.2f} strictly from disjoint VAL split!", flush=True)
 
@@ -1198,21 +1251,21 @@ def _run_vllm_suite(
 
     executor.shutdown(wait=False)
 
-    out_dir = Path("/vol/v2_2_release")
+    out_dir = Path("/vol/v2_4_release")
     npz_path, npz_kb = _save_npz_patch(vecs, model_id, slug, best_gamma, out_dir)
 
     report = {
         "model_id": model_id,
         "slug": slug,
         "engine": "vLLM",
-        "version": "v2.3",
+        "version": "v2.4",
         "is_moe": pt_meta["is_moe"],
         "target_module": pt_meta["target_rel_path"],
         "n_layers": pt_meta["n_layers"],
         "top_layers": pt_meta["top_layers"],
         "top_layer_scores": pt_meta["top_layer_scores"],
         "val_math_indices": [m["dataset_index"] for m in val_math],
-        "val_code_indices": [c["dataset_index"] for c in val_code],
+        "val_code_ids": [c["id"] for c in val_code],
         "auto_gamma_val_history": val_history,
         "locked_auto_gamma": best_gamma,
         "heldout_test_4k": {
@@ -1229,7 +1282,7 @@ def _run_vllm_suite(
         },
         "heldout_control_16k": control_16k,
         "heldout_level5_6k": heldout_level5_6k,
-        "patch_remote": f"v2_2_release/{npz_path.name}",
+        "patch_remote": f"v2_4_release/{npz_path.name}",
         "patch_size_kb": npz_kb,
         "total_elapsed_s": round(time.perf_counter() - t_all, 1),
     }
@@ -1257,12 +1310,12 @@ def run_qwen3_8b_v2_vllm() -> dict[str, Any]:
 def run_qwen35_35b_moe_v2_vllm() -> dict[str, Any]:
     return _run_vllm_suite(
         model_id="Qwen/Qwen3.5-35B-A3B",
-        gamma_ladder=[1.5, 3.0, 4.5, 6.0, 8.0],
+        gamma_ladder=[1.5, 2.5, 3.5, 4.5, 6.0],  # Identical to de_overthink.py default!
         n_test_math=64,
         n_test_code=64,
         seeds=[42, 137],  # 2 independent seeds = 256 evaluations/condition on MoE!
-        val_code_count=8,  # Disjoint HumanEval[156:164] coding guard inside --auto-gamma!
-        run_16k_control=False,
+        val_code_count=8,  # 8 standalone coding tasks (0 overlap with ALL 164 HumanEval!)
+        run_16k_control=True,
         run_level5_6k=False,
         test_qwen4_low_effort=False,
     )
